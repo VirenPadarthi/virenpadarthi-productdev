@@ -1,4 +1,3 @@
-import portrait from "@/assets/portrait.jpg";
 import { Reveal, SectionHeading } from "./Reveal";
 
 const LOVES = [
@@ -18,15 +17,36 @@ export function About() {
 
         <div className="mt-16 grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <Reveal>
-            <div className="group overflow-hidden rounded-3xl card-elevated">
-              <img
-                src={portrait}
-                alt="Portrait of Viren Padarthi"
-                loading="lazy"
-                width={1024}
-                height={1280}
-                className="h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]"
+            <div className="relative overflow-hidden rounded-3xl bg-primary p-9 text-primary-foreground glow-gold">
+              <div
+                aria-hidden
+                className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full opacity-40 blur-3xl bg-lux"
               />
+              <p className="text-[0.68rem] font-semibold uppercase tracking-[0.3em] text-gold">
+                Viren Padarthi
+              </p>
+              <p className="mt-6 font-display text-5xl font-semibold leading-[0.95] tracking-tight">
+                <span className="text-lux">Design.</span>
+                <br />
+                <span className="text-lux">Build.</span>
+                <br />
+                <span className="text-lux">Ship.</span>
+              </p>
+              <div className="mt-10 grid grid-cols-2 gap-6 border-t border-primary-foreground/15 pt-8">
+                {[
+                  ["04", "Products shipped"],
+                  ["2027", "Graduating class"],
+                  ["AI", "Core specialty"],
+                  ["KU", "University of Kansas"],
+                ].map(([k, v]) => (
+                  <div key={v}>
+                    <p className="font-display text-2xl font-semibold text-gold">{k}</p>
+                    <p className="mt-1 text-xs uppercase tracking-[0.14em] text-primary-foreground/60">
+                      {v}
+                    </p>
+                  </div>
+                ))}
+              </div>
             </div>
           </Reveal>
 

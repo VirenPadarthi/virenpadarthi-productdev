@@ -62,6 +62,10 @@
   --color-highlight: var(--highlight);
   --color-highlight-foreground: var(--highlight-foreground);
   --color-success: var(--success);
+  --color-gold: var(--gold);
+  --color-rose-gold: var(--rose-gold);
+  --color-silver: var(--silver);
+  --color-ember: var(--ember);
   --font-sans:
     "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Inter", system-ui,
     sans-serif;
@@ -71,41 +75,46 @@
 
 :root {
   --radius: 1rem;
-  --background: oklch(0.985 0.004 95);
-  --foreground: oklch(0.18 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.18 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.18 0 0);
-  --primary: oklch(0.21 0.04 265.5);
-  --primary-foreground: oklch(0.985 0.004 95);
-  --secondary: oklch(0.966 0.004 265);
-  --secondary-foreground: oklch(0.21 0.04 265.5);
-  --muted: oklch(0.966 0.004 265);
-  --muted-foreground: oklch(0.47 0 0);
-  --accent: oklch(0.966 0.004 265);
-  --accent-foreground: oklch(0.21 0.04 265.5);
-  --highlight: oklch(0.712 0.176 45);
-  --highlight-foreground: oklch(1 0 0);
+  --background: oklch(0.977 0.011 88);
+  --foreground: oklch(0.145 0.006 60);
+  --card: oklch(0.992 0.006 90);
+  --card-foreground: oklch(0.145 0.006 60);
+  --popover: oklch(0.992 0.006 90);
+  --popover-foreground: oklch(0.145 0.006 60);
+  --primary: oklch(0.155 0.008 55);
+  --primary-foreground: oklch(0.977 0.011 88);
+  --secondary: oklch(0.955 0.017 82);
+  --secondary-foreground: oklch(0.24 0.01 60);
+  --muted: oklch(0.955 0.017 82);
+  --muted-foreground: oklch(0.505 0.02 62);
+  --accent: oklch(0.93 0.035 70);
+  --accent-foreground: oklch(0.24 0.01 60);
+  --highlight: oklch(0.735 0.168 55);
+  --highlight-foreground: oklch(0.145 0.006 60);
+  --gold: oklch(0.79 0.135 82);
+  --rose-gold: oklch(0.79 0.078 32);
+  --silver: oklch(0.845 0.006 90);
+  --ember: oklch(0.615 0.202 32);
   --success: oklch(0.74 0.176 146);
   --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.985 0.004 95);
-  --border: oklch(0.921 0.004 265);
-  --input: oklch(0.921 0.004 265);
-  --ring: oklch(0.712 0.176 45);
-  --chart-1: oklch(0.712 0.176 45);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0.004 95);
-  --sidebar-foreground: oklch(0.18 0 0);
-  --sidebar-primary: oklch(0.21 0.04 265.5);
-  --sidebar-primary-foreground: oklch(0.985 0.004 95);
-  --sidebar-accent: oklch(0.966 0.004 265);
-  --sidebar-accent-foreground: oklch(0.21 0.04 265.5);
-  --sidebar-border: oklch(0.921 0.004 265);
-  --sidebar-ring: oklch(0.712 0.176 45);
+  --destructive-foreground: oklch(0.977 0.011 88);
+  --border: oklch(0.905 0.017 82);
+  --input: oklch(0.905 0.017 82);
+  --ring: oklch(0.735 0.168 55);
+  --chart-1: oklch(0.735 0.168 55);
+  --chart-2: oklch(0.79 0.135 82);
+  --chart-3: oklch(0.79 0.078 32);
+  --chart-4: oklch(0.615 0.202 32);
+  --chart-5: oklch(0.845 0.006 90);
+  --sidebar: oklch(0.977 0.011 88);
+  --sidebar-foreground: oklch(0.145 0.006 60);
+  --sidebar-primary: oklch(0.155 0.008 55);
+  --sidebar-primary-foreground: oklch(0.977 0.011 88);
+  --sidebar-accent: oklch(0.955 0.017 82);
+  --sidebar-accent-foreground: oklch(0.24 0.01 60);
+  --sidebar-border: oklch(0.905 0.017 82);
+  --sidebar-ring: oklch(0.735 0.168 55);
+  --gradient-lux: linear-gradient(100deg, var(--ember), var(--highlight) 40%, var(--gold) 70%, var(--rose-gold));
 }
 
 
@@ -170,3 +179,24 @@
   }
 }
 
+
+@utility text-lux {
+  background: var(--gradient-lux);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-lux {
+  background: var(--gradient-lux);
+}
+
+@utility hairline-gold {
+  border: 1px solid color-mix(in oklab, var(--gold) 45%, transparent);
+}
+
+@utility glow-gold {
+  box-shadow:
+    0 1px 0 color-mix(in oklab, var(--gold) 30%, transparent) inset,
+    0 24px 60px -28px color-mix(in oklab, var(--ember) 60%, transparent);
+}
