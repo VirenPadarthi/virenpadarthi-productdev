@@ -77,16 +77,22 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Viren Padarthi — AI Product Builder" },
+      { title: "Viren Padarthi ; pf" },
       {
         name: "description",
         content:
-          "Portfolio of Viren Padarthi — Computer Science student building AI-powered products and shipping MVPs.",
+          "Showcases Viren Padarthi's AI-powered product development and MVP creation skills.",
       },
       { name: "author", content: "Viren Padarthi" },
       { property: "og:site_name", content: "Viren Padarthi" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:title", content: "Viren Padarthi ; pf" },
+      { name: "twitter:title", content: "Viren Padarthi ; pf" },
+      { property: "og:description", content: "Showcases Viren Padarthi's AI-powered product development and MVP creation skills." },
+      { name: "twitter:description", content: "Showcases Viren Padarthi's AI-powered product development and MVP creation skills." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/274774d1-fb11-4be9-a506-13d2365f4342/id-preview-c42fa709--7c6cfd3c-4d85-4ab3-b0d3-b2b14acbe165.lovable.app-1785865899651.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/274774d1-fb11-4be9-a506-13d2365f4342/id-preview-c42fa709--7c6cfd3c-4d85-4ab3-b0d3-b2b14acbe165.lovable.app-1785865899651.png" },
     ],
     links: [
       {
@@ -99,7 +105,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap",
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
   }),
 
