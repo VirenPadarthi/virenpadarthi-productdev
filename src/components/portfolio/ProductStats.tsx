@@ -86,13 +86,13 @@ function Row({
                   on ? accent : "text-background/60"
                 }`}
               >
-                {name}
+                <span className="relative z-10">{name}</span>
                 <motion.span
                   aria-hidden
                   initial={false}
                   animate={{ x: on ? ["-110%", "160%"] : "-110%" }}
                   transition={{ duration: on ? 1.1 : 0, ease: "easeInOut" }}
-                  className="pointer-events-none absolute inset-y-0 left-0 w-1/2 skew-x-[-18deg] bg-background/15"
+                  className="pointer-events-none absolute inset-y-0 left-0 z-0 w-1/2 skew-x-[-18deg] bg-background/20 blur-sm"
                 />
               </motion.span>
             </motion.span>
