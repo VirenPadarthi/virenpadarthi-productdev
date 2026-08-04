@@ -3,13 +3,13 @@ import { useInView } from "motion/react";
 import { Download, FileText } from "lucide-react";
 import { RESUME_URL } from "./data";
 import { Reveal, SectionHeading } from "./Reveal";
+import { ProductStats } from "./ProductStats";
 
-const STATS = [
-  { value: 4, suffix: "", label: "Products designed & built" },
-  { value: 2, suffix: "", label: "Live Products " },
+const SIDE_STATS = [
   { value: 20, suffix: "+", label: "Tools & technologies used" },
-  { value: 2027, suffix: "", label: "", raw: true },
+  { value: 3, suffix: "", label: "Years building software" },
 ];
+
 
 function Counter({ value, suffix, raw, label }: { value: number; suffix?: string; raw?: boolean | undefined; label: string }) {
   const ref = useRef<HTMLSpanElement>(null);
