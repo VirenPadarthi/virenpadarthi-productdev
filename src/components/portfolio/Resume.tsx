@@ -11,7 +11,7 @@ const STATS = [
   { value: 2027, suffix: "", label: "Expected graduation", raw: true },
 ];
 
-function Counter({ value, suffix, raw }: { value: number; suffix?: string; raw?: boolean }) {
+function Counter({ value, suffix, raw }: { value: number; suffix?: string; raw?: boolean | undefined }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-60px" });
   const [display, setDisplay] = useState(0);
