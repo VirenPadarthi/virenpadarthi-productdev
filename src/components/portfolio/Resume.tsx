@@ -11,7 +11,7 @@ const STATS = [
   { value: 2027, suffix: "", label: "", raw: true },
 ];
 
-function Counter({ value, suffix, raw }: { value: number; suffix?: string; raw?: boolean | undefined }) {
+function Counter({ value, suffix, raw, label }: { value: number; suffix?: string; raw?: boolean | undefined; label: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-60px" });
   const [display, setDisplay] = useState(0);
@@ -56,7 +56,7 @@ export function Resume() {
             {STATS.map((s) => (
               <div key={s.label} className="rounded-3xl p-7 card-elevated">
                 <p className="text-4xl font-semibold tracking-tight text-foreground">
-                  <Counter value={s.value} suffix={s.suffix} raw={s.raw} />
+                  <Counter value={s.value} suffix={s.suffix} raw={s.raw} label={s.label} />
                 </p>
                 <p className="mt-2 text-sm text-muted-foreground">{s.label}</p>
               </div>
