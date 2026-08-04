@@ -50,7 +50,7 @@ export const PROJECTS: Project[] = [
     ],
     tech: ["Thunkable", "Supabase", "AI APIs", "Product Design", "UI/UX"],
     learning:
-      "Built and published a complete mobile MVP while learning rapid product iteration and backend integration.",
+      "Built and published a complete mobile MVP while learning product iteration and backend integration.",
     image: whosdat,
     github: "https://github.com/VirenPadarthi/Who-sDat-",
   },

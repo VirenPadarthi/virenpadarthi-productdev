@@ -6,9 +6,9 @@ import { Reveal, SectionHeading } from "./Reveal";
 
 const STATS = [
   { value: 4, suffix: "", label: "Products designed & built" },
-  { value: 2, suffix: "", label: "Live MVPs shipped" },
+  { value: 2, suffix: "", label: "Live Products " },
   { value: 20, suffix: "+", label: "Tools & technologies used" },
-  { value: 2027, suffix: "", label: "Expected graduation", raw: true },
+  { value: 2027, suffix: "", label: "", raw: true },
 ];
 
 function Counter({ value, suffix, raw }: { value: number; suffix?: string; raw?: boolean | undefined }) {
@@ -35,8 +35,8 @@ function Counter({ value, suffix, raw }: { value: number; suffix?: string; raw?:
 
   return (
     <span ref={ref}>
-      {display}
-      {suffix}
+      {label ? display : ""}
+      {label ? suffix : ""}
     </span>
   );
 }
