@@ -16,9 +16,7 @@ export function Skills() {
               <article className="h-full rounded-3xl p-8 card-elevated lift">
                 <div className="flex items-baseline justify-between">
                   <h3 className="text-lg font-semibold text-foreground">{group.title}</h3>
-                  <span className="text-xs font-medium text-muted-foreground">
-                    {String(group.items.length).padStart(2, "0")}
-                  </span>
+                  <span className="text-xs font-medium text-muted-foreground"></span>
                 </div>
                 <div className="mt-5 flex flex-wrap gap-2">
                   {group.items.map((item) => (
