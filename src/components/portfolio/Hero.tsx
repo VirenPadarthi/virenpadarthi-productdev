@@ -32,7 +32,7 @@ export function Hero() {
           className="absolute -left-32 top-[-10%] h-[42rem] w-[42rem] rounded-full blur-3xl"
           style={{
             background:
-              "radial-gradient(circle, color-mix(in oklab, var(--color-highlight) 16%, transparent), transparent 70%)",
+              "radial-gradient(circle, color-mix(in oklab, var(--gold) 26%, transparent), transparent 70%)",
             x: pointer.x * -22,
             y: pointer.y * -18,
           }}
@@ -43,7 +43,7 @@ export function Hero() {
           className="absolute -right-40 bottom-[-20%] h-[38rem] w-[38rem] rounded-full blur-3xl"
           style={{
             background:
-              "radial-gradient(circle, color-mix(in oklab, var(--color-primary) 12%, transparent), transparent 70%)",
+              "radial-gradient(circle, color-mix(in oklab, var(--rose-gold) 30%, transparent), transparent 70%)",
             x: pointer.x * 26,
             y: pointer.y * 20,
           }}
@@ -69,7 +69,7 @@ export function Hero() {
           transition={{ duration: 0.9, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
           className="mt-8 max-w-4xl text-[2.75rem] font-semibold leading-[1.02] text-foreground sm:text-6xl md:text-7xl lg:text-[5.25rem]"
         >
-          Building AI Products That People Actually Want To Use.
+          Building AI Products <span className="text-lux">People Actually Want</span> To Use.
         </motion.h1>
 
         <motion.p
@@ -100,7 +100,7 @@ export function Hero() {
         >
           <a
             href="#projects"
-            className="group inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-medium text-primary-foreground transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-18px_var(--color-primary)]"
+            className="group inline-flex items-center gap-2 rounded-full bg-lux px-6 py-3.5 text-sm font-semibold text-primary-foreground transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_22px_50px_-18px_var(--color-ember)]"
           >
             View Projects
             <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -108,7 +108,7 @@ export function Hero() {
           <a
             href={RESUME_URL}
             download
-            className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-3.5 text-sm font-medium text-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-highlight"
+            className="inline-flex items-center gap-2 rounded-full hairline-gold bg-card px-6 py-3.5 text-sm font-medium text-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-highlight"
           >
             <Download className="h-4 w-4" />
             Download Resume
