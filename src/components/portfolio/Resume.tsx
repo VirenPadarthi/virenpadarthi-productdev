@@ -52,17 +52,22 @@ export function Resume() {
         />
 
         <Reveal className="mt-14">
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {STATS.map((s) => (
+          <ProductStats />
+        </Reveal>
+
+        <Reveal delay={0.08} className="mt-4">
+          <div className="grid gap-4 sm:grid-cols-2">
+            {SIDE_STATS.map((s) => (
               <div key={s.label} className="rounded-3xl p-7 card-elevated">
                 <p className="text-4xl font-semibold tracking-tight text-foreground">
-                  <Counter value={s.value} suffix={s.suffix} raw={s.raw} label={s.label} />
+                  <Counter value={s.value} suffix={s.suffix} label={s.label} />
                 </p>
                 <p className="mt-2 text-sm text-muted-foreground">{s.label}</p>
               </div>
             ))}
           </div>
         </Reveal>
+
 
         <Reveal delay={0.1} className="mt-8">
           <div className="overflow-hidden rounded-3xl card-elevated">
