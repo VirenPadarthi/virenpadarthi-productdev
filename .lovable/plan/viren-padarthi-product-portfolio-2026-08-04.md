@@ -15,14 +15,14 @@ A cinematic, editorial single-page portfolio with keynote-style scroll motion, b
 2. **Hero** — full viewport, headline "Building AI Products That People Actually Want To Use.", subheadline, description, three buttons (View Projects, Download Resume, Contact Me). Very subtle animated gradient wash + mouse-parallax depth; content fades and lifts away on scroll.
 3. **About** — two columns: large portrait left, cards right (Who I Am, Current Focus, What I Love chips, Current Mission).
 4. **Featured Projects** — the centerpiece. Four alternating left/right rows with large rounded screenshot cards, soft shadow, gentle image zoom on hover. Each shows title, status pill (LIVE / MVP / Concept), category, Problem, Solution, Features, Tech, What I Learned, and buttons.
-   - Who's Dat! — Live Demo (placeholder until you send the URL), GitHub
-   - Schooler — Live Demo → https://schoolerhubs.lovable.app, GitHub
-   - FlyBack — Coming Soon (disabled), GitHub
-   - TAXXY — Coming Soon (disabled)
+  - Who's Dat! — Live Demo (placeholder until you send the URL), GitHub
+  - Schooler — Live Demo → [https://schoolerhubs.lovable.app](https://schoolerhubs.lovable.app), GitHub
+  - FlyBack — Coming Soon (disabled), GitHub
+  - TAXXY — Coming Soon (disabled)
 5. **Skills** — floating cards grouped into Languages, Frameworks, AI, Tools, Product; lift on hover, staggered reveal.
 6. **Experience** — vertical timeline: KU Memorial Union Crew Lead, Science Laboratory Assistant, each with highlight chips.
 7. **Resume** — preview panel + Download button, wired to a placeholder file you swap for your real PDF.
-8. **Contact** — "Let's Build Something Meaningful." with Email (v216p014@ku.edu), GitHub, LinkedIn, Resume buttons.
+8. **Contact** — "Let's Build Something Meaningful." with Email ([v216p014@ku.edu](mailto:v216p014@ku.edu)), GitHub, LinkedIn, Resume buttons.
 9. **Footer** — minimal: "Designed and Built by Viren Padarthi. © 2026".
 
 ## Imagery
