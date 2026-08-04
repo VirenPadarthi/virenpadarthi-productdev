@@ -92,7 +92,7 @@ export function About() {
               <article className="rounded-3xl bg-primary p-8 text-primary-foreground">
                 <h3 className="text-xl font-semibold">Current Mission</h3>
                 <ul className="mt-4 space-y-2 text-primary-foreground/80">
-                  {["Ship products.", "Learn rapidly.", "Earn an internship.", "Build meaningful software."].map(
+                  {["Ship products.", "Learn rapidly.", "Build meaningful software."].map(
                     (line) => (
                       <li key={line} className="flex items-center gap-3">
                         <span className="h-1 w-1 rounded-full bg-highlight" />
