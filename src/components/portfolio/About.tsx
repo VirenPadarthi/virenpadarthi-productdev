@@ -1,3 +1,4 @@
+import { auraDelay, auraFor } from "./aura";
 import { Reveal, SectionHeading } from "./Reveal";
 
 const LOVES = [
@@ -52,7 +53,7 @@ export function About() {
 
           <div className="flex flex-col gap-5">
             <Reveal delay={0.06}>
-              <article className="rounded-3xl p-8 card-elevated lift">
+              <article className={`rounded-3xl p-8 card-elevated lift ${auraFor(4)}`} style={auraDelay(4)}>
                 <h3 className="text-xl font-semibold text-foreground">Who I Am</h3>
                 <p className="mt-3 leading-relaxed text-muted-foreground">
                   Computer Science student at the University of Kansas passionate about building
@@ -63,7 +64,7 @@ export function About() {
             </Reveal>
 
             <Reveal delay={0.12}>
-              <article className="rounded-3xl p-8 card-elevated lift">
+              <article className={`rounded-3xl p-8 card-elevated lift ${auraFor(5)}`} style={auraDelay(5)}>
                 <h3 className="text-xl font-semibold text-foreground">Current Focus</h3>
                 <p className="mt-3 leading-relaxed text-muted-foreground">
                   Building production-ready MVPs while mastering the fields of UI/UX, Product Science
@@ -73,7 +74,7 @@ export function About() {
             </Reveal>
 
             <Reveal delay={0.18}>
-              <article className="rounded-3xl p-8 card-elevated lift">
+              <article className={`rounded-3xl p-8 card-elevated lift ${auraFor(6)}`} style={auraDelay(6)}>
                 <h3 className="text-xl font-semibold text-foreground">What I Love</h3>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {LOVES.map((item) => (
