@@ -36,7 +36,7 @@ export const PROJECTS: Project[] = [
   {
     name: "Who's Dat!",
     status: "LIVE",
-    category: "On Thunkable)",
+    category: "On; Thunkable)",
     problem:
       "Identifying wildlife by sound requires expertise, and existing solutions often provide poor mobile experiences.",
     solution:

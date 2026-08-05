@@ -92,7 +92,7 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
 
         <div className="mt-6 rounded-2xl border-l-2 border-highlight bg-secondary/60 px-5 py-4">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-            What I Learned
+            WHAT I LEARNED
           </p>
           <p className="mt-2 leading-relaxed text-foreground">{project.learning}</p>
         </div>
