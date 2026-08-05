@@ -27,6 +27,9 @@ export type Project = {
   features: string[];
   tech: string[];
   learning: string;
+  impact: string;
+  role: string;
+  featured?: boolean;
   image: string;
   demo?: string;
   github?: string;
@@ -51,12 +54,16 @@ export const PROJECTS: Project[] = [
     tech: ["Thunkable", "Supabase", "AI APIs", "Product Design", "UI/UX"],
     learning:
       "Built and published a complete mobile MVP while learning product iteration and backend integration.",
+    impact:
+      "Published a working mobile app used to identify wildlife by sound, with a full record → identify → learn loop.",
+    role: "Product design, UI/UX, build",
     image: whosdat,
     github: "https://github.com/VirenPadarthi/Who-sDat-",
   },
   {
     name: "Schooler",
     status: "LIVE",
+    featured: true,
     category: "Education Technology",
     problem:
       "University students constantly switch between Canvas, email, messaging apps, calendars and shared drives.",
@@ -74,6 +81,9 @@ export const PROJECTS: Project[] = [
     tech: ["Lovable", "React", "TypeScript", "Supabase", "Tailwind"],
     learning:
       "Designed a scalable product experience focused on solving communication fragmentation in higher education.",
+    impact:
+      "One workspace replacing five tools students juggle daily — live and open for student feedback.",
+    role: "Product lead, full-stack build",
     image: schoolerAsset.url,
     demo: "https://schoolerhubs.lovable.app",
     github: "https://github.com/VirenPadarthi",
@@ -95,6 +105,9 @@ export const PROJECTS: Project[] = [
     ],
     tech: ["Lovable", "React", "TypeScript", "Supabase"],
     learning: "Explored enterprise workflow design, logistics interfaces and B2B product thinking.",
+    impact:
+      "A working operator dashboard that turns discarded belongings into a recoverable, auditable workflow.",
+    role: "Product design, full-stack build",
     image: flybackAsset.url,
     demo: "https://flybackports.lovable.app",
     github: "https://github.com/VirenPadarthi",
@@ -115,6 +128,9 @@ export const PROJECTS: Project[] = [
     ],
     tech: ["OpenAI", "Claude", "Figma", "Prompt Engineering"],
     learning: "Explored AI workflow orchestration and practical document intelligence.",
+    impact:
+      "A validated prototype for turning messy financial documents into structured, usable data.",
+    role: "Concept, AI workflow design",
     image: taxxy,
   },
 ];
@@ -157,3 +173,29 @@ export const EXPERIENCE = [
     ],
   },
 ];
+
+export const SKILL_NOTES: Record<string, string> = {
+  Python: "Scripting, data work and AI experiments.",
+  C: "Systems fundamentals and memory-level thinking.",
+  SQL: "Schema design and querying relational data.",
+  JavaScript: "Interactive product front-ends.",
+  HTML: "Semantic, accessible markup.",
+  CSS: "Layout, motion and design systems.",
+  React: "Component architecture for real products.",
+  Tailwind: "Fast, consistent design-token styling.",
+  Supabase: "Auth, Postgres and storage for MVPs.",
+  OpenAI: "LLM features and structured extraction.",
+  Claude: "Long-context reasoning and product copy.",
+  Gemini: "Multimodal experiments and comparisons.",
+  "Prompt Engineering": "Reliable, testable model behaviour.",
+  GitHub: "Version control and collaboration.",
+  Figma: "Wireframes, flows and UI exploration.",
+  Lovable: "Ship full-stack MVPs in days, not months.",
+  Vite: "Fast builds and modern tooling.",
+  "VS Code": "Daily driver for everything I build.",
+  "Rapid Prototyping": "Idea to clickable product, quickly.",
+  "UI/UX": "Interfaces people understand immediately.",
+  Wireframing: "Structure before pixels.",
+  "MVP Development": "Smallest thing that proves the idea.",
+  "User Research": "Talking to users before building.",
+};
