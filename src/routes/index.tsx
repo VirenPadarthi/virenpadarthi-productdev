@@ -6,6 +6,7 @@ import { Projects } from "@/components/portfolio/Projects";
 import { Skills } from "@/components/portfolio/Skills";
 import { Experience } from "@/components/portfolio/Experience";
 import { Resume } from "@/components/portfolio/Resume";
+import { ResumeAssembly } from "@/components/portfolio/ResumeAssembly";
 import { Contact, Footer } from "@/components/portfolio/Contact";
 
 const TITLE = "Viren Padarthi — AI Product Builder & CS Student";
