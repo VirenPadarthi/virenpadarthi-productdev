@@ -31,7 +31,7 @@ type Part = {
 
 const PARTS: Part[] = [
   {
-    title: "Education",
+    title: "EDUCATION",
     icon: GraduationCap,
     lines: ["University of Kansas", "B.S. Computer Science", "Lawrence, KS"],
     aura: "aura aura-amber",
@@ -112,7 +112,7 @@ function PartCard({
           <Icon className="h-4.5 w-4.5 text-highlight" />
         </span>
         <span className="font-mono text-[0.65rem] tracking-[0.2em] text-muted-foreground">
-          {String(index + 1).padStart(2, "0")}
+          {"\n"}
         </span>
       </div>
       <p className="mt-5 text-[0.62rem] font-semibold uppercase tracking-[0.28em] text-lux">
@@ -230,7 +230,7 @@ export function ResumeAssembly() {
               </p>
             </div>
             <h2 className="mt-4 max-w-3xl text-4xl font-semibold leading-[1.05] text-foreground sm:text-5xl md:text-6xl">
-              Every part docks into <span className="text-lux">one document.</span>
+              The{"\n"}      {"\u00a0 \u00a0 \u00a0 "} one document.
             </h2>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
               Scroll — education, products, stack and leadership fly in and lock onto the chassis
@@ -240,10 +240,10 @@ export function ResumeAssembly() {
 
           <div className="rounded-2xl hairline-gold bg-card/70 px-5 py-4 text-right backdrop-blur">
             <p className="font-mono text-3xl font-semibold tabular-nums text-foreground">
-              {String(Math.min(pct, 100)).padStart(3, "0")}%
+              expertise
             </p>
             <p className="mt-1 text-[0.6rem] font-semibold uppercase tracking-[0.24em] text-muted-foreground">
-              Assembly complete
+              {"\n"}
             </p>
           </div>
         </div>
