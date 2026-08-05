@@ -8,6 +8,7 @@ import { Skills } from "@/components/portfolio/Skills";
 import { Experience } from "@/components/portfolio/Experience";
 import { Resume } from "@/components/portfolio/Resume";
 import { LazySection } from "@/components/portfolio/LazySection";
+import { ResumeSkeleton } from "@/components/portfolio/ResumeSkeleton";
 
 const ResumeAssembly = lazy(() => import("@/components/portfolio/ResumeAssembly"));
 import { Contact, Footer } from "@/components/portfolio/Contact";
