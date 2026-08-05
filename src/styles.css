@@ -149,6 +149,31 @@
     text-wrap: balance;
   }
 
+  p,
+  li,
+  span,
+  a,
+  label,
+  input,
+  textarea,
+  button,
+  small,
+  blockquote,
+  figcaption,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-sans);
+  }
+
+  p,
+  li,
+  blockquote {
+    letter-spacing: -0.011em;
+    line-height: 1.55;
+  }
+
+
   ::selection {
     background: color-mix(in oklab, var(--gold) 32%, transparent);
   }
