@@ -1,12 +1,13 @@
-import { ArrowUpRight, FileText, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { EMAIL, GITHUB, LINKEDIN, RESUME_URL } from "./data";
+import { GithubIcon, GmailIcon, LinkedinIcon, PdfIcon } from "./BrandIcons";
 import { Reveal } from "./Reveal";
 
 const LINKS = [
-  { label: "Email", href: `mailto:${EMAIL}`, icon: Mail, note: EMAIL },
-  { label: "GitHub", href: GITHUB, icon: Github, note: "VirenPadarthi" },
-  { label: "LinkedIn", href: LINKEDIN, icon: Linkedin, note: "viren-padarthi" },
-  { label: "Resume", href: RESUME_URL, icon: FileText, note: "PDF download" },
+  { label: "Email", href: `mailto:${EMAIL}`, icon: GmailIcon, note: EMAIL },
+  { label: "GitHub", href: GITHUB, icon: GithubIcon, note: "VirenPadarthi" },
+  { label: "LinkedIn", href: LINKEDIN, icon: LinkedinIcon, note: "viren-padarthi" },
+  { label: "Resume", href: RESUME_URL, icon: PdfIcon, note: "PDF download" },
 ];
 
 export function Contact() {
