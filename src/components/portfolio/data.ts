@@ -1,6 +1,6 @@
 import resumeAsset from "@/assets/resume.pdf.asset.json";
 import whosdat from "@/assets/project-whosdat.jpg";
-import schooler from "@/assets/project-schooler.jpg";
+import schoolerAsset from "@/assets/schooler-landing.png.asset.json";
 import flyback from "@/assets/project-flyback.jpg";
 import taxxy from "@/assets/project-taxxy.jpg";
 
@@ -74,7 +74,7 @@ export const PROJECTS: Project[] = [
     tech: ["Lovable", "React", "TypeScript", "Supabase", "Tailwind"],
     learning:
       "Designed a scalable product experience focused on solving communication fragmentation in higher education.",
-    image: schooler,
+    image: schoolerAsset.url,
     demo: "https://schoolerhubs.lovable.app",
     github: "https://github.com/VirenPadarthi",
   },
