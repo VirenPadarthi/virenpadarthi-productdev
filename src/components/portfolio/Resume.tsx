@@ -67,45 +67,6 @@ export function Resume() {
             ))}
           </div>
         </Reveal>
-
-
-        <Reveal delay={0.1} className="mt-8">
-          <div className="overflow-hidden rounded-3xl card-elevated">
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border px-6 py-5">
-              <div className="flex items-center gap-3">
-                <FileText className="h-5 w-5 text-highlight" />
-                <div>
-                  <p className="text-sm font-medium text-foreground">
-                    Viren Padarthi — Resume.pdf
-                  </p>
-                  <p className="text-xs text-muted-foreground">Updated 2026</p>
-                </div>
-              </div>
-              <a
-                href={RESUME_URL}
-                download
-                className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-transform duration-300 hover:-translate-y-0.5"
-              >
-                <Download className="h-4 w-4" />
-                Download Resume
-              </a>
-            </div>
-            <object
-              data={RESUME_URL}
-              type="application/pdf"
-              className="h-[36rem] w-full bg-secondary"
-              aria-label="Resume preview"
-            >
-              <div className="flex h-full items-center justify-center p-10 text-center text-sm text-muted-foreground">
-                Your browser can&apos;t display the PDF inline —{" "}
-                <a href={RESUME_URL} className="ml-1 text-highlight underline">
-                  download it instead
-                </a>
-                .
-              </div>
-            </object>
-          </div>
-        </Reveal>
       </div>
     </section>
   );
