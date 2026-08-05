@@ -66,6 +66,8 @@
   --color-rose-gold: var(--rose-gold);
   --color-silver: var(--silver);
   --color-ember: var(--ember);
+  --color-sapphire: var(--sapphire);
+  --color-steel: var(--steel);
   --font-sans:
     "SF Pro Text", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Inter Tight", system-ui, sans-serif;
   --font-display:
@@ -92,7 +94,9 @@
   --highlight-foreground: oklch(0.135 0.005 60);
   --gold: oklch(0.805 0.128 86);
   --rose-gold: oklch(0.805 0.086 30);
-  --silver: oklch(0.86 0.004 95);
+  --silver: oklch(0.855 0.006 250);
+  --steel: oklch(0.72 0.012 250);
+  --sapphire: oklch(0.72 0.176 152);
   --ember: oklch(0.66 0.165 38);
   --success: oklch(0.74 0.176 146);
   --destructive: oklch(0.577 0.245 27.325);
@@ -132,7 +136,9 @@
     background-color: var(--color-background);
     background-image:
       radial-gradient(60rem 40rem at 78% -8%, color-mix(in oklab, var(--gold) 16%, transparent), transparent 70%),
-      radial-gradient(52rem 34rem at 4% 22%, color-mix(in oklab, var(--rose-gold) 13%, transparent), transparent 72%);
+      radial-gradient(52rem 34rem at 4% 22%, color-mix(in oklab, var(--rose-gold) 20%, transparent), transparent 72%),
+      radial-gradient(46rem 30rem at 92% 64%, color-mix(in oklab, var(--sapphire) 11%, transparent), transparent 72%),
+      radial-gradient(40rem 28rem at 12% 88%, color-mix(in oklab, var(--steel) 16%, transparent), transparent 72%);
     background-attachment: fixed;
     color: var(--color-foreground);
     font-family: var(--font-sans);
@@ -252,4 +258,89 @@
   box-shadow:
     0 1px 0 color-mix(in oklab, var(--gold) 30%, transparent) inset,
     0 24px 60px -28px color-mix(in oklab, var(--ember) 60%, transparent);
+}
+
+
+/* ---- Emissive card auras ---------------------------------------------- */
+
+@keyframes aura-breathe {
+  0%, 100% { opacity: 0.24; transform: scale(0.985); }
+  50% { opacity: 0.55; transform: scale(1.015); }
+}
+
+@keyframes aura-sweep {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+@utility aura {
+  position: relative;
+  isolation: auto;
+  --aura-a: var(--gold);
+  --aura-b: var(--ember);
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(115deg, var(--aura-a), var(--aura-b) 42%, var(--aura-a) 74%, var(--aura-b));
+    background-size: 200% 100%;
+    animation: aura-sweep 9s linear infinite;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0.85;
+    pointer-events: none;
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -8px;
+    z-index: -1;
+    border-radius: inherit;
+    background: linear-gradient(115deg, var(--aura-a), var(--aura-b));
+    filter: blur(22px);
+    opacity: 0.3;
+    animation: aura-breathe 7s ease-in-out infinite;
+    animation-delay: var(--aura-delay, 0s);
+    pointer-events: none;
+  }
+}
+
+@utility aura-amber {
+  --aura-a: oklch(0.74 0.155 68);
+  --aura-b: var(--gold);
+}
+
+@utility aura-violet {
+  --aura-a: oklch(0.44 0.078 300);
+  --aura-b: oklch(0.62 0.045 285);
+}
+
+@utility aura-sea {
+  --aura-a: oklch(0.46 0.105 235);
+  --aura-b: oklch(0.22 0.045 250);
+}
+
+@utility aura-rose {
+  --aura-a: var(--rose-gold);
+  --aura-b: oklch(0.7 0.11 20);
+}
+
+@utility aura-jade {
+  --aura-a: var(--sapphire);
+  --aura-b: oklch(0.42 0.098 168);
+}
+
+@utility aura-steel {
+  --aura-a: var(--silver);
+  --aura-b: var(--steel);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aura::before,
+  .aura::after {
+    animation: none !important;
+  }
 }
