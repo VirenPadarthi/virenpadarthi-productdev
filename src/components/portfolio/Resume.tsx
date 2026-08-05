@@ -44,7 +44,7 @@ function Counter({ value, suffix, raw, label }: { value: number; suffix?: string
 
 export function Resume() {
   return (
-    <section id="resume" className="border-t border-border px-6 py-24 md:py-36">
+    <section id="resume" className="border-t border-border px-6 py-32 md:py-44">
       <div className="mx-auto max-w-6xl">
         <SectionHeading
           eyebrow="Resume"

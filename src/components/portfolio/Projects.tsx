@@ -165,7 +165,7 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
 
 export function Projects() {
   return (
-    <section id="projects" className="border-t border-border bg-secondary/40 px-6 py-24 md:py-36">
+    <section id="projects" className="border-t border-border bg-secondary/40 px-6 py-32 md:py-44">
       <div className="mx-auto max-w-6xl">
         <SectionHeading
           eyebrow="Featured Projects"

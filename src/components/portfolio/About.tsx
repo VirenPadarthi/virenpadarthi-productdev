@@ -12,7 +12,7 @@ const LOVES = [
 
 export function About() {
   return (
-    <section id="about" className="border-t border-border px-6 py-24 md:py-36">
+    <section id="about" className="border-t border-border px-6 py-32 md:py-44">
       <div className="mx-auto max-w-6xl">
         <SectionHeading eyebrow="About" title="Product thinking, shipped as software." />
 
