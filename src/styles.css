@@ -387,6 +387,13 @@
   --aura-b: oklch(0.46 0.088 195);
 }
 
+/* Compact aura for small pill cards (nav) */
+@utility aura-soft {
+  &::before { padding: 1px; animation-duration: 7s; }
+  &::after { inset: -6px; filter: blur(12px); opacity: 0.32; }
+}
+
+
 @media (prefers-reduced-motion: reduce) {
   .aura::before,
   .aura::after {
