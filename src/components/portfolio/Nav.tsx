@@ -3,6 +3,9 @@ import { Menu, X } from "lucide-react";
 import { NAV_LINKS } from "./data";
 import { cn } from "@/lib/utils";
 
+const NAV_AURAS = ["aura-rose", "aura-amber", "aura-steel", "aura-seagreen", "aura-pink"] as const;
+
+
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -31,17 +34,22 @@ export function Nav() {
           VP
         </a>
 
-        <div className="hidden items-center gap-8 md:flex">
-          {NAV_LINKS.map((link) => (
+        <div className="hidden items-center gap-3 md:flex">
+          {NAV_LINKS.map((link, i) => (
             <a
               key={link.href}
               href={link.href}
-              className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+              className={cn(
+                "rounded-full bg-card/70 px-4 py-2 text-sm text-muted-foreground backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:text-foreground aura aura-soft",
+                NAV_AURAS[i % NAV_AURAS.length],
+              )}
+              style={{ "--aura-delay": `${((i * 1.23) % 4).toFixed(2)}s` } as React.CSSProperties}
             >
               {link.label}
             </a>
           ))}
         </div>
+
 
         <a
           href="#contact"
