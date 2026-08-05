@@ -372,6 +372,21 @@
   --aura-b: var(--steel);
 }
 
+@utility aura-pink {
+  --aura-a: var(--metal-pink);
+  --aura-b: oklch(0.62 0.115 350);
+}
+
+@utility aura-royal {
+  --aura-a: var(--royal-blue);
+  --aura-b: oklch(0.34 0.115 272);
+}
+
+@utility aura-seagreen {
+  --aura-a: var(--sea-green);
+  --aura-b: oklch(0.46 0.088 195);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .aura::before,
   .aura::after {
