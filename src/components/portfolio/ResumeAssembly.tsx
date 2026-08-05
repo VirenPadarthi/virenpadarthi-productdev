@@ -230,7 +230,7 @@ export function ResumeAssembly() {
               </p>
             </div>
             <h2 className="mt-4 max-w-3xl text-4xl font-semibold leading-[1.05] text-foreground sm:text-5xl md:text-6xl">
-              The{"\n"}      {"\u00a0 \u00a0 \u00a0 "} one document.
+              The {"\u00a0 \u00a0"}{"\n"}{"\u00a0 \u00a0 \u00a0\u00a0"} one document.
             </h2>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
               Scroll — education, products, stack and leadership fly in and lock onto the chassis
