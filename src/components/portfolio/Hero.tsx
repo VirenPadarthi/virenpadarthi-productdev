@@ -25,30 +25,31 @@ export function Hero() {
     <section
       ref={ref}
       id="top"
-      className="relative flex min-h-screen items-center overflow-hidden px-6 pt-28 pb-20"
+      className="relative flex min-h-screen items-center overflow-hidden px-6 pt-32 pb-28"
     >
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+        <div className="hero-drift absolute inset-0" />
         <motion.div
           className="absolute -left-32 top-[-10%] h-[42rem] w-[42rem] rounded-full blur-3xl"
           style={{
             background:
-              "radial-gradient(circle, color-mix(in oklab, var(--metal-pink) 30%, transparent), transparent 70%)",
-            x: pointer.x * -22,
-            y: pointer.y * -18,
+              "radial-gradient(circle, color-mix(in oklab, var(--metal-pink) 24%, transparent), transparent 70%)",
+            x: pointer.x * -16,
+            y: pointer.y * -12,
           }}
-          animate={{ scale: [1, 1.08, 1] }}
-          transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
+          animate={{ scale: [1, 1.05, 1] }}
+          transition={{ duration: 28, repeat: Infinity, ease: "easeInOut" }}
         />
         <motion.div
           className="absolute -right-40 bottom-[-20%] h-[38rem] w-[38rem] rounded-full blur-3xl"
           style={{
             background:
-              "radial-gradient(circle, color-mix(in oklab, var(--royal-blue) 22%, transparent), transparent 70%)",
-            x: pointer.x * 26,
-            y: pointer.y * 20,
+              "radial-gradient(circle, color-mix(in oklab, var(--royal-blue) 18%, transparent), transparent 70%)",
+            x: pointer.x * 18,
+            y: pointer.y * 14,
           }}
-          animate={{ scale: [1.06, 1, 1.06] }}
-          transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
+          animate={{ scale: [1.04, 1, 1.04] }}
+          transition={{ duration: 34, repeat: Infinity, ease: "easeInOut" }}
         />
       </div>
 
@@ -67,40 +68,43 @@ export function Hero() {
           initial={{ opacity: 0, y: 26 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-8 max-w-4xl text-[2.75rem] font-semibold leading-[1.02] text-foreground sm:text-6xl md:text-7xl lg:text-[5.25rem]"
+          className="mt-10 max-w-[19ch] text-[3.3rem] font-semibold leading-[1.0] text-foreground sm:text-7xl md:text-[5.25rem] lg:text-[6.3rem]"
         >
-          Building AI Products <span className="text-lux">People Actually Want</span> To Use.
+          Building AI Products <span className="text-lux">That Solve Real Problems.</span>
         </motion.h1>
 
         <motion.p
           initial={{ opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-8 text-base font-medium text-foreground sm:text-lg"
+          className="mt-12 max-w-xl text-base font-medium leading-relaxed text-foreground sm:text-lg"
         >
-          Computer Science Student <span className="text-highlight">•</span> Product Builder{" "}
-          <span className="text-highlight">•</span> AI-Powered MVP Creator
+          Computer Science Student at the University of Kansas
+          <br />
+          <span className="text-muted-foreground">
+            AI Product Builder <span className="text-highlight">•</span> Rapid MVP Creator
+          </span>
         </motion.p>
 
         <motion.p
           initial={{ opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.26, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground"
+          className="mt-7 max-w-[46ch] text-lg leading-relaxed text-muted-foreground"
         >
-          I enjoy transforming ambitious product ideas into functional applications through rapid
-          prototyping, thoughtful product design, and modern AI development workflows.
+          I turn ambitious product ideas into working applications through rapid prototyping,
+          thoughtful design and modern AI workflows.
         </motion.p>
 
         <motion.div
           initial={{ opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.34, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-10 flex flex-wrap items-center gap-3"
+          className="mt-14 flex flex-wrap items-center gap-3"
         >
           <a
             href="#projects"
-            className="group inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-semibold text-gold transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_22px_50px_-18px_var(--color-ember)]"
+            className="group inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-semibold text-gold transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.02] hover:shadow-[0_26px_56px_-18px_var(--color-ember)]"
           >
             View Projects
             <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -108,7 +112,7 @@ export function Hero() {
           <a
             href={RESUME_URL}
             download
-            className="inline-flex items-center gap-2 rounded-full hairline-gold bg-card px-6 py-3.5 text-sm font-medium text-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-highlight"
+            className="inline-flex items-center gap-2 rounded-full hairline-gold bg-card px-6 py-3.5 text-sm font-medium text-foreground transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.02] hover:border-highlight"
           >
             <Download className="h-4 w-4" />
             Download Resume

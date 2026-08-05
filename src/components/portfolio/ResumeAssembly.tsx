@@ -212,7 +212,7 @@ export function ResumeAssembly() {
     <section
       id="resume-build"
       ref={ref}
-      className="relative overflow-hidden border-t border-border px-6 py-24 md:py-36"
+      className="relative overflow-hidden border-t border-border px-6 py-32 md:py-44"
     >
       <div
         aria-hidden
