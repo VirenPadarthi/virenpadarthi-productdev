@@ -39,16 +39,35 @@ export function Nav() {
             <a
               key={link.href}
               href={link.href}
+              onMouseMove={(e) => {
+                const el = e.currentTarget;
+                const r = el.getBoundingClientRect();
+                const px = (e.clientX - r.left) / r.width;
+                const py = (e.clientY - r.top) / r.height;
+                el.style.setProperty("--mx", `${px * 100}%`);
+                el.style.setProperty("--my", `${py * 100}%`);
+                el.style.setProperty("--ry", `${(px - 0.5) * 16}deg`);
+                el.style.setProperty("--rx", `${(0.5 - py) * 12}deg`);
+              }}
+              onMouseLeave={(e) => {
+                const el = e.currentTarget;
+                el.style.setProperty("--rx", "0deg");
+                el.style.setProperty("--ry", "0deg");
+                el.style.setProperty("--mx", "50%");
+                el.style.setProperty("--my", "50%");
+              }}
               className={cn(
-                "rounded-full bg-card/70 px-4 py-2 text-sm text-muted-foreground backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:text-foreground aura aura-soft",
+                "relative rounded-full bg-card/70 px-4 py-2 text-sm text-muted-foreground backdrop-blur hover:text-foreground aura aura-soft tilt-card",
                 NAV_AURAS[i % NAV_AURAS.length],
               )}
               style={{ "--aura-delay": `${((i * 1.23) % 4).toFixed(2)}s` } as React.CSSProperties}
             >
-              {link.label}
+              <span className="pill-sheen" aria-hidden />
+              <span className="relative z-[1]">{link.label}</span>
             </a>
           ))}
         </div>
+
 
 
         <a
