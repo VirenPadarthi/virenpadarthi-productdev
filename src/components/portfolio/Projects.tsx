@@ -201,7 +201,7 @@ export function Projects() {
           description="Four products, each starting with a real problem and ending with something people can open, use, and give feedback on."
         />
 
-        <div className="mt-20 space-y-28 md:space-y-36">
+        <div className="mt-24 space-y-36 md:space-y-48">
           {PROJECTS.map((project, i) => (
             <ProjectRow key={project.name} project={project} index={i} />
           ))}
