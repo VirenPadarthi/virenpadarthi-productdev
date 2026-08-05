@@ -67,10 +67,9 @@
   --color-silver: var(--silver);
   --color-ember: var(--ember);
   --font-sans:
-    "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Inter", system-ui,
-    sans-serif;
+    "SF Pro Text", -apple-system, BlinkMacSystemFont, "Inter Tight", system-ui, sans-serif;
   --font-display:
-    "SF Pro Display", -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
+    "New York", "SF Pro Display", "Newsreader", ui-serif, Georgia, serif;
 }
 
 :root {
