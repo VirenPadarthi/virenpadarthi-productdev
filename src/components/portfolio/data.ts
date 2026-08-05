@@ -74,7 +74,7 @@ export const PROJECTS: Project[] = [
     tech: ["Lovable", "React", "TypeScript", "Supabase", "Tailwind"],
     learning:
       "Designed a scalable product experience focused on solving communication fragmentation in higher education.",
-    image: schooler,
+    image: schoolerAsset.url,
     demo: "https://schoolerhubs.lovable.app",
     github: "https://github.com/VirenPadarthi",
   },
