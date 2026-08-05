@@ -1,5 +1,11 @@
-import { useRef } from "react";
-import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+  type MotionValue,
+} from "motion/react";
 import { Download, FileText } from "lucide-react";
 import { RESUME_URL } from "./data";
 
@@ -44,35 +50,42 @@ const PARTS: Part[] = [
   },
 ];
 
-function useDock(progress: MotionValue<number>, part: Part) {
+function PartCard({
+  part,
+  progress,
+  simple,
+}: {
+  part: Part;
+  progress: MotionValue<number>;
+  simple: boolean;
+}) {
   const { start, end, from } = part;
+  // Hooks must run unconditionally; only the applied style set changes.
   const opacity = useTransform(progress, [start, start + (end - start) * 0.35, end], [0, 0.9, 1]);
-  const x = useTransform(progress, [start, end], [from.x, 0]);
-  const y = useTransform(progress, [start, end], [from.y, 0]);
+  const x = useTransform(progress, [start, end], [simple ? 0 : from.x, 0]);
+  const y = useTransform(progress, [start, end], [simple ? 28 : from.y, 0]);
   const rotateX = useTransform(progress, [start, end], [from.rotX, 0]);
   const rotateY = useTransform(progress, [start, end], [from.rotY, 0]);
   const rotateZ = useTransform(progress, [start, end], [from.rotZ, 0]);
   const z = useTransform(progress, [start, end], [340, 0]);
-  const blur = useTransform(progress, [start, end], ["blur(10px)", "blur(0px)"]);
-  return { opacity, x, y, rotateX, rotateY, rotateZ, z, filter: blur };
-}
 
-function PartCard({ part, progress }: { part: Part; progress: MotionValue<number> }) {
-  const s = useDock(progress, part);
+  const style = simple
+    ? { opacity, y }
+    : {
+        opacity,
+        x,
+        y,
+        rotateX,
+        rotateY,
+        rotateZ,
+        z,
+        transformStyle: "preserve-3d" as const,
+      };
+
   return (
     <motion.div
-      style={{
-        opacity: s.opacity,
-        x: s.x,
-        y: s.y,
-        rotateX: s.rotateX,
-        rotateY: s.rotateY,
-        rotateZ: s.rotateZ,
-        z: s.z,
-        filter: s.filter,
-        transformStyle: "preserve-3d",
-      }}
-      className="rounded-2xl border border-border bg-card/90 p-5 backdrop-blur-sm card-elevated"
+      style={style}
+      className="rounded-2xl border border-border bg-card/90 p-5 card-elevated"
     >
       <p className="text-[0.62rem] font-semibold uppercase tracking-[0.26em] text-lux">
         {part.title}
@@ -88,8 +101,49 @@ function PartCard({ part, progress }: { part: Part; progress: MotionValue<number
   );
 }
 
+/** Loads the PDF viewer only once the sheet is close to the viewport. */
+function ResumeSheetViewer() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [load, setLoad] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setLoad(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setLoad(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "300px 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <div ref={ref} className="h-[34rem] w-full bg-secondary">
+      {load ? (
+        <iframe
+          src={`${RESUME_URL}#view=FitH`}
+          title="Viren Padarthi resume"
+          loading="lazy"
+          className="h-full w-full"
+        />
+      ) : null}
+    </div>
+  );
+}
+
 export function ResumeAssembly() {
   const ref = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
+  const simple = !!reduced;
+
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start end", "end start"],
@@ -101,11 +155,21 @@ export function ResumeAssembly() {
   const chassisOpacity = useTransform(progress, [0, 0.12], [0, 1]);
   const chassisRotX = useTransform(progress, [0, 0.7], [26, 0]);
   const chassisScale = useTransform(progress, [0, 0.7], [0.82, 1]);
-  const chassisY = useTransform(progress, [0, 0.7], [120, 0]);
+  const chassisY = useTransform(progress, [0, 0.7], [simple ? 40 : 120, 0]);
   const railScale = useTransform(progress, [0.05, 0.85], [0, 1]);
   const sheetOpacity = useTransform(progress, [0.62, 0.92], [0, 1]);
-  const sheetY = useTransform(progress, [0.62, 0.92], [60, 0]);
+  const sheetY = useTransform(progress, [0.62, 0.92], [simple ? 24 : 60, 0]);
   const glowOpacity = useTransform(progress, [0.55, 0.95], [0, 0.5]);
+
+  const chassisStyle = simple
+    ? { opacity: chassisOpacity, y: chassisY }
+    : {
+        opacity: chassisOpacity,
+        rotateX: chassisRotX,
+        scale: chassisScale,
+        y: chassisY,
+        transformStyle: "preserve-3d" as const,
+      };
 
   return (
     <section
@@ -128,26 +192,22 @@ export function ResumeAssembly() {
           the full resume exists.
         </p>
 
-        <div className="mt-16" style={{ perspective: 1400 }}>
+        <div className="mt-16" style={simple ? undefined : { perspective: 1400 }}>
           <motion.div
-            style={{
-              opacity: chassisOpacity,
-              rotateX: chassisRotX,
-              scale: chassisScale,
-              y: chassisY,
-              transformStyle: "preserve-3d",
-            }}
+            style={chassisStyle}
             className="relative rounded-[2rem] border border-border bg-secondary/40 p-6 sm:p-10"
           >
-            <motion.div
-              aria-hidden
-              style={{ opacity: glowOpacity }}
-              className="pointer-events-none absolute -inset-x-10 -top-16 h-56 gradient-lux blur-3xl"
-            />
+            {!simple && (
+              <motion.div
+                aria-hidden
+                style={{ opacity: glowOpacity }}
+                className="pointer-events-none absolute -inset-x-10 -top-16 h-56 gradient-lux blur-3xl"
+              />
+            )}
 
             <div className="relative grid gap-5 sm:grid-cols-2">
               {PARTS.map((part) => (
-                <PartCard key={part.title} part={part} progress={progress} />
+                <PartCard key={part.title} part={part} progress={progress} simple={simple} />
               ))}
             </div>
 
@@ -180,11 +240,7 @@ export function ResumeAssembly() {
                   Download Resume
                 </a>
               </div>
-              <iframe
-                src={`${RESUME_URL}#view=FitH`}
-                title="Viren Padarthi resume"
-                className="h-[34rem] w-full bg-secondary"
-              />
+              <ResumeSheetViewer />
               <div className="border-t border-border px-6 py-4 text-center text-sm text-muted-foreground">
                 Can&apos;t see the PDF?{" "}
                 <a href={RESUME_URL} className="text-highlight underline" target="_blank" rel="noreferrer">
@@ -199,3 +255,5 @@ export function ResumeAssembly() {
     </section>
   );
 }
+
+export default ResumeAssembly;
