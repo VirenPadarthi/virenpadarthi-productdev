@@ -48,7 +48,7 @@ export function HeroCards() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.42 + i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-            style={{ "--aura-delay": `${(i * 1.31).toFixed(2)}s` } as React.CSSProperties}
+            style={{ "--aura-delay": `${(i * 1.31).toFixed(2)}s` } as Record<string, string>}
             className={`group relative block rounded-2xl ${card.aura}`}
           >
             <motion.div
