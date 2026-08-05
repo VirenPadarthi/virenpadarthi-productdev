@@ -68,6 +68,9 @@
   --color-ember: var(--ember);
   --color-sapphire: var(--sapphire);
   --color-steel: var(--steel);
+  --color-metal-pink: var(--metal-pink);
+  --color-sea-green: var(--sea-green);
+  --color-royal-blue: var(--royal-blue);
   --font-sans:
     "SF Pro Text", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Inter Tight", system-ui, sans-serif;
   --font-display:
@@ -96,6 +99,9 @@
   --rose-gold: oklch(0.805 0.086 30);
   --silver: oklch(0.855 0.006 250);
   --steel: oklch(0.72 0.012 250);
+  --metal-pink: oklch(0.79 0.098 12);
+  --sea-green: oklch(0.75 0.098 178);
+  --royal-blue: oklch(0.52 0.176 265);
   --sapphire: oklch(0.72 0.176 152);
   --ember: oklch(0.66 0.165 38);
   --success: oklch(0.74 0.176 146);
@@ -135,10 +141,12 @@
   body {
     background-color: var(--color-background);
     background-image:
-      radial-gradient(60rem 40rem at 78% -8%, color-mix(in oklab, var(--gold) 16%, transparent), transparent 70%),
-      radial-gradient(52rem 34rem at 4% 22%, color-mix(in oklab, var(--rose-gold) 20%, transparent), transparent 72%),
-      radial-gradient(46rem 30rem at 92% 64%, color-mix(in oklab, var(--sapphire) 11%, transparent), transparent 72%),
-      radial-gradient(40rem 28rem at 12% 88%, color-mix(in oklab, var(--steel) 16%, transparent), transparent 72%);
+      radial-gradient(58rem 38rem at 80% -10%, color-mix(in oklab, var(--metal-pink) 20%, transparent), transparent 70%),
+      radial-gradient(54rem 36rem at 2% 18%, color-mix(in oklab, var(--sea-green) 16%, transparent), transparent 72%),
+      radial-gradient(50rem 34rem at 94% 58%, color-mix(in oklab, var(--royal-blue) 13%, transparent), transparent 72%),
+      radial-gradient(44rem 30rem at 10% 86%, color-mix(in oklab, var(--metal-pink) 14%, transparent), transparent 72%),
+      radial-gradient(40rem 26rem at 50% 42%, color-mix(in oklab, var(--silver) 22%, transparent), transparent 74%),
+      linear-gradient(155deg, color-mix(in oklab, var(--royal-blue) 5%, transparent), transparent 45%, color-mix(in oklab, var(--sea-green) 6%, transparent));
     background-attachment: fixed;
     color: var(--color-foreground);
     font-family: var(--font-sans);
@@ -362,6 +370,21 @@
 @utility aura-steel {
   --aura-a: var(--silver);
   --aura-b: var(--steel);
+}
+
+@utility aura-pink {
+  --aura-a: var(--metal-pink);
+  --aura-b: oklch(0.62 0.115 350);
+}
+
+@utility aura-royal {
+  --aura-a: var(--royal-blue);
+  --aura-b: oklch(0.34 0.115 272);
+}
+
+@utility aura-seagreen {
+  --aura-a: var(--sea-green);
+  --aura-b: oklch(0.46 0.088 195);
 }
 
 @media (prefers-reduced-motion: reduce) {

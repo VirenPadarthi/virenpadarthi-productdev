@@ -1,14 +1,14 @@
 /** Emissive edge treatments for cards — cycled in a deliberately non-uniform order. */
 const AURAS = [
-  "aura aura-amber",
-  "aura aura-sea",
-  "aura aura-rose",
-  "aura aura-violet",
-  "aura aura-jade",
+  "aura aura-pink",
+  "aura aura-royal",
+  "aura aura-seagreen",
   "aura aura-steel",
-  "aura aura-amber",
-  "aura aura-violet",
+  "aura aura-rose",
+  "aura aura-royal",
+  "aura aura-pink",
   "aura aura-sea",
+  "aura aura-seagreen",
 ] as const;
 
 export function auraFor(index: number) {
