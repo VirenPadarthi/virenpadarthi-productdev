@@ -32,7 +32,7 @@ export function Hero() {
           className="absolute -left-32 top-[-10%] h-[42rem] w-[42rem] rounded-full blur-3xl"
           style={{
             background:
-              "radial-gradient(circle, color-mix(in oklab, var(--gold) 26%, transparent), transparent 70%)",
+              "radial-gradient(circle, color-mix(in oklab, var(--metal-pink) 30%, transparent), transparent 70%)",
             x: pointer.x * -22,
             y: pointer.y * -18,
           }}
@@ -43,7 +43,7 @@ export function Hero() {
           className="absolute -right-40 bottom-[-20%] h-[38rem] w-[38rem] rounded-full blur-3xl"
           style={{
             background:
-              "radial-gradient(circle, color-mix(in oklab, var(--rose-gold) 30%, transparent), transparent 70%)",
+              "radial-gradient(circle, color-mix(in oklab, var(--royal-blue) 22%, transparent), transparent 70%)",
             x: pointer.x * 26,
             y: pointer.y * 20,
           }}
