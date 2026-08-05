@@ -1,3 +1,4 @@
+import { motion } from "motion/react";
 import { auraDelay, auraFor } from "./aura";
 import { Reveal, SectionHeading } from "./Reveal";
 
@@ -88,7 +89,7 @@ export function About() {
           </Reveal>
 
 
-          <div className="flex flex-col gap-5">
+          <div className="flex flex-col gap-6">
             <Reveal delay={0.06}>
               <a
                 href="#experience"
