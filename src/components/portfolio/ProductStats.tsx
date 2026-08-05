@@ -65,8 +65,9 @@ function Row({
         {items.map((name, i) => {
           const on = i === cursor;
           return (
-            <motion.span
+            <motion.a
               key={name}
+              href="#projects"
               initial={{ opacity: 0, y: 14, filter: "blur(6px)" }}
               animate={
                 active
@@ -74,7 +75,7 @@ function Row({
                   : { opacity: 0, y: 14, filter: "blur(6px)" }
               }
               transition={{ duration: 0.7, delay: 0.15 + i * 0.09, ease: [0.22, 1, 0.36, 1] }}
-              className="relative overflow-hidden rounded-full"
+              className="relative block overflow-hidden rounded-full"
             >
               <motion.span
                 animate={{
@@ -95,7 +96,7 @@ function Row({
                   className="pointer-events-none absolute inset-y-0 left-0 z-0 w-1/2 skew-x-[-18deg] bg-background/20 blur-sm"
                 />
               </motion.span>
-            </motion.span>
+            </motion.a>
           );
         })}
       </div>

@@ -59,16 +59,17 @@ export function Resume() {
         <Reveal delay={0.08} className="mt-4">
           <div className="grid gap-4 sm:grid-cols-2">
             {SIDE_STATS.map((s, i) => (
-              <div
+              <a
                 key={s.label}
-                className={`rounded-3xl p-7 card-elevated ${auraFor(i + 3)}`}
+                href="#resume-build"
+                className={`block rounded-3xl p-7 card-elevated lift ${auraFor(i + 3)}`}
                 style={auraDelay(i + 3)}
               >
                 <p className="text-4xl font-semibold tracking-tight text-foreground">
                   <Counter value={s.value} suffix={s.suffix} label={s.label} />
                 </p>
                 <p className="mt-2 text-sm text-muted-foreground">{s.label}</p>
-              </div>
+              </a>
             ))}
           </div>
         </Reveal>

@@ -57,7 +57,12 @@ export function Footer() {
   return (
     <footer className="bg-primary px-6 pb-10">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 border-t border-primary-foreground/10 pt-8 text-sm text-primary-foreground/50">
-        <p>Designed and Built by Viren Padarthi.</p>
+        <a
+          href="#top"
+          className="transition-colors duration-300 hover:text-primary-foreground"
+        >
+          Designed and Built by Viren Padarthi.
+        </a>
         <p>© 2026</p>
       </div>
     </footer>
