@@ -1,7 +1,7 @@
 import resumeAsset from "@/assets/resume.pdf.asset.json";
 import whosdat from "@/assets/project-whosdat.jpg";
 import schoolerAsset from "@/assets/schooler-landing.png.asset.json";
-import flyback from "@/assets/project-flyback.jpg";
+import flybackAsset from "@/assets/flyback-signin.png.asset.json";
 import taxxy from "@/assets/project-taxxy.jpg";
 
 export const RESUME_URL = resumeAsset.url;
@@ -95,7 +95,8 @@ export const PROJECTS: Project[] = [
     ],
     tech: ["Lovable", "React", "TypeScript", "Supabase"],
     learning: "Explored enterprise workflow design, logistics interfaces and B2B product thinking.",
-    image: flyback,
+    image: flybackAsset.url,
+    demo: "https://secure-item-rescue.lovable.app",
     github: "https://github.com/VirenPadarthi",
   },
   {
