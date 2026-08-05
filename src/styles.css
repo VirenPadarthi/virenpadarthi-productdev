@@ -68,6 +68,9 @@
   --color-ember: var(--ember);
   --color-sapphire: var(--sapphire);
   --color-steel: var(--steel);
+  --color-metal-pink: var(--metal-pink);
+  --color-sea-green: var(--sea-green);
+  --color-royal-blue: var(--royal-blue);
   --font-sans:
     "SF Pro Text", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Inter Tight", system-ui, sans-serif;
   --font-display:
