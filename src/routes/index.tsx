@@ -1,3 +1,4 @@
+import { lazy } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Nav } from "@/components/portfolio/Nav";
 import { Hero } from "@/components/portfolio/Hero";
@@ -6,7 +7,9 @@ import { Projects } from "@/components/portfolio/Projects";
 import { Skills } from "@/components/portfolio/Skills";
 import { Experience } from "@/components/portfolio/Experience";
 import { Resume } from "@/components/portfolio/Resume";
-import { ResumeAssembly } from "@/components/portfolio/ResumeAssembly";
+import { LazySection } from "@/components/portfolio/LazySection";
+
+const ResumeAssembly = lazy(() => import("@/components/portfolio/ResumeAssembly"));
 import { Contact, Footer } from "@/components/portfolio/Contact";
 
 const TITLE = "Viren Padarthi — AI Product Builder & CS Student";
@@ -59,7 +62,9 @@ function Index() {
         <Skills />
         <Contact />
         <Resume />
-        <ResumeAssembly />
+        <LazySection minHeight="80vh">
+          <ResumeAssembly />
+        </LazySection>
       </main>
       <Footer />
     </div>
