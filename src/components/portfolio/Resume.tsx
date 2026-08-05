@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useInView } from "motion/react";
 import { Download, FileText } from "lucide-react";
 import { RESUME_URL } from "./data";
+import { auraDelay, auraFor } from "./aura";
 import { Reveal, SectionHeading } from "./Reveal";
 import { ProductStats } from "./ProductStats";
 
@@ -57,8 +58,12 @@ export function Resume() {
 
         <Reveal delay={0.08} className="mt-4">
           <div className="grid gap-4 sm:grid-cols-2">
-            {SIDE_STATS.map((s) => (
-              <div key={s.label} className="rounded-3xl p-7 card-elevated">
+            {SIDE_STATS.map((s, i) => (
+              <div
+                key={s.label}
+                className={`rounded-3xl p-7 card-elevated ${auraFor(i + 3)}`}
+                style={auraDelay(i + 3)}
+              >
                 <p className="text-4xl font-semibold tracking-tight text-foreground">
                   <Counter value={s.value} suffix={s.suffix} label={s.label} />
                 </p>

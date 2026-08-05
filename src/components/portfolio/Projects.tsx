@@ -1,5 +1,6 @@
 import { ArrowUpRight, Github } from "lucide-react";
 import { PROJECTS, type Project } from "./data";
+import { auraDelay, auraFor } from "./aura";
 import { Reveal, SectionHeading } from "./Reveal";
 import { cn } from "@/lib/utils";
 
@@ -26,7 +27,10 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
   return (
     <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
       <Reveal className={cn(flipped && "lg:order-2")} y={40}>
-        <div className="group overflow-hidden rounded-3xl bg-secondary card-elevated">
+        <div
+          className={`group overflow-hidden rounded-3xl bg-secondary card-elevated ${auraFor(index + 1)}`}
+          style={auraDelay(index)}
+        >
           <img
             src={project.image}
             alt={`${project.name} product preview`}
