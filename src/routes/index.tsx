@@ -63,7 +63,7 @@ function Index() {
         <Skills />
         <Contact />
         <Resume />
-        <LazySection minHeight="80vh">
+        <LazySection minHeight="80vh" placeholder={<ResumeSkeleton />}>
           <ResumeAssembly />
         </LazySection>
       </main>
