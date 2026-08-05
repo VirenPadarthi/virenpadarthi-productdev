@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { ArrowDown, ArrowUpRight, Download, Mail } from "lucide-react";
 import { RESUME_URL, EMAIL } from "./data";
-import { HeroCards } from "./HeroCards";
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
@@ -122,8 +121,6 @@ export function Hero() {
             Contact Me
           </a>
         </motion.div>
-
-        <HeroCards />
       </motion.div>
 
       <motion.a
