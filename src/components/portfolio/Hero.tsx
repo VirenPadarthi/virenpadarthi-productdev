@@ -60,7 +60,7 @@ export function Hero() {
           className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-muted-foreground"
         >
           <span className="inline-block h-1.5 w-1.5 rounded-full bg-success" />
-          Available for Summer 2027 internships
+          FOR; INTERNSHIPS
         </motion.p>
 
         <motion.h1
