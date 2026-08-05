@@ -260,6 +260,32 @@
     0 24px 60px -28px color-mix(in oklab, var(--ember) 60%, transparent);
 }
 
+/* ---- Skeleton shimmer -------------------------------------------------- */
+
+@keyframes lux-shimmer {
+  0% { background-position: -140% 0; }
+  100% { background-position: 240% 0; }
+}
+
+@utility shimmer {
+  background-color: color-mix(in oklab, var(--gold) 9%, var(--color-secondary));
+  background-image: linear-gradient(
+    100deg,
+    transparent 20%,
+    color-mix(in oklab, var(--rose-gold) 40%, transparent) 45%,
+    color-mix(in oklab, var(--gold) 46%, transparent) 55%,
+    transparent 80%
+  );
+  background-size: 220% 100%;
+  background-repeat: no-repeat;
+  animation: lux-shimmer 1.9s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer { animation: none; }
+}
+
+
 
 /* ---- Emissive card auras ---------------------------------------------- */
 
