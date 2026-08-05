@@ -393,6 +393,54 @@
   &::after { inset: -6px; filter: blur(12px); opacity: 0.32; }
 }
 
+/* ---- Pointer-tracked 3D glide for pill cards --------------------------- */
+@utility tilt-card {
+  --mx: 50%;
+  --my: 50%;
+  --rx: 0deg;
+  --ry: 0deg;
+  transform-style: preserve-3d;
+  transform: perspective(700px) rotateX(var(--rx)) rotateY(var(--ry)) translateZ(0);
+  transition:
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 300ms ease;
+  overflow: hidden;
+
+  /* light that follows the cursor across the surface */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      120px circle at var(--mx) var(--my),
+      color-mix(in oklab, var(--aura-a, var(--gold)) 42%, transparent),
+      color-mix(in oklab, var(--aura-b, var(--rose-gold)) 18%, transparent) 45%,
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 380ms ease;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  &:hover {
+    box-shadow:
+      0 18px 40px -22px color-mix(in oklab, var(--aura-a, var(--gold)) 70%, transparent),
+      0 0 0 1px color-mix(in oklab, var(--aura-b, var(--rose-gold)) 30%, transparent) inset;
+  }
+
+  &:hover::before { opacity: 1; }
+
+  & > * { position: relative; z-index: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tilt-card { transform: none !important; }
+}
+
+
 
 @media (prefers-reduced-motion: reduce) {
   .aura::before,
