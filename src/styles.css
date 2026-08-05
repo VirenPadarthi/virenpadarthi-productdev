@@ -67,9 +67,9 @@
   --color-silver: var(--silver);
   --color-ember: var(--ember);
   --font-sans:
-    "SF Pro Text", -apple-system, BlinkMacSystemFont, "Inter Tight", system-ui, sans-serif;
+    "SF Pro Text", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Inter Tight", system-ui, sans-serif;
   --font-display:
-    "New York", "SF Pro Display", "Newsreader", ui-serif, Georgia, serif;
+    "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Inter Tight", system-ui, sans-serif;
 }
 
 :root {
@@ -144,8 +144,8 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    font-weight: 500;
-    letter-spacing: -0.022em;
+    font-weight: 600;
+    letter-spacing: -0.028em;
     text-wrap: balance;
   }
 
@@ -173,6 +173,17 @@
     line-height: 1.55;
   }
 
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 
   ::selection {
     background: color-mix(in oklab, var(--gold) 32%, transparent);
