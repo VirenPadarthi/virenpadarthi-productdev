@@ -131,6 +131,10 @@
 
   body {
     background-color: var(--color-background);
+    background-image:
+      radial-gradient(60rem 40rem at 78% -8%, color-mix(in oklab, var(--gold) 16%, transparent), transparent 70%),
+      radial-gradient(52rem 34rem at 4% 22%, color-mix(in oklab, var(--rose-gold) 13%, transparent), transparent 72%);
+    background-attachment: fixed;
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -146,26 +150,38 @@
   }
 
   ::selection {
-    background: color-mix(in oklab, var(--color-highlight) 25%, transparent);
+    background: color-mix(in oklab, var(--gold) 32%, transparent);
   }
 }
 
 @utility card-elevated {
-  background: var(--color-card);
-  border: 1px solid var(--color-border);
+  background: color-mix(in oklab, var(--color-card) 92%, var(--gold) 8%);
+  border: 1px solid color-mix(in oklab, var(--gold) 32%, var(--color-border));
   box-shadow:
+    0 1px 0 color-mix(in oklab, var(--gold) 22%, transparent) inset,
     0 1px 2px oklch(0.18 0 0 / 0.04),
-    0 12px 40px -18px oklch(0.18 0 0 / 0.14);
+    0 14px 44px -20px color-mix(in oklab, var(--rose-gold) 45%, transparent);
 }
 
 @utility lift {
   transition:
     transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease;
   &:hover {
     transform: translateY(-3px);
-    box-shadow: 0 20px 50px -20px oklch(0.18 0 0 / 0.22);
+    border-color: color-mix(in oklab, var(--gold) 62%, transparent);
+    box-shadow: 0 24px 56px -22px color-mix(in oklab, var(--rose-gold) 60%, transparent);
   }
+}
+
+@utility rule-lux {
+  height: 1px;
+  background: linear-gradient(90deg, color-mix(in oklab, var(--gold) 75%, transparent), transparent);
+}
+
+@utility bg-rose-lux {
+  background: var(--gradient-rose);
 }
 
 @media (prefers-reduced-motion: reduce) {
