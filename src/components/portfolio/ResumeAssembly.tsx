@@ -107,7 +107,7 @@ function PartCard({
   return (
     <motion.div
       style={style}
-      className={`group relative rounded-2xl bg-card/90 p-6 card-elevated ${part.aura}`}
+      className={`group relative rounded-2xl bg-card p-6 card-elevated ${part.aura}`}
     >
       <div className="flex items-start justify-between gap-4">
         <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl hairline-gold bg-secondary/70">
@@ -295,7 +295,7 @@ export function ResumeAssembly() {
                     <p className="text-sm font-medium text-foreground">
                       Viren Padarthi — Resume.pdf
                     </p>
-                    <p className="text-xs text-muted-foreground">Fully assembled · 1 page</p>
+                    <p className="text-xs text-muted-foreground">Fully assembled · live preview</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
