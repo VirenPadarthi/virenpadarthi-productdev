@@ -3,6 +3,9 @@ import { Menu, X } from "lucide-react";
 import { NAV_LINKS } from "./data";
 import { cn } from "@/lib/utils";
 
+const NAV_AURAS = ["aura-rose", "aura-amber", "aura-steel", "aura-seagreen", "aura-pink"] as const;
+
+
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
