@@ -42,7 +42,7 @@ const PARTS: Part[] = [
   {
     title: "Products",
     icon: Rocket,
-    lines: ["Schooler — Academic OS", "Who's Dat! — AI wildlife ID", "FlyBack · TAXXY"],
+    lines: ["Schooler — Academic OS", "Who's Dat! — AI wildlife ID", "FlyBack & TAXXY"],
     aura: "aura aura-rose",
     from: { x: 440, y: -140, rotX: 30, rotY: 48, rotZ: 10 },
     start: 0.12,
@@ -60,7 +60,7 @@ const PARTS: Part[] = [
   {
     title: "Leadership",
     icon: Users,
-    lines: ["Crew Lead — KU Memorial Union", "Lab Assistant — Narayana Jr. College", "Operations · Mentoring"],
+    lines: ["Crew Lead — KU Memorial Union", "Lab Assistant — Narayana Jr. College", "Operations and Mentoring"],
     aura: "aura aura-jade",
     from: { x: 400, y: 260, rotX: -28, rotY: 42, rotZ: -14 },
     start: 0.28,
@@ -226,11 +226,11 @@ export function ResumeAssembly() {
             <div className="flex items-center gap-3">
               <span className="h-px w-10 rule-lux" />
               <p className="text-xs font-semibold uppercase tracking-[0.28em] text-lux">
-                Resume, assembled
+                RESUME..._
               </p>
             </div>
             <h2 className="mt-4 max-w-3xl text-4xl font-semibold leading-[1.05] text-foreground sm:text-5xl md:text-6xl">
-              The {"\u00a0"}{"\n"}{"\u00a0\u00a0\u00a0 \u00a0"} <span className="text-lux">one document.</span>
+              the{"\u00a0"}one Document.
             </h2>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
               Scroll — education, products, stack and leadership fly in and lock onto the chassis
@@ -292,7 +292,7 @@ export function ResumeAssembly() {
                   </span>
                   <div>
                     <p className="text-sm font-medium text-foreground">
-                      Viren Padarthi — Resume.pdf
+                      Viren Padarhti - Resume
                     </p>
                     <p className="text-xs text-muted-foreground">Fully assembled · live preview</p>
                   </div>
