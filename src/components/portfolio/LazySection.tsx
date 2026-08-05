@@ -8,10 +8,12 @@ export function LazySection({
   children,
   minHeight = "70vh",
   rootMargin = "600px 0px",
+  placeholder,
 }: {
   children: ReactNode;
   minHeight?: string;
   rootMargin?: string;
+  placeholder?: ReactNode;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
@@ -37,9 +39,12 @@ export function LazySection({
     return () => io.disconnect();
   }, [visible, rootMargin]);
 
+  const fallback = placeholder ?? <div style={{ minHeight }} />;
+
   return (
     <div ref={ref} style={visible ? undefined : { minHeight }}>
-      {visible ? <Suspense fallback={<div style={{ minHeight }} />}>{children}</Suspense> : null}
+      {visible ? <Suspense fallback={fallback}>{children}</Suspense> : fallback}
     </div>
   );
 }
+
