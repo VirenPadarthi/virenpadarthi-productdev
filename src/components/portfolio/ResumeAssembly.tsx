@@ -105,10 +105,8 @@ function PartCard({
       };
 
   return (
-    <motion.div
-      style={style}
-      className={`group relative rounded-2xl bg-card p-6 card-elevated ${part.aura}`}
-    >
+    <motion.div style={style} className={`relative rounded-2xl ${part.aura}`}>
+      <div className="relative z-10 h-full rounded-2xl bg-card p-6 card-elevated">
       <div className="flex items-start justify-between gap-4">
         <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl hairline-gold bg-secondary/70">
           <Icon className="h-4.5 w-4.5 text-highlight" />
@@ -126,7 +124,8 @@ function PartCard({
             {line}
           </li>
         ))}
-      </ul>
+        </ul>
+      </div>
     </motion.div>
   );
 }
