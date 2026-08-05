@@ -57,8 +57,9 @@ function Index() {
         <Projects />
         <Experience />
         <Skills />
-        <Resume />
         <Contact />
+        <Resume />
+        <ResumeAssembly />
       </main>
       <Footer />
     </div>
