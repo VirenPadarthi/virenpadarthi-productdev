@@ -104,6 +104,7 @@
   --royal-blue: oklch(0.52 0.176 265);
   --sapphire: oklch(0.72 0.176 152);
   --ember: oklch(0.66 0.165 38);
+  --success: oklch(0.74 0.176 146);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.977 0.011 88);
   --border: oklch(0.912 0.019 82);
