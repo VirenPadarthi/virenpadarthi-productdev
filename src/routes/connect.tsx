@@ -253,8 +253,14 @@ function ConnectPage() {
               <Step number={1}>
                 Copy this one-line command and run it in your terminal:
                 <div className="mt-3 flex items-start gap-3 rounded-2xl border border-border bg-secondary p-4">
-                  <code className="min-w-0 flex-1 break-all text-xs text-foreground">{claudeCodeCommand}</code>
-                  <CopyButton text={claudeCodeCommand} label="Claude Code install command" />
+                  {mcpUrl ? (
+                    <>
+                      <code className="min-w-0 flex-1 break-all text-xs text-foreground">{claudeCodeCommand}</code>
+                      <CopyButton text={claudeCodeCommand} label="Claude Code install command" />
+                    </>
+                  ) : (
+                    <span className="text-sm text-muted-foreground">Loading command…</span>
+                  )}
                 </div>
               </Step>
               <Step number={2}>
