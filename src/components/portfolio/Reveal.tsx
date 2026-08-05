@@ -33,7 +33,10 @@ export function SectionHeading({
 }) {
   return (
     <Reveal className="max-w-2xl">
-      <p className="text-xs font-semibold uppercase tracking-[0.22em] text-highlight">{eyebrow}</p>
+      <div className="flex items-center gap-3">
+        <span className="h-px w-10 rule-lux" />
+        <p className="text-xs font-semibold uppercase tracking-[0.28em] text-lux">{eyebrow}</p>
+      </div>
       <h2 className="mt-4 text-4xl font-semibold leading-[1.05] text-foreground sm:text-5xl md:text-6xl">
         {title}
       </h2>
