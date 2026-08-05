@@ -96,7 +96,7 @@ export const PROJECTS: Project[] = [
     tech: ["Lovable", "React", "TypeScript", "Supabase"],
     learning: "Explored enterprise workflow design, logistics interfaces and B2B product thinking.",
     image: flybackAsset.url,
-    demo: "https://secure-item-rescue.lovable.app",
+    demo: "https://flybackports.lovable.app",
     github: "https://github.com/VirenPadarthi",
   },
   {
