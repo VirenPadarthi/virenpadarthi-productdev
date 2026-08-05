@@ -37,7 +37,7 @@ export function Contact() {
                 rel="noreferrer"
                 className="group flex h-full flex-col justify-between rounded-3xl border border-primary-foreground/15 bg-primary-foreground/5 p-7 transition-all duration-300 hover:-translate-y-1 hover:border-highlight/60 hover:bg-primary-foreground/10"
               >
-                <link.icon className="h-5 w-5 text-highlight" />
+                <link.icon className="h-7 w-7" />
                 <div className="mt-10">
                   <div className="flex items-center gap-2 text-lg font-medium text-primary-foreground">
                     {link.label}
