@@ -14,8 +14,9 @@ export function Skills() {
         <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {SKILL_GROUPS.map((group, i) => (
             <Reveal key={group.title} delay={i * 0.06}>
-              <article
-                className={`h-full rounded-3xl p-8 card-elevated lift ${auraFor(i)}`}
+              <a
+                href="#projects"
+                className={`block h-full rounded-3xl p-8 card-elevated lift ${auraFor(i)}`}
                 style={auraDelay(i)}
               >
                 <div className="flex items-baseline justify-between">
@@ -32,7 +33,7 @@ export function Skills() {
                     </span>
                   ))}
                 </div>
-              </article>
+              </a>
             </Reveal>
           ))}
         </div>

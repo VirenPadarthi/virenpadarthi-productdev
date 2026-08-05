@@ -35,17 +35,24 @@ export function About() {
               </p>
               <div className="mt-10 grid grid-cols-2 gap-6 border-t border-primary-foreground/15 pt-8">
                 {[
-                  ["04", "Products shipped"],
-                  ["2027", "Graduating class"],
-                  ["AI", "Core specialty"],
-                  ["KU", "University of Kansas"],
-                ].map(([k, v]) => (
-                  <div key={v}>
+                  ["04", "Products shipped", "#projects"],
+                  ["2027", "Graduating class", "#resume"],
+                  ["AI", "Core specialty", "#skills"],
+                  ["KU", "University of Kansas", "https://ku.edu"],
+                ].map(([k, v, href]) => (
+                  <a
+                    key={v}
+                    href={href}
+                    {...(href!.startsWith("http")
+                      ? { target: "_blank", rel: "noreferrer" }
+                      : {})}
+                    className="group block transition-transform duration-300 hover:-translate-y-0.5"
+                  >
                     <p className="font-display text-2xl font-semibold text-gold">{k}</p>
-                    <p className="mt-1 text-xs uppercase tracking-[0.14em] text-primary-foreground/60">
+                    <p className="mt-1 text-xs uppercase tracking-[0.14em] text-primary-foreground/60 transition-colors duration-300 group-hover:text-primary-foreground">
                       {v}
                     </p>
-                  </div>
+                  </a>
                 ))}
               </div>
             </div>
@@ -53,44 +60,59 @@ export function About() {
 
           <div className="flex flex-col gap-5">
             <Reveal delay={0.06}>
-              <article className={`rounded-3xl p-8 card-elevated lift ${auraFor(4)}`} style={auraDelay(4)}>
+              <a
+                href="#experience"
+                className={`block rounded-3xl p-8 card-elevated lift ${auraFor(4)}`}
+                style={auraDelay(4)}
+              >
                 <h3 className="text-xl font-semibold text-foreground">Who I Am</h3>
                 <p className="mt-3 leading-relaxed text-muted-foreground">
                   Computer Science student at the University of Kansas passionate about building
                   AI-powered software and solving practical user problems through rapid MVP
                   development.
                 </p>
-              </article>
+              </a>
             </Reveal>
 
             <Reveal delay={0.12}>
-              <article className={`rounded-3xl p-8 card-elevated lift ${auraFor(5)}`} style={auraDelay(5)}>
+              <a
+                href="#projects"
+                className={`block rounded-3xl p-8 card-elevated lift ${auraFor(5)}`}
+                style={auraDelay(5)}
+              >
                 <h3 className="text-xl font-semibold text-foreground">Current Focus</h3>
                 <p className="mt-3 leading-relaxed text-muted-foreground">
                   Building production-ready MVPs while mastering the fields of UI/UX, Product Science
                   and AI .
                 </p>
-              </article>
+              </a>
             </Reveal>
 
             <Reveal delay={0.18}>
-              <article className={`rounded-3xl p-8 card-elevated lift ${auraFor(6)}`} style={auraDelay(6)}>
+              <a
+                href="#skills"
+                className={`block rounded-3xl p-8 card-elevated lift ${auraFor(6)}`}
+                style={auraDelay(6)}
+              >
                 <h3 className="text-xl font-semibold text-foreground">What I Love</h3>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {LOVES.map((item) => (
                     <span
                       key={item}
-                      className="rounded-full border border-border bg-secondary px-3.5 py-1.5 text-sm text-secondary-foreground"
+                      className="rounded-full border border-border bg-secondary px-3.5 py-1.5 text-sm text-secondary-foreground transition-colors duration-300 hover:border-highlight hover:text-foreground"
                     >
                       {item}
                     </span>
                   ))}
                 </div>
-              </article>
+              </a>
             </Reveal>
 
             <Reveal delay={0.24}>
-              <article className="rounded-3xl bg-primary p-8 text-primary-foreground">
+              <a
+                href="#contact"
+                className="block rounded-3xl bg-primary p-8 text-primary-foreground transition-transform duration-300 hover:-translate-y-1"
+              >
                 <h3 className="text-xl font-semibold">Current Mission</h3>
                 <ul className="mt-4 space-y-2 text-primary-foreground/80">
                   {[
@@ -104,7 +126,7 @@ export function About() {
                     </li>
                   ))}
                 </ul>
-              </article>
+              </a>
             </Reveal>
           </div>
         </div>

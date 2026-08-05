@@ -1,4 +1,4 @@
-import { EXPERIENCE } from "./data";
+import { EXPERIENCE, LINKEDIN } from "./data";
 import { Reveal, SectionHeading } from "./Reveal";
 
 export function Experience() {
@@ -10,10 +10,15 @@ export function Experience() {
         <div className="mt-16 max-w-3xl">
           {EXPERIENCE.map((item, i) => (
             <Reveal key={item.role} delay={i * 0.08}>
-              <div className="relative border-l border-border pb-12 pl-8 last:pb-0">
+              <a
+                href={LINKEDIN}
+                target="_blank"
+                rel="noreferrer"
+                className="group relative block border-l border-border pb-12 pl-8 transition-colors duration-300 hover:border-highlight last:pb-0"
+              >
                 <span className="absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full bg-highlight" />
                 <p className="text-sm text-muted-foreground">{item.period}</p>
-                <h3 className="mt-2 text-2xl font-semibold text-foreground md:text-3xl">
+                <h3 className="mt-2 text-2xl font-semibold text-foreground transition-colors duration-300 group-hover:text-highlight md:text-3xl">
                   {item.role}
                 </h3>
                 <p className="mt-1 text-base text-foreground">{item.org}</p>
@@ -28,7 +33,7 @@ export function Experience() {
                     </span>
                   ))}
                 </div>
-              </div>
+              </a>
             </Reveal>
           ))}
         </div>
