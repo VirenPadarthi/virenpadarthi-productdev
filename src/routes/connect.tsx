@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, Check, Copy, RefreshCw, Terminal } from "lucide-react";
-import { Reveal, SectionHeading } from "@/components/portfolio/Reveal";
 import { cn } from "@/lib/utils";
 
 const APP_NAME = "Viren's Product Studio";
@@ -33,7 +32,7 @@ function CopyButton({ text, label }: { text: string; label: string }) {
     <button
       type="button"
       onClick={copy}
-      className="group inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-sm font-medium text-foreground transition-all hover:border-highlight hover:bg-accent"
+      className="group inline-flex shrink-0 items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-sm font-medium text-foreground transition-all hover:border-highlight hover:bg-accent"
       aria-label={copied ? "Copied" : `Copy ${label}`}
     >
       {copied ? (
@@ -69,21 +68,19 @@ function ClientCard({
   refresh: React.ReactNode;
 }) {
   return (
-    <Reveal>
-      <div className="rounded-3xl border border-border bg-card p-7 transition-all duration-300 hover:border-highlight/60 hover:shadow-lg">
-        <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-accent">
-            <Icon className="h-5 w-5 text-highlight" />
-          </div>
-          <h3 className="text-xl font-semibold text-foreground">{title}</h3>
+    <div className="rounded-3xl border border-border bg-card p-7 transition-all duration-300 hover:border-highlight/60 hover:shadow-lg">
+      <div className="flex items-center gap-3">
+        <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-accent">
+          <Icon className="h-5 w-5 text-highlight" />
         </div>
-        <ol className="mt-6 space-y-4">{children}</ol>
-        <div className="mt-8 border-t border-border pt-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-lux">After the app changes</p>
-          <ol className="mt-4 space-y-3 text-sm text-muted-foreground">{refresh}</ol>
-        </div>
+        <h3 className="text-xl font-semibold text-foreground">{title}</h3>
       </div>
-    </Reveal>
+      <ol className="mt-6 space-y-4">{children}</ol>
+      <div className="mt-8 border-t border-border pt-6">
+        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-lux">After the app changes</p>
+        <ol className="mt-4 space-y-3 text-sm text-muted-foreground">{refresh}</ol>
+      </div>
+    </div>
   );
 }
 
@@ -158,25 +155,30 @@ function ConnectPage() {
 
       <main className="px-6 pb-24 pt-32 md:pt-40">
         <div className="mx-auto max-w-6xl">
-          <SectionHeading
-            eyebrow="Agent integrations"
-            title="Connect an AI assistant."
-            description="Paste the URL below into ChatGPT, Claude, or any MCP client so it can read this portfolio's tools and content directly."
-          />
-
-          <Reveal delay={0.1}>
-            <div className="mt-10 rounded-3xl border border-highlight/40 bg-card p-6 glow-gold md:p-8">
-              <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-                <div className="min-w-0">
-                  <p className="text-xs font-semibold uppercase tracking-[0.22em] text-lux">MCP server URL</p>
-                  <p className={cn("mt-2 break-all font-mono text-sm text-foreground", !mcpUrl && "text-muted-foreground")}>
-                    {mcpUrl || "Loading…"}
-                  </p>
-                </div>
-                <CopyButton text={mcpUrl} label="MCP server URL" />
-              </div>
+          <div className="max-w-2xl">
+            <div className="flex items-center gap-3">
+              <span className="h-px w-10 rule-lux" />
+              <p className="text-xs font-semibold uppercase tracking-[0.28em] text-lux">Agent integrations</p>
             </div>
-          </Reveal>
+            <h1 className="mt-4 text-4xl font-semibold leading-[1.05] text-foreground sm:text-5xl md:text-6xl">
+              Connect an AI assistant.
+            </h1>
+            <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+              Paste the URL below into ChatGPT, Claude, or any MCP client so it can read this portfolio's tools and content directly.
+            </p>
+          </div>
+
+          <div className="mt-10 rounded-3xl border border-highlight/40 bg-card p-6 glow-gold md:p-8">
+            <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+              <div className="min-w-0">
+                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-lux">MCP server URL</p>
+                <p className={cn("mt-2 break-all font-mono text-sm text-foreground", !mcpUrl && "text-muted-foreground")}>
+                  {mcpUrl || "Loading…"}
+                </p>
+              </div>
+              <CopyButton text={mcpUrl} label="MCP server URL" />
+            </div>
+          </div>
 
           <div className="mt-16 grid gap-6 md:grid-cols-2">
             <ClientCard title="ChatGPT" icon={RefreshCw} refresh={
@@ -290,14 +292,12 @@ function ConnectPage() {
             </ClientCard>
           </div>
 
-          <Reveal delay={0.2}>
-            <div className="mt-16 rounded-3xl border border-border bg-card p-7 md:p-10">
-              <h3 className="text-xl font-semibold text-foreground">What the assistant can do</h3>
-              <p className="mt-3 text-muted-foreground">
-                Once connected, the assistant can read Viren Padarthi's profile, list portfolio projects, pull full project case studies, and grab the resume PDF link — all directly from this site.
-              </p>
-            </div>
-          </Reveal>
+          <div className="mt-16 rounded-3xl border border-border bg-card p-7 md:p-10">
+            <h3 className="text-xl font-semibold text-foreground">What the assistant can do</h3>
+            <p className="mt-3 text-muted-foreground">
+              Once connected, the assistant can read Viren Padarthi's profile, list portfolio projects, pull full project case studies, and grab the resume PDF link — all directly from this site.
+            </p>
+          </div>
         </div>
       </main>
 
