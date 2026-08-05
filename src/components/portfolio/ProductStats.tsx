@@ -53,7 +53,7 @@ function Row({
         </span>
         <span className="pb-2">
           <span className="block text-[0.6rem] font-semibold uppercase tracking-[0.28em] text-background/40">
-            {index}
+            {"\n"}
           </span>
           <span className="block text-sm font-medium uppercase tracking-[0.18em] text-background/70">
             {label}

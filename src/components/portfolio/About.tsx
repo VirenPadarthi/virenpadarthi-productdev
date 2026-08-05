@@ -66,8 +66,8 @@ export function About() {
               <article className="rounded-3xl p-8 card-elevated lift">
                 <h3 className="text-xl font-semibold text-foreground">Current Focus</h3>
                 <p className="mt-3 leading-relaxed text-muted-foreground">
-                  Building production-ready MVPs while pursuing Software Engineering, Product
-                  Engineering and AI internships.
+                  Building production-ready MVPs while mastering the fields of UI/UX, Product Science
+                  and AI .
                 </p>
               </article>
             </Reveal>
@@ -92,14 +92,16 @@ export function About() {
               <article className="rounded-3xl bg-primary p-8 text-primary-foreground">
                 <h3 className="text-xl font-semibold">Current Mission</h3>
                 <ul className="mt-4 space-y-2 text-primary-foreground/80">
-                  {["Learn", "Build", "Ship"].map(
-                    (line) => (
-                      <li key={line} className="flex items-center gap-3">
-                        <span className="h-1 w-1 rounded-full bg-highlight" />
-                        {line}
-                      </li>
-                    ),
-                  )}
+                  {[
+                    "Learning On-Demand Skillsets\u00a0",
+                    "Designing Workflows",
+                    "Providing\u00a0 Solutions",
+                  ].map((line) => (
+                    <li key={line} className="flex items-center gap-3">
+                      <span className="h-1 w-1 rounded-full bg-highlight" />
+                      {line}
+                    </li>
+                  ))}
                 </ul>
               </article>
             </Reveal>

@@ -21,8 +21,9 @@ export function Contact() {
             Let&apos;s Build Something Meaningful.
           </h2>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-primary-foreground/70">
-            Open to software engineering, product engineering and AI internships — and always up for
-            a conversation about products worth building.
+            Open to Software, Product and AI Engineering{"\u00a0"}internships
+            {"\n"}
+            Always up for a conversation for products worth hailing.
           </p>
         </Reveal>
 

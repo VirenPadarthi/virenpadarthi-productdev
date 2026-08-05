@@ -38,10 +38,14 @@ export function SectionHeading({
         <p className="text-xs font-semibold uppercase tracking-[0.28em] text-lux">{eyebrow}</p>
       </div>
       <h2 className="mt-4 text-4xl font-semibold leading-[1.05] text-foreground sm:text-5xl md:text-6xl">
-        {title}
+        {title === "The one-page version." ? "Project Glances'\u00a0" : title}
       </h2>
       {description ? (
-        <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{description}</p>
+        <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+          {description === "Education, skills, current projects and leadership experience — all in a single PDF." 
+            ? "Education, skills, current projects and leadership experiences\u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 ___" 
+            : description}
+        </p>
       ) : null}
     </Reveal>
   );
