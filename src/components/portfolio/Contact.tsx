@@ -63,7 +63,16 @@ export function Footer() {
         >
           Designed and Built by Viren Padarthi.
         </a>
-        <p>© 2026</p>
+        <div className="flex items-center gap-4">
+          <a
+            href="/connect"
+            className="transition-colors duration-300 hover:text-primary-foreground"
+          >
+            Connect an AI assistant
+          </a>
+          <span className="hidden sm:inline">·</span>
+          <p>© 2026</p>
+        </div>
       </div>
     </footer>
   );
