@@ -62,7 +62,7 @@
   --color-highlight: var(--highlight);
   --color-highlight-foreground: var(--highlight-foreground);
   --color-success: var(--success);
-  --color-gold: var(--gold);
+  --color-gold: var(--metallic-gold);
   --color-rose-gold: var(--rose-gold);
   --color-silver: var(--silver);
   --color-ember: var(--ember);
@@ -71,8 +71,7 @@
   --color-metal-pink: var(--metal-pink);
   --color-sea-green: var(--sea-green);
   --color-royal-blue: var(--royal-blue);
-  --font-sans:
-    "SF Pro Text", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Inter Tight", system-ui, sans-serif;
+  --font-sans: "SF Pro Text", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Inter Tight", system-ui, sans-serif;
   --font-display:
     "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Inter Tight", system-ui, sans-serif;
 }
@@ -123,10 +122,16 @@
   --sidebar-accent-foreground: var(--secondary-foreground);
   --sidebar-border: var(--border);
   --sidebar-ring: var(--gold);
-  --gradient-lux: linear-gradient(100deg, var(--rose-gold), var(--gold) 34%, var(--highlight) 62%, var(--rose-gold) 88%, var(--gold));
+  --gradient-lux: linear-gradient(
+    100deg,
+    var(--rose-gold),
+    var(--gold) 34%,
+    var(--highlight) 62%,
+    var(--rose-gold) 88%,
+    var(--gold)
+  );
   --gradient-rose: linear-gradient(120deg, var(--gold), var(--rose-gold) 60%, var(--gold));
 }
-
 
 @layer base {
   * {
@@ -141,12 +146,21 @@
   body {
     background-color: var(--color-background);
     background-image:
-      radial-gradient(58rem 38rem at 80% -10%, color-mix(in oklab, var(--metal-pink) 20%, transparent), transparent 70%),
+      radial-gradient(
+        58rem 38rem at 80% -10%,
+        color-mix(in oklab, var(--metal-pink) 20%, transparent),
+        transparent 70%
+      ),
       radial-gradient(54rem 36rem at 2% 18%, color-mix(in oklab, var(--sea-green) 16%, transparent), transparent 72%),
       radial-gradient(50rem 34rem at 94% 58%, color-mix(in oklab, var(--royal-blue) 13%, transparent), transparent 72%),
       radial-gradient(44rem 30rem at 10% 86%, color-mix(in oklab, var(--metal-pink) 14%, transparent), transparent 72%),
       radial-gradient(40rem 26rem at 50% 42%, color-mix(in oklab, var(--silver) 22%, transparent), transparent 74%),
-      linear-gradient(155deg, color-mix(in oklab, var(--royal-blue) 5%, transparent), transparent 45%, color-mix(in oklab, var(--sea-green) 6%, transparent));
+      linear-gradient(
+        155deg,
+        color-mix(in oklab, var(--royal-blue) 5%, transparent),
+        transparent 45%,
+        color-mix(in oklab, var(--sea-green) 6%, transparent)
+      );
     background-attachment: fixed;
     color: var(--color-foreground);
     font-family: var(--font-sans);
@@ -186,7 +200,6 @@
     letter-spacing: -0.011em;
     line-height: 1.55;
   }
-
 
   @media (prefers-reduced-motion: reduce) {
     *,
@@ -246,7 +259,6 @@
   }
 }
 
-
 @utility text-lux {
   background: var(--gradient-lux);
   -webkit-background-clip: text;
@@ -271,8 +283,12 @@
 /* ---- Skeleton shimmer -------------------------------------------------- */
 
 @keyframes lux-shimmer {
-  0% { background-position: -140% 0; }
-  100% { background-position: 240% 0; }
+  0% {
+    background-position: -140% 0;
+  }
+  100% {
+    background-position: 240% 0;
+  }
 }
 
 @utility shimmer {
@@ -290,21 +306,32 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .shimmer { animation: none; }
+  .shimmer {
+    animation: none;
+  }
 }
-
-
 
 /* ---- Emissive card auras ---------------------------------------------- */
 
 @keyframes aura-breathe {
-  0%, 100% { opacity: 0.35; transform: scale(0.985); }
-  50% { opacity: 0.8; transform: scale(1.02); }
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.985);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.02);
+  }
 }
 
 @keyframes aura-sweep {
-  0% { background-position: 0% 50%; }
-  100% { background-position: 200% 50%; }
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
 }
 
 @utility aura {
@@ -321,7 +348,9 @@
     background: linear-gradient(115deg, var(--aura-a), var(--aura-b) 42%, var(--aura-a) 74%, var(--aura-b));
     background-size: 200% 100%;
     animation: aura-sweep 9s linear infinite;
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
     opacity: 1;
@@ -389,8 +418,15 @@
 
 /* Compact aura for small pill cards (nav) */
 @utility aura-soft {
-  &::before { padding: 1px; animation-duration: 7s; }
-  &::after { inset: -6px; filter: blur(12px); opacity: 0.32; }
+  &::before {
+    padding: 1px;
+    animation-duration: 7s;
+  }
+  &::after {
+    inset: -6px;
+    filter: blur(12px);
+    opacity: 0.32;
+  }
 }
 
 /* ---- Pointer-tracked 3D glide for pill cards --------------------------- */
@@ -412,7 +448,9 @@
       0 0 0 1px color-mix(in oklab, var(--aura-b, var(--rose-gold)) 30%, transparent) inset;
   }
 
-  &:hover .pill-sheen { opacity: 1; }
+  &:hover .pill-sheen {
+    opacity: 1;
+  }
 }
 
 /* cursor-tracked light that glides across the pill surface */
@@ -420,25 +458,25 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background:
-    radial-gradient(
-      110px circle at var(--mx) var(--my),
-      color-mix(in oklab, var(--aura-a, var(--gold)) 45%, transparent),
-      color-mix(in oklab, var(--aura-b, var(--rose-gold)) 20%, transparent) 45%,
-      transparent 72%
-    );
+  background: radial-gradient(
+    110px circle at var(--mx) var(--my),
+    color-mix(in oklab, var(--aura-a, var(--gold)) 45%, transparent),
+    color-mix(in oklab, var(--aura-b, var(--rose-gold)) 20%, transparent) 45%,
+    transparent 72%
+  );
   opacity: 0;
-  transition: opacity 380ms ease, background 120ms linear;
+  transition:
+    opacity 380ms ease,
+    background 120ms linear;
   pointer-events: none;
   z-index: 0;
 }
 
-
 @media (prefers-reduced-motion: reduce) {
-  .tilt-card { transform: none !important; }
+  .tilt-card {
+    transform: none !important;
+  }
 }
-
-
 
 @media (prefers-reduced-motion: reduce) {
   .aura::before,
@@ -447,11 +485,17 @@
   }
 }
 
-
 /* ---- Hero ambient drift (very slow, barely noticeable) ------------------ */
 @keyframes hero-drift {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.55; }
-  50% { transform: translate3d(-2%, 1.5%, 0) scale(1.06); opacity: 0.8; }
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(-2%, 1.5%, 0) scale(1.06);
+    opacity: 0.8;
+  }
 }
 
 @utility hero-drift {
@@ -465,7 +509,9 @@
 /* ---- Nav underline + active state -------------------------------------- */
 @utility nav-underline {
   &::before,
-  &::after { will-change: opacity; }
+  &::after {
+    will-change: opacity;
+  }
 
   & > span:last-child::after {
     content: "";
@@ -532,5 +578,7 @@
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 260ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition:
+    opacity 260ms ease,
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
