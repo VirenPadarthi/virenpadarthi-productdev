@@ -1,39 +1,39 @@
-import { SKILL_GROUPS, SKILL_NOTES } from "./data";
+import { SKILL_GROUPS } from "./data";
 import { Reveal, SectionHeading } from "./Reveal";
 import { auraDelay, auraFor } from "./aura";
 
 export function Skills() {
   return (
-    <section id="skills" className="border-t border-border px-6 py-32 md:py-44">
+    <section id="skills" className="border-t border-border px-6 py-24 md:py-36">
       <div className="mx-auto max-w-6xl">
         <SectionHeading
           eyebrow="Skills"
           title="The toolkit behind the products."
-          description="Hover any pill to see how I actually use it."
         />
 
-        <div className="mt-20 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {SKILL_GROUPS.map((group, i) => (
-            <Reveal key={group.title} delay={i * 0.07}>
-              <div
-                className={`h-full rounded-3xl p-8 card-elevated lift ${auraFor(i)}`}
+            <Reveal key={group.title} delay={i * 0.06}>
+              <a
+                href="#projects"
+                className={`block h-full rounded-3xl p-8 card-elevated lift ${auraFor(i)}`}
                 style={auraDelay(i)}
               >
-                <h3 className="text-lg font-semibold text-foreground">{group.title}</h3>
-                <div className="mt-6 flex flex-wrap gap-2.5">
+                <div className="flex items-baseline justify-between">
+                  <h3 className="text-lg font-semibold text-foreground">{group.title}</h3>
+                  <span className="text-xs font-medium text-muted-foreground"></span>
+                </div>
+                <div className="mt-5 flex flex-wrap gap-2">
                   {group.items.map((item) => (
                     <span
                       key={item}
-                      className="skill-pill rounded-full border border-border bg-secondary px-4 py-2 text-sm text-secondary-foreground"
+                      className="rounded-full border border-border bg-secondary px-3.5 py-1.5 text-sm text-secondary-foreground transition-colors duration-300 hover:border-highlight hover:text-foreground"
                     >
-                      <span className="relative z-[1]">{item}</span>
-                      {SKILL_NOTES[item] ? (
-                        <span className="skill-note">{SKILL_NOTES[item]}</span>
-                      ) : null}
+                      {item}
                     </span>
                   ))}
                 </div>
-              </div>
+              </a>
             </Reveal>
           ))}
         </div>

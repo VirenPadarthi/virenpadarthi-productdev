@@ -1,4 +1,3 @@
-import { motion } from "motion/react";
 import { auraDelay, auraFor } from "./aura";
 import { Reveal, SectionHeading } from "./Reveal";
 
@@ -13,83 +12,53 @@ const LOVES = [
 
 export function About() {
   return (
-    <section id="about" className="border-t border-border px-6 py-32 md:py-44">
+    <section id="about" className="border-t border-border px-6 py-24 md:py-36">
       <div className="mx-auto max-w-6xl">
-        <SectionHeading
-          eyebrow="About"
-          title="Product thinking, shipped as software."
-          description="A short read on who I am and what I'm building right now."
-        />
+        <SectionHeading eyebrow="About" title="Product thinking, shipped as software." />
 
-        <div className="mt-20 grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+        <div className="mt-16 grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <Reveal>
-            <div className="relative">
-              <div className="relative overflow-hidden rounded-3xl bg-primary p-10 text-primary-foreground glow-gold">
-                <div
-                  aria-hidden
-                  className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full opacity-40 blur-3xl bg-lux"
-                />
-                <p className="text-[0.68rem] font-semibold uppercase tracking-[0.3em] text-gold">
-                  Viren Padarthi
-                </p>
-                <p className="mt-8 font-display text-5xl font-semibold leading-[0.95] tracking-tight">
-                  <span className="text-lux">Design.</span>
-                  <br />
-                  <span className="text-lux">Build.</span>
-                  <br />
-                  <span className="text-lux">Ship.</span>
-                </p>
-                <div className="mt-12 grid grid-cols-2 gap-6 border-t border-primary-foreground/15 pt-8">
-                  {[
-                    ["04", "Products shipped", "#projects"],
-                    ["2027", "Graduating class", "#resume"],
-                    ["AI", "Core specialty", "#skills"],
-                    ["KU", "University of Kansas", "https://ku.edu"],
-                  ].map(([k, v, href]) => (
-                    <a
-                      key={v}
-                      href={href}
-                      {...(href!.startsWith("http")
-                        ? { target: "_blank", rel: "noreferrer" }
-                        : {})}
-                      className="group block transition-transform duration-300 hover:-translate-y-0.5"
-                    >
-                      <p className="font-display text-2xl font-semibold text-gold">{k}</p>
-                      <p className="mt-1 text-xs uppercase tracking-[0.14em] text-primary-foreground/60 transition-colors duration-300 group-hover:text-primary-foreground">
-                        {v}
-                      </p>
-                    </a>
-                  ))}
-                </div>
-              </div>
-
-              <div className="mt-5 flex flex-col gap-3 lg:absolute lg:-right-8 lg:top-10 lg:mt-0 lg:w-56">
+            <div className="relative overflow-hidden rounded-3xl bg-primary p-9 text-primary-foreground glow-gold">
+              <div
+                aria-hidden
+                className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full opacity-40 blur-3xl bg-lux"
+              />
+              <p className="text-[0.68rem] font-semibold uppercase tracking-[0.3em] text-gold">
+                Viren Padarthi
+              </p>
+              <p className="mt-6 font-display text-5xl font-semibold leading-[0.95] tracking-tight">
+                <span className="text-lux">Design.</span>
+                <br />
+                <span className="text-lux">Build.</span>
+                <br />
+                <span className="text-lux">Ship.</span>
+              </p>
+              <div className="mt-10 grid grid-cols-2 gap-6 border-t border-primary-foreground/15 pt-8">
                 {[
-                  { label: "Currently Building", value: "Schooler", href: "#projects" },
-                  { label: "Open To", value: "Internships", href: "#contact" },
-                  { label: "Focus", value: "AI Product Development", href: "#skills" },
-                ].map((card, i) => (
-                  <motion.a
-                    key={card.label}
-                    href={card.href}
-                    initial={{ opacity: 0, y: 22 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: "-60px" }}
-                    transition={{ duration: 0.7, delay: 0.15 + i * 0.12, ease: [0.22, 1, 0.36, 1] }}
-                    className="rounded-2xl hairline-gold bg-card/90 px-4 py-3 backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:border-highlight"
+                  ["04", "Products shipped", "#projects"],
+                  ["2027", "Graduating class", "#resume"],
+                  ["AI", "Core specialty", "#skills"],
+                  ["KU", "University of Kansas", "https://ku.edu"],
+                ].map(([k, v, href]) => (
+                  <a
+                    key={v}
+                    href={href}
+                    {...(href!.startsWith("http")
+                      ? { target: "_blank", rel: "noreferrer" }
+                      : {})}
+                    className="group block transition-transform duration-300 hover:-translate-y-0.5"
                   >
-                    <p className="text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-                      {card.label}
+                    <p className="font-display text-2xl font-semibold text-gold">{k}</p>
+                    <p className="mt-1 text-xs uppercase tracking-[0.14em] text-primary-foreground/60 transition-colors duration-300 group-hover:text-primary-foreground">
+                      {v}
                     </p>
-                    <p className="mt-1 text-sm font-medium text-foreground">{card.value}</p>
-                  </motion.a>
+                  </a>
                 ))}
               </div>
             </div>
           </Reveal>
 
-
-          <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-5">
             <Reveal delay={0.06}>
               <a
                 href="#experience"
