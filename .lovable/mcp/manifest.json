@@ -58,7 +58,7 @@
       {
         "name": "get_project",
         "title": "Get project details",
-        "description": "Get the full case study for one of Viren Padarthi's projects: problem, solution, features, tech stack, learnings and links.",
+        "description": "Get the full case study for one of Viren Padarthi's projects: problem, solution, features, tech stack, learnings, user flow, the key design trade-off or AI guardrail, and links.",
         "annotations": {
           "readOnlyHint": true,
           "idempotentHint": true,
