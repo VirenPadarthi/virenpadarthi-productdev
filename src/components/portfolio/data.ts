@@ -42,11 +42,11 @@ export const PROJECTS: Project[] = inFeaturedOrder<Project>([
   {
     name: "Who's Dat!",
     status: "LIVE",
-    category: "On; Thunkable)",
+    category: "AI Mobile App · Thunkable",
     problem:
       "Identifying wildlife by sound requires expertise, and existing solutions often provide poor mobile experiences.",
     solution:
-      "Designed and built an AI-powered mobile application capable of recording wildlife sounds and presenting informative identification results through a clean, accessible interface.",
+      "Built a mobile app that records wildlife sounds and returns species identifications, with saved history and maps.",
     features: [
       "Audio Recording",
       "Species Information",
@@ -67,7 +67,7 @@ export const PROJECTS: Project[] = inFeaturedOrder<Project>([
     problem:
       "University students constantly switch between Canvas, email, messaging apps, calendars and shared drives.",
     solution:
-      "Created a unified academic operating system combining communication, coursework, collaboration and AI-powered learning tools into one platform.",
+      "Built one place for coursework, course messaging, study groups and an AI study assistant, instead of spreading them across separate tools.",
     features: [
       "Academic Dashboard",
       "Course Workspaces",
@@ -112,7 +112,7 @@ export const PROJECTS: Project[] = inFeaturedOrder<Project>([
     problem:
       "Financial documents contain large amounts of unstructured data that are difficult to extract manually.",
     solution:
-      "Designed an AI-assisted workflow capable of extracting structured information from complex financial files.",
+      "Designed a prototype that turns financial documents into structured data, with uncertain fields marked for review.",
     features: [
       "LLM Processing",
       "Structured Extraction",

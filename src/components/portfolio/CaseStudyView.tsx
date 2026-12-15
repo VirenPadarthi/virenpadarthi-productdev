@@ -3,7 +3,6 @@ import { AlertTriangle, ArrowLeft, ArrowRight, ArrowUpRight, Github, Inbox } fro
 import type { CaseStudy, ScreenRow, ScreenState } from "@/lib/case-studies";
 import { CASE_STUDIES } from "@/lib/case-studies";
 import { cn } from "@/lib/utils";
-import { auraDelay, auraFor } from "./aura";
 import { PROJECTS } from "./data";
 import { StatusPill } from "./Projects";
 import { Reveal } from "./Reveal";
@@ -11,8 +10,8 @@ import { Reveal } from "./Reveal";
 function Eyebrow({ children }: { children: string }) {
   return (
     <div className="flex items-center gap-3">
-      <span className="h-px w-10 rule-lux" />
-      <p className="text-xs font-semibold uppercase tracking-[0.28em] text-lux">{children}</p>
+      <span className="h-px w-10 bg-highlight" />
+      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-highlight">{children}</p>
     </div>
   );
 }
@@ -137,7 +136,7 @@ export function CaseStudyView({ study }: { study: CaseStudy }) {
               </span>
             </div>
             <h1 className="mt-6 text-5xl font-semibold leading-[1.02] text-foreground sm:text-6xl md:text-7xl">
-              <span className="text-lux">{study.project}</span>
+              {study.project}
             </h1>
             <p className="mt-6 max-w-3xl text-xl leading-relaxed text-muted-foreground">{study.summary}</p>
 
@@ -198,7 +197,7 @@ export function CaseStudyView({ study }: { study: CaseStudy }) {
           >
             {study.flow.map((step, i) => (
               <Reveal key={step.title} delay={i * 0.06}>
-                <li className="relative h-full rounded-2xl border border-border bg-card p-5 card-elevated">
+                <li className="relative h-full rounded-2xl border border-border bg-card p-5">
                   <div className="flex items-center gap-3">
                     <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground">
                       {i + 1}
@@ -282,7 +281,7 @@ export function CaseStudyView({ study }: { study: CaseStudy }) {
             {study.screens.map((screen, i) => (
               <Reveal key={screen.title} delay={(i % 2) * 0.08}>
                 <article className="h-full">
-                  <div className={`rounded-3xl bg-secondary p-3 ${auraFor(i + 2)}`} style={auraDelay(i)}>
+                  <div className="rounded-2xl border border-border bg-secondary p-3">
                     <Wireframe screen={screen} />
                   </div>
                   <p className="mt-6 text-xs font-semibold uppercase tracking-[0.18em] text-highlight">
@@ -309,7 +308,7 @@ export function CaseStudyView({ study }: { study: CaseStudy }) {
         <section className="mx-auto max-w-6xl border-t border-border py-16 md:py-24">
           <Reveal>
             <div className="rounded-3xl bg-primary p-8 text-primary-foreground md:p-14">
-              <p className="text-xs font-semibold uppercase tracking-[0.28em] text-lux">{study.decision.kind}</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-highlight">{study.decision.kind}</p>
               <h2 className="mt-4 max-w-3xl text-3xl font-semibold leading-tight md:text-5xl">
                 {study.decision.title}
               </h2>

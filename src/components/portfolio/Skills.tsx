@@ -1,39 +1,23 @@
 import { SKILL_GROUPS } from "./data";
 import { Reveal, SectionHeading } from "./Reveal";
-import { auraDelay, auraFor } from "./aura";
 
 export function Skills() {
   return (
-    <section id="skills" className="border-t border-border px-6 py-24 md:py-36">
+    <section id="skills" className="border-t border-border px-6 py-24 md:py-32">
       <div className="mx-auto max-w-6xl">
-        <SectionHeading
-          eyebrow="Skills"
-          title="The toolkit behind the products."
-        />
+        <SectionHeading eyebrow="Skills" title="Tools and disciplines I use." />
 
-        <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-14 border-t border-border">
           {SKILL_GROUPS.map((group, i) => (
-            <Reveal key={group.title} delay={i * 0.06}>
-              <a
-                href="#projects"
-                className={`block h-full rounded-3xl p-8 card-elevated lift ${auraFor(i)}`}
-                style={auraDelay(i)}
-              >
-                <div className="flex items-baseline justify-between">
-                  <h3 className="text-lg font-semibold text-foreground">{group.title}</h3>
-                  <span className="text-xs font-medium text-muted-foreground"></span>
-                </div>
-                <div className="mt-5 flex flex-wrap gap-2">
+            <Reveal key={group.title} delay={i * 0.04}>
+              <div className="grid gap-4 border-b border-border py-7 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-8">
+                <h3 className="text-base font-semibold text-foreground">{group.title}</h3>
+                <ul className="flex flex-wrap gap-x-6 gap-y-2 text-muted-foreground">
                   {group.items.map((item) => (
-                    <span
-                      key={item}
-                      className="rounded-full border border-border bg-secondary px-3.5 py-1.5 text-sm text-secondary-foreground transition-colors duration-300 hover:border-highlight hover:text-foreground"
-                    >
-                      {item}
-                    </span>
+                    <li key={item}>{item}</li>
                   ))}
-                </div>
-              </a>
+                </ul>
+              </div>
             </Reveal>
           ))}
         </div>

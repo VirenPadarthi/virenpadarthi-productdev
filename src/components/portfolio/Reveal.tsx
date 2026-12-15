@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
 
 type RevealProps = {
@@ -8,14 +8,16 @@ type RevealProps = {
   className?: string;
 };
 
-export function Reveal({ children, delay = 0, y = 28, className }: RevealProps) {
+export function Reveal({ children, delay = 0, y = 16, className }: RevealProps) {
+  const reduced = useReducedMotion();
+
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y }}
+      initial={reduced ? false : { opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: reduced ? 0 : 0.45, delay: reduced ? 0 : delay, ease: "easeOut" }}
     >
       {children}
     </motion.div>
@@ -33,19 +35,12 @@ export function SectionHeading({
 }) {
   return (
     <Reveal className="max-w-2xl">
-      <div className="flex items-center gap-3">
-        <span className="h-px w-10 rule-lux" />
-        <p className="text-xs font-semibold uppercase tracking-[0.28em] text-lux">{eyebrow}</p>
-      </div>
-      <h2 className="mt-4 text-4xl font-semibold leading-[1.05] text-foreground sm:text-5xl md:text-6xl">
-        {title === "The one-page version." ? "Project Glances'\u00a0" : title}
+      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-highlight">{eyebrow}</p>
+      <h2 className="mt-4 text-4xl font-semibold leading-[1.05] text-foreground sm:text-5xl">
+        {title}
       </h2>
       {description ? (
-        <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-          {description === "Education, skills, current projects and leadership experience — all in a single PDF." 
-            ? "Education, skills, current projects and leadership experiences\u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 ___" 
-            : description}
-        </p>
+        <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{description}</p>
       ) : null}
     </Reveal>
   );

@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { EMAIL, GITHUB, LINKEDIN, RESUME_URL } from "./data";
 import { GithubIcon, GmailIcon, LinkedinIcon, PdfIcon } from "./BrandIcons";
@@ -12,39 +13,33 @@ const LINKS = [
 
 export function Contact() {
   return (
-    <section id="contact" className="border-t border-border bg-primary px-6 py-24 md:py-36">
+    <section id="contact" className="border-t border-border bg-primary px-6 py-24 md:py-32">
       <div className="mx-auto max-w-6xl">
         <Reveal>
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-highlight">
-            Contact
-          </p>
-          <h2 className="mt-5 max-w-3xl text-4xl font-semibold leading-[1.03] text-primary-foreground sm:text-6xl md:text-7xl">
-            Let&apos;s Build Something Meaningful.
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-highlight">Contact</p>
+          <h2 className="mt-5 text-4xl font-semibold leading-tight text-primary-foreground sm:text-6xl">
+            Get in touch.
           </h2>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-primary-foreground/70">
-            Open to Software, Product and AI Engineering{"\u00a0"}internships
-            {"\n"}
-            Always up for a conversation for products worth hailing.
+            I’m open to software, product and AI engineering internships. If you’re working on an interesting product, I’d like to hear about it.
           </p>
         </Reveal>
 
-        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {LINKS.map((link, i) => (
-            <Reveal key={link.label} delay={i * 0.06}>
+            <Reveal key={link.label} delay={i * 0.04}>
               <a
                 href={link.href}
                 target={link.href.startsWith("http") ? "_blank" : undefined}
                 rel="noreferrer"
-                className="group flex h-full flex-col justify-between rounded-3xl border border-primary-foreground/15 bg-primary-foreground/5 p-7 transition-all duration-300 hover:-translate-y-1 hover:border-highlight/60 hover:bg-primary-foreground/10"
+                className="group block h-full rounded-2xl border border-primary-foreground/15 bg-primary-foreground/5 p-5 transition-colors hover:border-primary-foreground/35 hover:bg-primary-foreground/10"
               >
-                <link.icon className="h-7 w-7" />
-                <div className="mt-10">
-                  <div className="flex items-center gap-2 text-lg font-medium text-primary-foreground">
-                    {link.label}
-                    <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </div>
-                  <p className="mt-1 truncate text-sm text-primary-foreground/60">{link.note}</p>
+                <div className="flex items-center justify-between gap-4">
+                  <link.icon className="h-7 w-7" />
+                  <ArrowUpRight className="h-4 w-4 text-primary-foreground/50 transition-colors group-hover:text-primary-foreground" />
                 </div>
+                <p className="mt-6 font-medium text-primary-foreground">{link.label}</p>
+                <p className="mt-1 truncate text-sm text-primary-foreground/60">{link.note}</p>
               </a>
             </Reveal>
           ))}
@@ -56,22 +51,16 @@ export function Contact() {
 
 export function Footer() {
   return (
-    <footer className="bg-primary px-6 pb-10">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 border-t border-primary-foreground/10 pt-8 text-sm text-primary-foreground/50">
-        <a
-          href="#top"
-          className="transition-colors duration-300 hover:text-primary-foreground"
-        >
-          Designed and Built by Viren Padarthi.
+    <footer className="border-t border-border bg-background px-6 py-8">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 text-sm text-muted-foreground">
+        <a href="#top" className="transition-colors hover:text-foreground">
+          Viren Padarthi
         </a>
         <div className="flex items-center gap-4">
-          <a
-            href="/connect"
-            className="transition-colors duration-300 hover:text-primary-foreground"
-          >
+          <Link to="/connect" className="transition-colors hover:text-foreground">
             Connect an AI assistant
-          </a>
-          <span className="hidden sm:inline">·</span>
+          </Link>
+          <span aria-hidden="true">·</span>
           <p>© 2026</p>
         </div>
       </div>

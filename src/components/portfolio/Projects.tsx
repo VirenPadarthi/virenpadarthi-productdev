@@ -2,7 +2,6 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Github } from "lucide-react";
 import { caseStudyForProject } from "@/lib/case-studies";
 import { PROJECTS, type Project } from "./data";
-import { auraDelay, auraFor } from "./aura";
 import { Reveal, SectionHeading } from "./Reveal";
 import { cn } from "@/lib/utils";
 
@@ -11,7 +10,7 @@ export function StatusPill({ status }: { status: Project["status"] }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em]",
+        "inline-flex items-center gap-2 rounded-full border px-2.5 py-1 text-xs font-medium",
         live
           ? "border-success/30 bg-success/10 text-success"
           : "border-border bg-secondary text-muted-foreground",
@@ -23,128 +22,64 @@ export function StatusPill({ status }: { status: Project["status"] }) {
   );
 }
 
-function ProjectRow({ project, index }: { project: Project; index: number }) {
-  const flipped = index % 2 === 1;
+function ProjectCard({ project }: { project: Project }) {
   const slug = caseStudyForProject(project.name)?.slug ?? "";
 
-  const Media = (
-    <div
-      className={`group block overflow-hidden rounded-3xl bg-secondary card-elevated ${auraFor(index + 1)}`}
-      style={auraDelay(index)}
-    >
-      <img
-        src={project.image}
-        alt={project.name === "Arcade Hub" ? "Arcade Hub — illustrated Breakout game, not an application screenshot" : `${project.name} product preview`}
-        loading="lazy"
-        width={1440}
-        height={1088}
-        className="h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.05]"
-      />
-    </div>
-  );
-
   return (
-    <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-      <Reveal className={cn(flipped && "lg:order-2")} y={40}>
-        <Link
-          to="/projects/$slug"
-          params={{ slug }}
-          aria-label={`Read the ${project.name} case study`}
-          className="block"
-        >
-          {Media}
-        </Link>
-      </Reveal>
-
-      <Reveal delay={0.08} className={cn(flipped && "lg:order-1")}>
-        <div className="flex flex-wrap items-center gap-3">
-          <StatusPill status={project.status} />
-          <span className="text-sm text-muted-foreground">{project.category}</span>
+    <article className="flex h-full flex-col">
+      <Link
+        to="/projects/$slug"
+        params={{ slug }}
+        aria-label={`Read the ${project.name} case study`}
+        className="group flex flex-1 flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-[border-color,box-shadow] duration-200 hover:border-highlight/60 hover:shadow-md"
+      >
+        <div className="aspect-[16/10] overflow-hidden border-b border-border bg-secondary">
+          <img
+            src={project.image}
+            alt={project.name === "Arcade Hub" ? "Arcade Hub illustrated Breakout game" : `${project.name} product preview`}
+            loading="lazy"
+            width={1440}
+            height={1088}
+            className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+          />
         </div>
 
-        <h3 className="mt-5 text-4xl font-semibold leading-tight text-foreground md:text-5xl">
-          <Link
-            to="/projects/$slug"
-            params={{ slug }}
-            className="inline-flex items-center gap-3 transition-colors duration-300 hover:text-highlight"
-          >
-            {project.name}
-            <ArrowRight className="h-7 w-7 opacity-50" />
-          </Link>
-        </h3>
-        {project.role ? (
-          <p className="mt-3 text-sm font-medium text-muted-foreground">
-            {project.role} · {project.period}
-          </p>
-        ) : null}
+        <div className="flex flex-1 flex-col p-6 sm:p-7">
+          <div className="flex flex-wrap items-center gap-3">
+            <StatusPill status={project.status} />
+            <span className="text-sm text-muted-foreground">{project.category}</span>
+          </div>
 
-        <div className="mt-7 space-y-5">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-highlight">
-              Problem
+          <h3 className="mt-5 text-3xl font-semibold text-foreground">{project.name}</h3>
+          {project.role ? (
+            <p className="mt-2 text-sm text-muted-foreground">
+              {project.role} · {project.period}
             </p>
-            <p className="mt-2 leading-relaxed text-muted-foreground">{project.problem}</p>
-          </div>
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-highlight">
-              Solution
-            </p>
-            <p className="mt-2 leading-relaxed text-muted-foreground">{project.solution}</p>
-          </div>
-        </div>
+          ) : null}
 
-        <div className="mt-7">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-            Features
+          <p className="mt-5 leading-relaxed text-muted-foreground">{project.solution}</p>
+
+          <p className="mt-6 text-sm leading-relaxed text-foreground">
+            {project.tech.slice(0, 4).join(" · ")}
           </p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {project.features.map((f) => (
-              <span
-                key={f}
-                className="rounded-full border border-border bg-card px-3 py-1.5 text-sm text-foreground"
-              >
-                {f}
-              </span>
-            ))}
-          </div>
-        </div>
 
-        <div className="mt-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-            Tech Stack
-          </p>
-          <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm text-muted-foreground">
-            {project.tech.map((t) => (
-              <span key={t}>{t}</span>
-            ))}
-          </div>
+          <span className="mt-auto inline-flex items-center gap-2 pt-7 text-sm font-semibold text-foreground">
+            Read case study
+            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+          </span>
         </div>
+      </Link>
 
-        <div className="mt-6 rounded-2xl border-l-2 border-highlight bg-secondary/60 px-5 py-4">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-            WHAT I LEARNED
-          </p>
-          <p className="mt-2 leading-relaxed text-foreground">{project.learning}</p>
-        </div>
-
-        <div className="mt-8 flex flex-wrap items-center gap-3">
-          <Link
-            to="/projects/$slug"
-            params={{ slug }}
-            className="group inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-transform duration-300 hover:-translate-y-0.5"
-          >
-            View Case Study
-            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
-          </Link>
+      {project.demo || project.github ? (
+        <div className="flex flex-wrap items-center gap-5 px-1 pt-4">
           {project.demo ? (
             <a
               href={project.demo}
               target="_blank"
               rel="noreferrer"
-              className="group inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-3 text-sm font-medium text-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-highlight"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
             >
-              Live Demo
-              <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              Live demo <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
           ) : null}
           {project.github ? (
@@ -152,31 +87,32 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
               href={project.github}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-3 text-sm font-medium text-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-highlight"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
             >
-              <Github className="h-4 w-4" />
-              GitHub
+              <Github className="h-3.5 w-3.5" /> GitHub
             </a>
           ) : null}
         </div>
-      </Reveal>
-    </div>
+      ) : null}
+    </article>
   );
 }
 
 export function Projects() {
   return (
-    <section id="projects" className="border-t border-border bg-secondary/40 px-6 py-24 md:py-36">
+    <section id="projects" className="border-t border-border bg-secondary/45 px-6 py-24 md:py-32">
       <div className="mx-auto max-w-6xl">
         <SectionHeading
-          eyebrow="Featured Projects"
-          title="Ideas taken all the way to working products."
-          description="Independent products and collaborative software projects — from identifying a user problem to designing, building and testing the experience."
+          eyebrow="Selected work"
+          title="Projects built around real workflows."
+          description="Each case study covers the problem, key flows, screen states and one product decision."
         />
 
-        <div className="mt-20 space-y-28 md:space-y-36">
+        <div className="mt-14 grid items-start gap-x-8 gap-y-12 md:grid-cols-2">
           {PROJECTS.map((project, i) => (
-            <ProjectRow key={project.name} project={project} index={i} />
+            <Reveal key={project.name} delay={(i % 2) * 0.05} className="h-full">
+              <ProjectCard project={project} />
+            </Reveal>
           ))}
         </div>
       </div>

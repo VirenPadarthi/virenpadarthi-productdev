@@ -77,7 +77,7 @@ function ClientCard({
       </div>
       <ol className="mt-6 space-y-4">{children}</ol>
       <div className="mt-8 border-t border-border pt-6">
-        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-lux">After the app changes</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-highlight">After the app changes</p>
         <ol className="mt-4 space-y-3 text-sm text-muted-foreground">{refresh}</ol>
       </div>
     </div>
@@ -157,8 +157,8 @@ function ConnectPage() {
         <div className="mx-auto max-w-6xl">
           <div className="max-w-2xl">
             <div className="flex items-center gap-3">
-              <span className="h-px w-10 rule-lux" />
-              <p className="text-xs font-semibold uppercase tracking-[0.28em] text-lux">Agent integrations</p>
+              <span className="h-px w-10 bg-highlight" />
+              <p className="text-xs font-semibold uppercase tracking-[0.28em] text-highlight">Agent integrations</p>
             </div>
             <h1 className="mt-4 text-4xl font-semibold leading-[1.05] text-foreground sm:text-5xl md:text-6xl">
               Connect an AI assistant.
@@ -168,10 +168,10 @@ function ConnectPage() {
             </p>
           </div>
 
-          <div className="mt-10 rounded-3xl border border-highlight/40 bg-card p-6 glow-gold md:p-8">
+          <div className="mt-10 rounded-2xl border border-border bg-card p-6 shadow-sm md:p-8">
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
               <div className="min-w-0">
-                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-lux">MCP server URL</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-highlight">MCP server URL</p>
                 <p className={cn("mt-2 break-all font-mono text-sm text-foreground", !mcpUrl && "text-muted-foreground")}>
                   {mcpUrl || "Loading…"}
                 </p>

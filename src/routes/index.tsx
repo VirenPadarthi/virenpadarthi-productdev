@@ -1,4 +1,3 @@
-import { lazy } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Nav } from "@/components/portfolio/Nav";
 import { Hero } from "@/components/portfolio/Hero";
@@ -7,15 +6,11 @@ import { Projects } from "@/components/portfolio/Projects";
 import { Skills } from "@/components/portfolio/Skills";
 import { Experience } from "@/components/portfolio/Experience";
 import { Resume } from "@/components/portfolio/Resume";
-import { LazySection } from "@/components/portfolio/LazySection";
-import { ResumeSkeleton } from "@/components/portfolio/ResumeSkeleton";
-
-const ResumeAssembly = lazy(() => import("@/components/portfolio/ResumeAssembly"));
 import { Contact, Footer } from "@/components/portfolio/Contact";
 
-const TITLE = "Viren Padarthi — AI Product Builder & CS Student";
+const TITLE = "Viren Padarthi — Product Builder & CS Student";
 const DESCRIPTION =
-  "Computer Science student at the University of Kansas building AI-powered products and shipping MVPs fast. Projects, experience and resume.";
+  "Computer Science student at the University of Kansas working across product design, front-end development and applied AI. Selected projects, experience and resume.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -63,9 +58,6 @@ function Index() {
         <Skills />
         <Contact />
         <Resume />
-        <LazySection minHeight="80vh" placeholder={<ResumeSkeleton />}>
-          <ResumeAssembly />
-        </LazySection>
       </main>
       <Footer />
     </div>

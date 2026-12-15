@@ -1,76 +1,95 @@
 import { useEffect, useRef, useState } from "react";
-import { useInView } from "motion/react";
-import { Download, FileText } from "lucide-react";
+import { Download, ExternalLink, FileText } from "lucide-react";
 import { RESUME_URL } from "./data";
-import { auraDelay, auraFor } from "./aura";
+import { PdfSkeleton } from "./ResumeSkeleton";
 import { Reveal, SectionHeading } from "./Reveal";
-import { ProductStats } from "./ProductStats";
 
-const SIDE_STATS = [
-  { value: 20, suffix: "+", label: "Tools & technologies used" },
-  { value: 3, suffix: "", label: "Years building software" },
-];
-
-
-function Counter({ value, suffix, raw, label }: { value: number; suffix?: string; raw?: boolean | undefined; label: string }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-60px" });
-  const [display, setDisplay] = useState(0);
+function ResumeSheetViewer() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [load, setLoad] = useState(false);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    if (!inView) return;
-    if (raw) {
-      setDisplay(value);
+    const element = ref.current;
+    if (!element || typeof IntersectionObserver === "undefined") {
+      setLoad(true);
       return;
     }
-    let frame = 0;
-    const total = 48;
-    const id = setInterval(() => {
-      frame += 1;
-      const progress = 1 - Math.pow(1 - frame / total, 3);
-      setDisplay(Math.round(value * progress));
-      if (frame >= total) clearInterval(id);
-    }, 16);
-    return () => clearInterval(id);
-  }, [inView, value, raw]);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setLoad(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "300px 0px" },
+    );
+
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <span ref={ref}>
-      {label ? display : ""}
-      {label ? suffix : ""}
-    </span>
+    <div ref={ref} className="relative h-[70vh] min-h-[32rem] max-h-[54rem] w-full bg-secondary">
+      {load ? (
+        <iframe
+          src={`${RESUME_URL}#view=FitH`}
+          title="Viren Padarthi resume"
+          loading="lazy"
+          onLoad={() => setReady(true)}
+          className={`h-full w-full transition-opacity duration-300 ${ready ? "opacity-100" : "opacity-0"}`}
+        />
+      ) : null}
+      {!ready ? (
+        <div className="absolute inset-0">
+          <PdfSkeleton />
+        </div>
+      ) : null}
+    </div>
   );
 }
 
 export function Resume() {
   return (
-    <section id="resume" className="border-t border-border px-6 py-24 md:py-36">
+    <section id="resume" className="border-t border-border px-6 py-24 md:py-32">
       <div className="mx-auto max-w-6xl">
-        <SectionHeading
-          eyebrow="Resume"
-          title="The one-page version."
-          description="Education, skills, current projects and leadership experience — all in a single PDF."
-        />
-
-        <Reveal className="mt-14">
-          <ProductStats />
-        </Reveal>
-
-        <Reveal delay={0.08} className="mt-4">
-          <div className="grid gap-4 sm:grid-cols-2">
-            {SIDE_STATS.map((s, i) => (
+        <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+          <SectionHeading
+            eyebrow="Resume"
+            title="Experience, projects and education."
+            description="The same details, collected in a downloadable PDF."
+          />
+          <Reveal delay={0.05}>
+            <div className="flex flex-wrap gap-3">
               <a
-                key={s.label}
-                href="#resume-build"
-                className={`block rounded-3xl p-7 card-elevated lift ${auraFor(i + 3)}`}
-                style={auraDelay(i + 3)}
+                href={RESUME_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-3 text-sm font-medium text-foreground transition-colors hover:border-highlight hover:bg-secondary"
               >
-                <p className="text-4xl font-semibold tracking-tight text-foreground">
-                  <Counter value={s.value} suffix={s.suffix} label={s.label} />
-                </p>
-                <p className="mt-2 text-sm text-muted-foreground">{s.label}</p>
+                <ExternalLink className="h-4 w-4" />
+                Open PDF
               </a>
-            ))}
+              <a
+                href={RESUME_URL}
+                download
+                className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-foreground/90"
+              >
+                <Download className="h-4 w-4" />
+                Download
+              </a>
+            </div>
+          </Reveal>
+        </div>
+
+        <Reveal className="mt-12">
+          <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+            <div className="flex items-center gap-3 border-b border-border px-5 py-4">
+              <FileText className="h-4 w-4 text-highlight" />
+              <p className="text-sm font-medium text-foreground">Viren Padarthi — Resume</p>
+            </div>
+            <ResumeSheetViewer />
           </div>
         </Reveal>
       </div>
