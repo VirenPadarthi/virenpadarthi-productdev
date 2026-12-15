@@ -3,6 +3,8 @@ import whosdat from "@/assets/project-whosdat.jpg";
 import schoolerAsset from "@/assets/schooler-landing.png.asset.json";
 import flybackAsset from "@/assets/flyback-signin.png.asset.json";
 import taxxy from "@/assets/project-taxxy.jpg";
+import arcadeHub from "@/assets/project-arcade-hub.svg";
+import { ARCADE_HUB } from "@/lib/arcade-hub";
 
 export const RESUME_URL = resumeAsset.url;
 export const EMAIL = "v216p014@ku.edu";
@@ -20,7 +22,7 @@ export const NAV_LINKS = [
 
 export type Project = {
   name: string;
-  status: "LIVE" | "MVP" | "Concept / Prototype";
+  status: "LIVE" | "MVP" | "Concept / Prototype" | "Team Project";
   category: string;
   problem: string;
   solution: string;
@@ -30,9 +32,12 @@ export type Project = {
   image: string;
   demo?: string;
   github?: string;
+  role?: string;
+  period?: string;
 };
 
 export const PROJECTS: Project[] = [
+  { ...ARCADE_HUB, image: arcadeHub },
   {
     name: "Who's Dat!",
     status: "LIVE",

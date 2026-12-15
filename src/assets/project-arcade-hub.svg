@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1088" role="img" aria-labelledby="title desc">
+  <title id="title">Arcade Hub project illustration</title>
+  <desc id="desc">An illustrated Breakout game with a ball, paddle and colored brick rows. Not an application screenshot.</desc>
+  <defs>
+    <linearGradient id="surface" x2="1" y2="1"><stop stop-color="#121a22"/><stop offset="1" stop-color="#202638"/></linearGradient>
+    <linearGradient id="metal" x2="1" y2="1"><stop stop-color="#efbfd1"/><stop offset=".5" stop-color="#9ccfc1"/><stop offset="1" stop-color="#9bb7ef"/></linearGradient>
+  </defs>
+  <path fill="url(#surface)" d="M0 0h1440v1088H0z"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,Arial,sans-serif">
+    <text x="100" y="125" fill="#c5d7db" font-size="25" letter-spacing="4">EECS 581 / FALL 2026</text>
+    <text x="100" y="245" fill="#fafafa" font-size="100" font-weight="600">Arcade Hub</text>
+    <text x="100" y="305" fill="#c5d7db" font-size="30">Interfaces. Navigation. Play.</text>
+    <text x="100" y="1010" fill="#c5d7db" font-size="23">PROJECT ILLUSTRATION · BREAKOUT</text>
+    <text x="1340" y="1010" text-anchor="end" fill="#c5d7db" font-size="23">TEAM DEVELOPMENT</text>
+  </g>
+  <rect x="100" y="370" width="1240" height="540" rx="16" fill="#10151e" stroke="#70818c" stroke-opacity=".55"/>
+  <g fill="url(#metal)">
+    <path d="M180 440h160v40H180z M365 440h160v40H365z M550 440h160v40H550z M735 440h160v40H735z M920 440h160v40H920z M1105 440h155v40h-155z"/>
+    <path opacity=".8" d="M180 505h160v40H180z M365 505h160v40H365z M550 505h160v40H550z M735 505h160v40H735z M920 505h160v40H920z M1105 505h155v40h-155z"/>
+    <path opacity=".6" d="M180 570h160v40H180z M365 570h160v40H365z M735 570h160v40H735z M920 570h160v40H920z M1105 570h155v40h-155z"/>
+    <rect x="590" y="830" width="260" height="18" rx="9"/>
+  </g>
+  <path d="m710 810-115-155" fill="none" stroke="#c5d7db" stroke-opacity=".45" stroke-width="3" stroke-dasharray="8 12"/>
+  <circle cx="605" cy="670" r="13" fill="#fafafa"/>
+</svg>

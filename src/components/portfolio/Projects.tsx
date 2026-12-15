@@ -32,7 +32,7 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
     >
       <img
         src={project.image}
-        alt={`${project.name} product preview`}
+        alt={project.name === "Arcade Hub" ? "Arcade Hub — illustrated Breakout game, not an application screenshot" : `${project.name} product preview`}
         loading="lazy"
         width={1440}
         height={1088}
@@ -76,7 +76,11 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
             project.name
           )}
         </h3>
-
+        {project.role ? (
+          <p className="mt-3 text-sm font-medium text-muted-foreground">
+            {project.role} · {project.period}
+          </p>
+        ) : null}
 
         <div className="mt-7 space-y-5">
           <div>
@@ -143,7 +147,7 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
               href="#contact"
               className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary px-5 py-3 text-sm font-medium text-muted-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-highlight hover:text-foreground"
             >
-              Coming Soon — Get Notified
+              {project.status === "Team Project" ? "Discuss This Project" : "Coming Soon — Get Notified"}
             </a>
           )}
           {project.github ? (
@@ -170,7 +174,7 @@ export function Projects() {
         <SectionHeading
           eyebrow="Featured Projects"
           title="Ideas taken all the way to working products."
-          description="Four products, each starting with a real problem and ending with something people can open, use, and give feedback on."
+          description="Independent products and collaborative software projects — from identifying a user problem to designing, building and testing the experience."
         />
 
         <div className="mt-20 space-y-28 md:space-y-36">

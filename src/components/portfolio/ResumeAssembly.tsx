@@ -42,7 +42,7 @@ const PARTS: Part[] = [
   {
     title: "Products",
     icon: Rocket,
-    lines: ["Schooler — Academic OS", "Who's Dat! — AI wildlife ID", "FlyBack & TAXXY"],
+    lines: ["Schooler — Academic OS", "Who's Dat! — AI wildlife ID", "FlyBack & TAXXY", "Arcade Hub — Team game platform"],
     aura: "aura aura-rose",
     from: { x: 440, y: -140, rotX: 30, rotY: 48, rotZ: 10 },
     start: 0.12,

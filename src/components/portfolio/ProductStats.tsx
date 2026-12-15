@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "motion/react";
 
-const BUILT = ["Schooler", "FlyBack", "TAXXY", "Who's Dat!"];
+const BUILT = ["Schooler", "FlyBack", "TAXXY", "Who's Dat!", "Arcade Hub"];
 const LIVE = ["Schooler", "Who's Dat!"];
 
 function useCount(target: number, active: boolean) {

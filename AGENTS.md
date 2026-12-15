@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Share new project facts in asset-free modules under `src/lib` between visual portfolio data and MCP data, so public assistant responses stay consistent without bundling media into the server.

@@ -1,6 +1,7 @@
 // Plain, image-free mirror of the portfolio content shown on the site.
 // Kept separate from src/components/portfolio/data.ts so the MCP entry never
 // pulls image assets into the server bundle.
+import { ARCADE_HUB } from "../arcade-hub";
 
 export const PROFILE = {
   name: "Viren Padarthi",
@@ -18,7 +19,7 @@ export const PROFILE = {
 
 export type PortfolioProject = {
   name: string;
-  status: "LIVE" | "MVP" | "Concept / Prototype";
+  status: "LIVE" | "MVP" | "Concept / Prototype" | "Team Project";
   category: string;
   problem: string;
   solution: string;
@@ -27,9 +28,12 @@ export type PortfolioProject = {
   learning: string;
   demo?: string;
   github?: string;
+  role?: string;
+  period?: string;
 };
 
 export const PROJECTS: PortfolioProject[] = [
+  ARCADE_HUB,
   {
     name: "Who's Dat!",
     status: "LIVE",

@@ -9,7 +9,7 @@ export default defineTool({
     "List Viren Padarthi's portfolio projects with status, category, tech stack and links. Optionally filter by status.",
   inputSchema: {
     status: z
-      .enum(["LIVE", "MVP", "Concept / Prototype"])
+      .enum(["LIVE", "MVP", "Concept / Prototype", "Team Project"])
       .optional()
       .describe("Only return projects with this status."),
   },

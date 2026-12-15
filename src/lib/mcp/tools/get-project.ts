@@ -15,7 +15,7 @@ export default defineTool({
     name: z
       .string()
       .min(1)
-      .describe("Project name, e.g. 'Schooler', 'Who's Dat!', 'FlyBack' or 'TAXXY'."),
+      .describe("Project name, e.g. 'Arcade Hub', 'Schooler', 'Who's Dat!', 'FlyBack' or 'TAXXY'."),
   },
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
   handler: ({ name }) => {
@@ -32,6 +32,8 @@ export default defineTool({
 
     const text = [
       `${project.name} — ${project.status} · ${project.category}`,
+      project.role ? `Role: ${project.role}` : "",
+      project.period ? `Period: ${project.period}` : "",
       ``,
       `Problem: ${project.problem}`,
       `Solution: ${project.solution}`,

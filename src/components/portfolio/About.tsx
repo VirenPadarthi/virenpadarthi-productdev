@@ -1,5 +1,6 @@
 import { auraDelay, auraFor } from "./aura";
 import { Reveal, SectionHeading } from "./Reveal";
+import { PROJECTS } from "./data";
 
 const LOVES = [
   "AI Products",
@@ -35,7 +36,7 @@ export function About() {
               </p>
               <div className="mt-10 grid grid-cols-2 gap-6 border-t border-primary-foreground/15 pt-8">
                 {[
-                  ["04", "Products shipped", "#projects"],
+                  [String(PROJECTS.length).padStart(2, "0"), "Projects built", "#projects"],
                   ["2027", "Graduating class", "#resume"],
                   ["AI", "Core specialty", "#skills"],
                   ["KU", "University of Kansas", "https://ku.edu"],
@@ -43,7 +44,7 @@ export function About() {
                   <a
                     key={v}
                     href={href}
-                    {...(href!.startsWith("http")
+                    {...(href?.startsWith("http")
                       ? { target: "_blank", rel: "noreferrer" }
                       : {})}
                     className="group block transition-transform duration-300 hover:-translate-y-0.5"
