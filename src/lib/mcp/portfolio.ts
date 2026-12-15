@@ -2,6 +2,7 @@
 // Kept separate from src/components/portfolio/data.ts so the MCP entry never
 // pulls image assets into the server bundle.
 import { ARCADE_HUB } from "../arcade-hub";
+import { inFeaturedOrder } from "../case-studies";
 
 export const PROFILE = {
   name: "Viren Padarthi",
@@ -32,7 +33,7 @@ export type PortfolioProject = {
   period?: string;
 };
 
-export const PROJECTS: PortfolioProject[] = [
+export const PROJECTS: PortfolioProject[] = inFeaturedOrder<PortfolioProject>([
   ARCADE_HUB,
   {
     name: "Who's Dat!",
@@ -95,6 +96,7 @@ export const PROJECTS: PortfolioProject[] = [
     tech: ["Lovable", "React", "TypeScript", "Supabase"],
     learning:
       "Explored enterprise workflow design, logistics interfaces and B2B product thinking.",
+    demo: "https://flybackports.lovable.app",
     github: "https://github.com/VirenPadarthi",
   },
   {
@@ -114,7 +116,7 @@ export const PROJECTS: PortfolioProject[] = [
     tech: ["OpenAI", "Claude", "Figma", "Prompt Engineering"],
     learning: "Explored AI workflow orchestration and practical document intelligence.",
   },
-];
+]);
 
 export const SKILL_GROUPS = [
   { title: "Languages", items: ["Python", "C", "SQL", "JavaScript", "HTML", "CSS"] },
@@ -140,17 +142,5 @@ export const EXPERIENCE = [
     period: "Aug 2023 — Present",
     location: "Lawrence, KS",
     highlights: ["Leadership", "Operations", "Communication", "Fast-paced teamwork"],
-  },
-  {
-    org: "Narayana Junior College",
-    role: "Science Laboratory Assistant",
-    period: "Aug 2020 — May 2022",
-    location: "Tirupati, India",
-    highlights: [
-      "Lab preparation",
-      "Equipment calibration",
-      "Peer mentoring",
-      "Technical procedures",
-    ],
   },
 ];

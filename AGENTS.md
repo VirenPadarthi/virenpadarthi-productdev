@@ -10,3 +10,5 @@
 <!-- LOVABLE:END -->
 
 - Share new project facts in asset-free modules under `src/lib` between visual portfolio data and MCP data, so public assistant responses stay consistent without bundling media into the server.
+- Project display order and case-study content live in `src/lib/case-studies.ts` (asset-free); both the site and MCP project lists pass through `inFeaturedOrder`, so order is defined once.
+- Case studies render at `/projects/$slug` from data only (`CaseStudyView`); screen states are data-driven wireframes, so adding a project needs no new component.

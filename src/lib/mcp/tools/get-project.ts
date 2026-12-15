@@ -1,6 +1,7 @@
 import { defineTool, ToolError } from "@lovable.dev/mcp-js";
 import { z } from "zod";
-import { PROJECTS } from "../portfolio";
+import { PROJECTS, PROFILE } from "../portfolio";
+import { caseStudyForProject } from "../../case-studies";
 
 function normalize(value: string) {
   return value.toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -10,7 +11,7 @@ export default defineTool({
   name: "get_project",
   title: "Get project details",
   description:
-    "Get the full case study for one of Viren Padarthi's projects: problem, solution, features, tech stack, learnings and links.",
+    "Get the full case study for one of Viren Padarthi's projects: problem, solution, features, tech stack, learnings, user flow, the key design trade-off or AI guardrail, and links.",
   inputSchema: {
     name: z
       .string()
@@ -30,6 +31,8 @@ export default defineTool({
       );
     }
 
+    const study = caseStudyForProject(project.name);
+
     const text = [
       `${project.name} — ${project.status} · ${project.category}`,
       project.role ? `Role: ${project.role}` : "",
@@ -40,6 +43,9 @@ export default defineTool({
       `Features: ${project.features.join(", ")}`,
       `Tech: ${project.tech.join(", ")}`,
       `What I learned: ${project.learning}`,
+      study ? `User flow: ${study.flow.map((s) => `${s.title} (${s.actor})`).join(" → ")}` : "",
+      study ? `${study.decision.kind}: ${study.decision.title} — ${study.decision.chosen} Why: ${study.decision.why}` : "",
+      study ? `Case study: ${PROFILE.website}/projects/${study.slug}` : "",
       project.demo ? `Demo: ${project.demo}` : "",
       project.github ? `Code: ${project.github}` : "",
     ]
@@ -48,7 +54,7 @@ export default defineTool({
 
     return {
       content: [{ type: "text" as const, text }],
-      structuredContent: { project },
+      structuredContent: { project, caseStudy: study ?? null },
     };
   },
 });

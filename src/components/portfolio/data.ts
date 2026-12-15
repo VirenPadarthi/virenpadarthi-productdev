@@ -5,6 +5,7 @@ import flybackAsset from "@/assets/flyback-signin.png.asset.json";
 import taxxy from "@/assets/project-taxxy.jpg";
 import arcadeHub from "@/assets/project-arcade-hub.svg";
 import { ARCADE_HUB } from "@/lib/arcade-hub";
+import { inFeaturedOrder } from "@/lib/case-studies";
 
 export const RESUME_URL = resumeAsset.url;
 export const EMAIL = "v216p014@ku.edu";
@@ -36,7 +37,7 @@ export type Project = {
   period?: string;
 };
 
-export const PROJECTS: Project[] = [
+export const PROJECTS: Project[] = inFeaturedOrder<Project>([
   { ...ARCADE_HUB, image: arcadeHub },
   {
     name: "Who's Dat!",
@@ -122,7 +123,7 @@ export const PROJECTS: Project[] = [
     learning: "Explored AI workflow orchestration and practical document intelligence.",
     image: taxxy,
   },
-];
+]);
 
 export const SKILL_GROUPS = [
   { title: "Languages", items: ["Python", "C", "SQL", "JavaScript", "HTML", "CSS"] },
@@ -148,17 +149,5 @@ export const EXPERIENCE = [
     period: "Aug 2023 — Present",
     location: "Lawrence, KS",
     highlights: ["Leadership", "Operations", "Communication", "Fast-paced teamwork"],
-  },
-  {
-    org: "Narayana Junior College",
-    role: "Science Laboratory Assistant",
-    period: "Aug 2020 — May 2022",
-    location: "Tirupati, India",
-    highlights: [
-      "Lab preparation",
-      "Equipment calibration",
-      "Peer mentoring",
-      "Technical procedures",
-    ],
   },
 ];

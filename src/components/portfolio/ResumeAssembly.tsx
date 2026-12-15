@@ -60,7 +60,7 @@ const PARTS: Part[] = [
   {
     title: "Leadership",
     icon: Users,
-    lines: ["Crew Lead — KU Memorial Union", "Lab Assistant — Narayana Jr. College", "Operations and Mentoring"],
+    lines: ["Crew Lead — KU Memorial Union", "Operations and Mentoring"],
     aura: "aura aura-jade",
     from: { x: 400, y: 260, rotX: -28, rotY: 42, rotZ: -14 },
     start: 0.28,

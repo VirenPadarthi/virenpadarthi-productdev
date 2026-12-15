@@ -1,0 +1,535 @@
+/** Asset-free case-study content shared by the site and its public MCP tools. */
+
+export type FlowStep = { actor: string; title: string; detail: string };
+
+export type Matrix = {
+  title: string;
+  caption: string;
+  columns: string[];
+  rows: { label: string; cells: string[] }[];
+};
+
+export type ScreenRow = { label: string; value: string; tone?: "ok" | "warn" | "bad" };
+
+export type ScreenState = {
+  /** e.g. "Empty state", "Error state", "Review screen" */
+  state: string;
+  title: string;
+  kind: "empty" | "error" | "review";
+  headline: string;
+  body?: string;
+  rows?: ScreenRow[];
+  /** First action is the primary one. */
+  actions?: string[];
+  notes: string[];
+};
+
+export type Decision = {
+  kind: "Trade-off" | "AI guardrail";
+  title: string;
+  chosen: string;
+  rejected: string;
+  why: string;
+  cost: string;
+};
+
+export type CaseStudy = {
+  slug: string;
+  project: string;
+  summary: string;
+  flowTitle: string;
+  flow: FlowStep[];
+  matrix?: Matrix;
+  screens: ScreenState[];
+  decision: Decision;
+};
+
+/** Order projects appear in everywhere: strongest B2B workflow first, then the multi-surface product. */
+export const PROJECT_ORDER = ["FlyBack", "Schooler", "Arcade Hub", "TAXXY", "Who's Dat!"] as const;
+
+export function inFeaturedOrder<T extends { name: string }>(projects: T[]): T[] {
+  const rank = (name: string) => {
+    const i = (PROJECT_ORDER as readonly string[]).indexOf(name);
+    return i === -1 ? PROJECT_ORDER.length : i;
+  };
+  return [...projects].sort((a, b) => rank(a.name) - rank(b.name));
+}
+
+export const CASE_STUDIES: CaseStudy[] = [
+  {
+    slug: "flyback",
+    project: "FlyBack",
+    summary:
+      "Three groups touch every surrendered item — checkpoint employees, airport operations and the passenger. The product is mostly about who is allowed to do what, and when.",
+    flowTitle: "From checkpoint bin to the passenger's hands",
+    flow: [
+      {
+        actor: "Employee portal",
+        title: "Log the item",
+        detail: "Checkpoint staff photograph the item, attach a custody tag and record the flight.",
+      },
+      {
+        actor: "Airport ops",
+        title: "Review eligibility",
+        detail: "Ops confirms the item is legal to return and approves or rejects it.",
+      },
+      {
+        actor: "Passenger",
+        title: "File a claim",
+        detail: "The passenger describes the item and enters flight details to start recovery.",
+      },
+      {
+        actor: "Airport ops",
+        title: "Match and verify",
+        detail: "Ops compares the claim against the logged item and checks identity.",
+      },
+      {
+        actor: "Employee portal",
+        title: "Release and close",
+        detail: "Staff hand over or ship the item and the custody log is closed.",
+      },
+    ],
+    matrix: {
+      title: "Role permissions",
+      caption: "Each role only sees the step it is accountable for.",
+      columns: ["Airport ops", "Employee portal", "Passenger"],
+      rows: [
+        { label: "Log a surrendered item", cells: ["View", "Create", "—"] },
+        { label: "Approve or reject eligibility", cells: ["Decide", "—", "—"] },
+        { label: "Chain of custody log", cells: ["Full history", "Own entries", "Status only"] },
+        { label: "Submit a recovery claim", cells: ["View", "—", "Create"] },
+        { label: "Release or ship an item", cells: ["Approve", "Carry out", "—"] },
+        { label: "Analytics", cells: ["Full", "—", "—"] },
+      ],
+    },
+    screens: [
+      {
+        state: "Empty state",
+        title: "Ops review queue",
+        kind: "empty",
+        headline: "No items waiting for review",
+        body: "New items logged at a checkpoint appear here.",
+        actions: ["View approved items"],
+        notes: [
+          "An empty queue reads as “all caught up”, not as a broken page.",
+          "The one action points to the next most useful place instead of a dead end.",
+        ],
+      },
+      {
+        state: "Error state",
+        title: "Employee — log an item",
+        kind: "error",
+        headline: "This custody tag is already in use",
+        body: "Scan a new tag or open the existing record.",
+        rows: [
+          { label: "Custody tag", value: "FB-2041", tone: "bad" },
+          { label: "Item photo", value: "Added", tone: "ok" },
+          { label: "Flight", value: "Missing", tone: "warn" },
+        ],
+        actions: ["Scan new tag", "Open existing record"],
+        notes: [
+          "The error names the exact field and offers the two ways out.",
+          "What the employee already entered stays on screen — nothing is retyped.",
+        ],
+      },
+      {
+        state: "Approval screen",
+        title: "Ops — claim review",
+        kind: "review",
+        headline: "Claim vs. logged item",
+        rows: [
+          { label: "Description", value: "Matches", tone: "ok" },
+          { label: "Flight and date", value: "Matches", tone: "ok" },
+          { label: "Identity check", value: "Pending", tone: "warn" },
+        ],
+        actions: ["Approve release", "Request more info", "Reject"],
+        notes: [
+          "Claim and item sit side by side so the decision takes seconds.",
+          "Approve stays unavailable until the identity check is complete.",
+          "“Request more info” gives ops a third option besides yes or no.",
+        ],
+      },
+      {
+        state: "Status screen",
+        title: "Passenger — recovery status",
+        kind: "review",
+        headline: "Your claim is under review",
+        rows: [
+          { label: "Claim received", value: "Done", tone: "ok" },
+          { label: "Airport review", value: "In progress", tone: "warn" },
+          { label: "Ready for return", value: "Not yet" },
+        ],
+        actions: ["Update contact details"],
+        notes: [
+          "Passengers see progress, never internal notes or staff names.",
+          "Plain steps replace operations language like “custody” and “eligibility”.",
+        ],
+      },
+    ],
+    decision: {
+      kind: "Trade-off",
+      title: "A person approves every release",
+      chosen: "Airport ops must approve each item before it leaves custody, even when a claim matches perfectly.",
+      rejected: "Releasing automatically as soon as a claim matches the logged item.",
+      why: "Handing an item to the wrong person is far worse than a slower return, and airports need a named approver in the custody record.",
+      cost: "Returns take longer and ops carries a review queue.",
+    },
+  },
+  {
+    slug: "schooler",
+    project: "Schooler",
+    summary:
+      "One product with five surfaces. The design problem was making them feel like a single place rather than five tools sharing a login.",
+    flowTitle: "A student's path through one assignment",
+    flow: [
+      {
+        actor: "Dashboard",
+        title: "See what's due",
+        detail: "The day starts with deadlines and unread messages across every course.",
+      },
+      {
+        actor: "Course workspace",
+        title: "Open the assignment",
+        detail: "Files, instructions and discussion for that course live together.",
+      },
+      {
+        actor: "AI Study Assistant",
+        title: "Get unstuck",
+        detail: "The student asks about the material without leaving the course.",
+      },
+      {
+        actor: "Study groups",
+        title: "Work with classmates",
+        detail: "A group forms around the course and shares notes.",
+      },
+      {
+        actor: "Messaging",
+        title: "Follow up",
+        detail: "Questions go to classmates in the same place, tied to the course.",
+      },
+    ],
+    matrix: {
+      title: "Surface map",
+      caption: "Every surface has to earn its place by replacing a tool students already juggle.",
+      columns: ["Replaces", "Main action"],
+      rows: [
+        { label: "Dashboard", cells: ["Canvas + calendar", "See what's due today"] },
+        { label: "Course workspaces", cells: ["Canvas + shared drives", "Open files and assignments"] },
+        { label: "Messaging", cells: ["Email + group chats", "Message classmates by course"] },
+        { label: "AI Study Assistant", cells: ["Separate AI tabs", "Ask about course material"] },
+        { label: "Study groups", cells: ["Ad-hoc group chats", "Form a group, share notes"] },
+      ],
+    },
+    screens: [
+      {
+        state: "Empty state",
+        title: "Dashboard — new student",
+        kind: "empty",
+        headline: "Add your first course",
+        body: "Your deadlines, messages and groups show up here once you join a course.",
+        actions: ["Add a course"],
+        notes: [
+          "A first-time dashboard explains what will appear rather than showing blank widgets.",
+          "One action only — everything else in the product depends on having a course.",
+        ],
+      },
+      {
+        state: "Error state",
+        title: "Messaging",
+        kind: "error",
+        headline: "Message not sent",
+        body: "You're offline. Your draft is saved.",
+        rows: [{ label: "Draft", value: "Saved", tone: "ok" }],
+        actions: ["Try again", "Keep as draft"],
+        notes: [
+          "The first thing a student needs to know is that their words are not lost.",
+          "Retry sits next to the message, not in a banner at the top of the page.",
+        ],
+      },
+      {
+        state: "Review screen",
+        title: "AI Study Assistant",
+        kind: "review",
+        headline: "Explanation with course sources",
+        rows: [
+          { label: "Answer type", value: "Explanation", tone: "ok" },
+          { label: "Based on", value: "Course material", tone: "ok" },
+          { label: "Label", value: "AI-generated", tone: "warn" },
+        ],
+        actions: ["Quiz me on this", "Open the source"],
+        notes: [
+          "Every answer is labelled as AI-generated and points back to course material.",
+          "Follow-up actions push toward practice, not copy-paste.",
+        ],
+      },
+      {
+        state: "Loaded state",
+        title: "Assignments",
+        kind: "review",
+        headline: "This week",
+        rows: [
+          { label: "Lab report", value: "Due today", tone: "bad" },
+          { label: "Problem set 4", value: "Due Friday", tone: "warn" },
+          { label: "Reading response", value: "Submitted", tone: "ok" },
+        ],
+        actions: ["Open assignment"],
+        notes: [
+          "Urgency is shown with a label and colour together, never colour alone.",
+          "Submitted work stays visible so students can confirm it went through.",
+        ],
+      },
+    ],
+    decision: {
+      kind: "AI guardrail",
+      title: "The assistant teaches, it doesn't hand in",
+      chosen: "The AI Study Assistant explains concepts, quizzes the student and points to course material.",
+      rejected: "A general chatbot that writes finished answers to assignment prompts.",
+      why: "The product is for learning. An assistant that completes assignments would undermine trust with the instructors the platform depends on.",
+      cost: "It feels less magical in a first demo than a write-it-for-me button.",
+    },
+  },
+  {
+    slug: "arcade-hub",
+    project: "Arcade Hub",
+    summary:
+      "A team project for EECS 581. My part was the frontend: game interfaces, navigation, the contextual chatbot and a Breakout game.",
+    flowTitle: "A player's path through the hub",
+    flow: [
+      { actor: "Hub", title: "Pick a game", detail: "The home screen lists every game in one place." },
+      { actor: "Game", title: "Play", detail: "Each game opens with the same controls for pause and exit." },
+      { actor: "Chatbot", title: "Ask for help", detail: "The chatbot answers in the context of the game being played." },
+      { actor: "Hub", title: "Return", detail: "One consistent way back to the hub from anywhere." },
+    ],
+    matrix: {
+      title: "Contribution map",
+      caption: "What I built, and what was shared across the team.",
+      columns: ["My part", "With the team"],
+      rows: [
+        { label: "Game interfaces and navigation", cells: ["Built, incl. my own frontend draft", "Feature integration"] },
+        { label: "Contextual chatbot", cells: ["Integrated", "—"] },
+        { label: "Breakout game", cells: ["Built in Python / Pygame", "—"] },
+        { label: "Software architecture", cells: ["—", "Collaborated"] },
+        { label: "Testing", cells: ["—", "Functional testing via GitHub branches"] },
+      ],
+    },
+    screens: [
+      {
+        state: "Start state",
+        title: "Breakout — before the first serve",
+        kind: "empty",
+        headline: "Press space to launch",
+        body: "Move the paddle with the arrow keys.",
+        actions: ["Start"],
+        notes: [
+          "Controls are shown before play begins, so nobody loses a life learning them.",
+          "The game waits for the player instead of starting on a timer.",
+        ],
+      },
+      {
+        state: "Error state",
+        title: "Chatbot — no answer",
+        kind: "error",
+        headline: "I can't help with that here",
+        body: "Try asking about the game you're playing.",
+        actions: ["Show game controls", "Back to hub"],
+        notes: [
+          "A question outside the current game gets a clear redirect, not a guess.",
+          "Suggested actions keep the player moving.",
+        ],
+      },
+      {
+        state: "End state",
+        title: "Breakout — game over",
+        kind: "review",
+        headline: "Game over",
+        rows: [
+          { label: "Score", value: "Shown" },
+          { label: "Lives", value: "0", tone: "bad" },
+        ],
+        actions: ["Play again", "Back to hub"],
+        notes: [
+          "Replay is the primary action; leaving is always one step away.",
+          "The same two exits appear at the end of every game.",
+        ],
+      },
+    ],
+    decision: {
+      kind: "Trade-off",
+      title: "A chatbot that knows which game you're in",
+      chosen: "The chatbot answers in the context of the current game.",
+      rejected: "One general-purpose chatbot for the whole hub.",
+      why: "A player mid-game wants help with that game. Context keeps answers short and relevant.",
+      cost: "The chatbot is less useful for broad questions about the platform.",
+    },
+  },
+  {
+    slug: "taxxy",
+    project: "TAXXY",
+    summary:
+      "A concept for turning messy financial documents into structured data. The interesting design question is where the AI stops and a person takes over.",
+    flowTitle: "From upload to export",
+    flow: [
+      { actor: "User", title: "Upload", detail: "A financial document is added to the workspace." },
+      { actor: "AI", title: "Extract", detail: "The model pulls fields such as names, dates and amounts." },
+      { actor: "AI", title: "Score confidence", detail: "Each extracted field is rated for how sure the model is." },
+      { actor: "User", title: "Review flags", detail: "Low-confidence fields are checked against the source." },
+      { actor: "User", title: "Export", detail: "Structured data leaves only after flags are resolved." },
+    ],
+    matrix: {
+      title: "Who does what",
+      caption: "The AI does the reading. A person makes every final call.",
+      columns: ["AI", "Person"],
+      rows: [
+        { label: "Read the document", cells: ["Extracts fields", "—"] },
+        { label: "Judge certainty", cells: ["Scores each field", "Sees the score"] },
+        { label: "Low-confidence fields", cells: ["Flags them", "Confirms or corrects"] },
+        { label: "Final export", cells: ["—", "Approves"] },
+      ],
+    },
+    screens: [
+      {
+        state: "Empty state",
+        title: "Workspace",
+        kind: "empty",
+        headline: "Drop a document to start",
+        body: "PDF statements and forms work best.",
+        actions: ["Choose a file"],
+        notes: [
+          "The empty workspace says which files work, before a failed upload teaches it.",
+          "A single clear target for both drag-and-drop and click.",
+        ],
+      },
+      {
+        state: "Error state",
+        title: "Upload",
+        kind: "error",
+        headline: "We couldn't read this file",
+        body: "The scan is too blurry to extract reliably.",
+        actions: ["Upload a clearer copy", "Enter values by hand"],
+        notes: [
+          "The product refuses to extract from a file it can't read rather than guessing.",
+          "Manual entry is always available as a fallback.",
+        ],
+      },
+      {
+        state: "Review screen",
+        title: "Extracted fields",
+        kind: "review",
+        headline: "2 fields need your review",
+        rows: [
+          { label: "Employer name", value: "High confidence", tone: "ok" },
+          { label: "Total income", value: "Low confidence", tone: "bad" },
+          { label: "Tax withheld", value: "Low confidence", tone: "bad" },
+          { label: "Tax year", value: "High confidence", tone: "ok" },
+        ],
+        actions: ["Review flagged fields", "Export"],
+        notes: [
+          "Flagged fields are counted in the heading so the work left is obvious.",
+          "Each flag opens next to the matching region of the source document.",
+          "Export stays unavailable while any flag is open.",
+        ],
+      },
+      {
+        state: "Success state",
+        title: "Export",
+        kind: "review",
+        headline: "Ready to export",
+        rows: [
+          { label: "Fields extracted", value: "All", tone: "ok" },
+          { label: "Corrected by you", value: "Marked", tone: "warn" },
+        ],
+        actions: ["Download"],
+        notes: ["Fields a person corrected stay marked, so the export shows what the AI got wrong."],
+      },
+    ],
+    decision: {
+      kind: "AI guardrail",
+      title: "Low-confidence fields go to a person",
+      chosen: "Any extracted field the model is unsure about is flagged, and nothing exports until a person confirms or corrects it.",
+      rejected: "Exporting everything the model extracts and letting users find mistakes later.",
+      why: "A wrong number in a financial document is costly and easy to miss. Showing uncertainty is more useful than hiding it.",
+      cost: "Every document needs a short review step, so the flow is never fully automatic.",
+    },
+  },
+  {
+    slug: "whos-dat",
+    project: "Who's Dat!",
+    summary:
+      "A mobile app that identifies wildlife by sound. Most of the design work went into the moments when the recording or the AI doesn't cooperate.",
+    flowTitle: "From a sound to a species",
+    flow: [
+      { actor: "User", title: "Record", detail: "One tap starts recording the sound." },
+      { actor: "AI", title: "Identify", detail: "The recording is analysed for a species match." },
+      { actor: "App", title: "Show the result", detail: "The match is shown with species information." },
+      { actor: "App", title: "Save to history", detail: "Each identification is kept for later." },
+      { actor: "User", title: "Explore the map", detail: "Past sightings appear on an interactive map." },
+    ],
+    screens: [
+      {
+        state: "Empty state",
+        title: "History",
+        kind: "empty",
+        headline: "No recordings yet",
+        body: "Sounds you identify are saved here.",
+        actions: ["Record a sound"],
+        notes: [
+          "The empty history points straight to the app's core action.",
+          "Short copy that reads at a glance outdoors.",
+        ],
+      },
+      {
+        state: "Error state",
+        title: "Recording",
+        kind: "error",
+        headline: "That recording was too short",
+        body: "Hold for a few seconds so the sound can be identified.",
+        actions: ["Record again"],
+        notes: [
+          "The message says what to do differently, not just what went wrong.",
+          "Retry is one tap, with the phone already in hand.",
+        ],
+      },
+      {
+        state: "Result screen",
+        title: "Identification",
+        kind: "review",
+        headline: "Species match",
+        rows: [
+          { label: "Match", value: "Found", tone: "ok" },
+          { label: "Species info", value: "Available", tone: "ok" },
+          { label: "Saved to history", value: "Yes", tone: "ok" },
+        ],
+        actions: ["View on map", "Record another"],
+        notes: [
+          "The result leads with the answer, then the detail.",
+          "Saving happens automatically — there is no save button to forget.",
+        ],
+      },
+      {
+        state: "Uncertain state",
+        title: "Identification — no clear match",
+        kind: "error",
+        headline: "We're not sure what that was",
+        body: "Background noise can make sounds hard to identify.",
+        actions: ["Try again closer", "Save recording anyway"],
+        notes: ["An honest “not sure” replaces a confident wrong answer."],
+      },
+    ],
+    decision: {
+      kind: "AI guardrail",
+      title: "Say “not sure” instead of guessing",
+      chosen: "When the AI has no clear match, the app says so and offers to record again.",
+      rejected: "Always showing the closest species, however weak the match.",
+      why: "A wrong identification teaches the user something false, and one bad answer is enough to stop trusting the app.",
+      cost: "Some recordings end without an answer.",
+    },
+  },
+];
+
+export function caseStudyForProject(name: string) {
+  return CASE_STUDIES.find((study) => study.project === name);
+}
+
+export function caseStudyBySlug(slug: string) {
+  return CASE_STUDIES.find((study) => study.slug === slug);
+}

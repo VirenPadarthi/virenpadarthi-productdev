@@ -1,10 +1,12 @@
-import { ArrowUpRight, Github } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { ArrowRight, ArrowUpRight, Github } from "lucide-react";
+import { caseStudyForProject } from "@/lib/case-studies";
 import { PROJECTS, type Project } from "./data";
 import { auraDelay, auraFor } from "./aura";
 import { Reveal, SectionHeading } from "./Reveal";
 import { cn } from "@/lib/utils";
 
-function StatusPill({ status }: { status: Project["status"] }) {
+export function StatusPill({ status }: { status: Project["status"] }) {
   const live = status === "LIVE";
   return (
     <span
@@ -23,7 +25,7 @@ function StatusPill({ status }: { status: Project["status"] }) {
 
 function ProjectRow({ project, index }: { project: Project; index: number }) {
   const flipped = index % 2 === 1;
-  const primary = project.demo ?? project.github;
+  const slug = caseStudyForProject(project.name)?.slug ?? "";
 
   const Media = (
     <div
@@ -44,15 +46,14 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
   return (
     <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
       <Reveal className={cn(flipped && "lg:order-2")} y={40}>
-        {primary ? (
-          <a href={primary} target="_blank" rel="noreferrer" aria-label={`Open ${project.name}`}>
-            {Media}
-          </a>
-        ) : (
-          <a href="#contact" aria-label={`Ask about ${project.name}`}>
-            {Media}
-          </a>
-        )}
+        <Link
+          to="/projects/$slug"
+          params={{ slug }}
+          aria-label={`Read the ${project.name} case study`}
+          className="block"
+        >
+          {Media}
+        </Link>
       </Reveal>
 
       <Reveal delay={0.08} className={cn(flipped && "lg:order-1")}>
@@ -62,19 +63,14 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
         </div>
 
         <h3 className="mt-5 text-4xl font-semibold leading-tight text-foreground md:text-5xl">
-          {primary ? (
-            <a
-              href={primary}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-3 transition-colors duration-300 hover:text-highlight"
-            >
-              {project.name}
-              <ArrowUpRight className="h-7 w-7 opacity-50" />
-            </a>
-          ) : (
-            project.name
-          )}
+          <Link
+            to="/projects/$slug"
+            params={{ slug }}
+            className="inline-flex items-center gap-3 transition-colors duration-300 hover:text-highlight"
+          >
+            {project.name}
+            <ArrowRight className="h-7 w-7 opacity-50" />
+          </Link>
         </h3>
         {project.role ? (
           <p className="mt-3 text-sm font-medium text-muted-foreground">
@@ -132,24 +128,25 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
         </div>
 
         <div className="mt-8 flex flex-wrap items-center gap-3">
+          <Link
+            to="/projects/$slug"
+            params={{ slug }}
+            className="group inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-transform duration-300 hover:-translate-y-0.5"
+          >
+            View Case Study
+            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+          </Link>
           {project.demo ? (
             <a
               href={project.demo}
               target="_blank"
               rel="noreferrer"
-              className="group inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-transform duration-300 hover:-translate-y-0.5"
+              className="group inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-3 text-sm font-medium text-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-highlight"
             >
               Live Demo
               <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
-          ) : (
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary px-5 py-3 text-sm font-medium text-muted-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-highlight hover:text-foreground"
-            >
-              {project.status === "Team Project" ? "Discuss This Project" : "Coming Soon — Get Notified"}
-            </a>
-          )}
+          ) : null}
           {project.github ? (
             <a
               href={project.github}
