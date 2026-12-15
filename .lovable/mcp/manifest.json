@@ -47,7 +47,8 @@
               "enum": [
                 "LIVE",
                 "MVP",
-                "Concept / Prototype"
+                "Concept / Prototype",
+                "Team Project"
               ]
             }
           }
@@ -70,7 +71,7 @@
             "name": {
               "type": "string",
               "minLength": 1,
-              "description": "Project name, e.g. 'Schooler', 'Who's Dat!', 'FlyBack' or 'TAXXY'."
+              "description": "Project name, e.g. 'Arcade Hub', 'Schooler', 'Who's Dat!', 'FlyBack' or 'TAXXY'."
             }
           },
           "required": [
