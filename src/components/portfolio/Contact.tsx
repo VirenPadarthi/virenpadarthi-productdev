@@ -1,4 +1,3 @@
-import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { EMAIL, GITHUB, LINKEDIN, RESUME_URL } from "./data";
 import { GithubIcon, GmailIcon, LinkedinIcon, PdfIcon } from "./BrandIcons";
@@ -56,13 +55,7 @@ export function Footer() {
         <a href="#top" className="transition-colors hover:text-foreground">
           Viren Padarthi
         </a>
-        <div className="flex items-center gap-4">
-          <Link to="/connect" className="transition-colors hover:text-foreground">
-            Connect an AI assistant
-          </Link>
-          <span aria-hidden="true">·</span>
-          <p>© 2026</p>
-        </div>
+        <p>© 2026</p>
       </div>
     </footer>
   );

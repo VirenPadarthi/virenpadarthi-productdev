@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { CASE_STUDIES, PROJECT_ORDER, caseStudyForProject, inFeaturedOrder } from "./case-studies.ts";
-import { EXPERIENCE, PROJECTS } from "./mcp/portfolio.ts";
+import { EXPERIENCE, PROJECTS } from "../components/portfolio/data.ts";
 
 describe("project order", () => {
   test("FlyBack leads and Schooler is second", () => {

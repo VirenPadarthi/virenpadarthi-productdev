@@ -7,6 +7,7 @@ import { Skills } from "@/components/portfolio/Skills";
 import { Experience } from "@/components/portfolio/Experience";
 import { Resume } from "@/components/portfolio/Resume";
 import { Contact, Footer } from "@/components/portfolio/Contact";
+import { SITE_URL } from "@/lib/site";
 
 const TITLE = "Viren Padarthi — Product Builder & CS Student";
 const DESCRIPTION =
@@ -20,10 +21,10 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "/" },
+      { property: "og:url", content: SITE_URL },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "/" }],
+    links: [{ rel: "canonical", href: SITE_URL }],
     scripts: [
       {
         type: "application/ld+json",
@@ -34,7 +35,7 @@ export const Route = createFileRoute("/")({
           jobTitle: "Computer Science Student & Product Builder",
           email: "mailto:v216p014@ku.edu",
           alumniOf: "University of Kansas",
-          url: "/",
+          url: SITE_URL,
           sameAs: [
             "https://github.com/VirenPadarthi",
             "https://www.linkedin.com/in/viren-padarthi-342632278/",

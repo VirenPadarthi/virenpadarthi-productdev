@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tanstack/react-router";
 import { CaseStudyView } from "@/components/portfolio/CaseStudyView";
 import { caseStudyBySlug } from "@/lib/case-studies";
+import { SITE_URL } from "@/lib/site";
 
 export const Route = createFileRoute("/projects/$slug")({
   loader: ({ params }) => {
@@ -24,7 +25,7 @@ export const Route = createFileRoute("/projects/$slug")({
         { property: "og:type", content: "article" },
         { name: "twitter:card", content: "summary" },
       ],
-      links: [{ rel: "canonical", href: `/projects/${study.slug}` }],
+      links: [{ rel: "canonical", href: `${SITE_URL}projects/${study.slug}/` }],
     };
   },
   component: CaseStudyPage,
