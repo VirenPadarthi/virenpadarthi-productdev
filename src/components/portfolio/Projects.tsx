@@ -22,6 +22,9 @@ export function StatusPill({ status }: { status: Project["status"] }) {
   );
 }
 
+/** Projects whose card image is an illustration, not a screenshot. */
+const ILLUSTRATED = new Set(["Arcade Hub", "Dalynox"]);
+
 function ProjectCard({ project }: { project: Project }) {
   const slug = caseStudyForProject(project.name)?.slug ?? "";
 
@@ -36,7 +39,7 @@ function ProjectCard({ project }: { project: Project }) {
         <div className="aspect-[16/10] overflow-hidden border-b border-border bg-secondary">
           <img
             src={project.image}
-            alt={project.name === "Arcade Hub" ? "Arcade Hub illustrated Breakout game" : `${project.name} product preview`}
+            alt={ILLUSTRATED.has(project.name) ? `${project.name} project illustration` : `${project.name} product preview`}
             loading="lazy"
             width={1440}
             height={1088}

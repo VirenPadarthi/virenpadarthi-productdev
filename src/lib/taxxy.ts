@@ -2,11 +2,11 @@
 export const TAXXY = {
   name: "TAXXY",
   status: "LIVE" as const,
-  category: "Financial Documents · Privacy-First Web App",
+  category: "Financial Document Workflow",
   problem:
     "Reading figures out of invoices, statements and receipts is slow, and most tools ask people to upload private financial documents to someone else's server first.",
   solution:
-    "Built a web app that reads financial documents inside the browser tab, including scans and photos, and links every figure to where it came from. No account, no API key, and files never leave the device.",
+    "Designed an AI-enabled workflow that turns unstructured financial files into structured fields, iterating on model outputs and the review interface. The live version now reads files entirely in the browser, without AI, and links every figure to its source.",
   features: [
     "PDF, Photo, Excel & CSV Reading",
     "In-Browser OCR",

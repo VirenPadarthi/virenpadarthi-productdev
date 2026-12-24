@@ -1,9 +1,13 @@
 import { Reveal, SectionHeading } from "./Reveal";
 
 const FACTS = [
-  ["Education", "B.S. Computer Science, University of Kansas"],
+  ["Education", "B.S. Computer and Information Sciences, University of Kansas. Expected Dec 2027"],
+  [
+    "Coursework",
+    "Software Engineering I & II (EECS 348/581), Information Security (565), Operating Systems (678)",
+  ],
   ["Based in", "Lawrence, Kansas"],
-  ["Focus", "Product design, front-end development and applied AI"],
+  ["Focus", "Business systems, product design, AI-enabled workflows and software testing"],
   ["Approach", "Understand the workflow, prototype quickly, test the details"],
 ];
 
@@ -11,7 +15,7 @@ export function About() {
   return (
     <section id="about" className="border-t border-border px-6 py-24 md:py-32">
       <div className="mx-auto max-w-6xl">
-        <SectionHeading eyebrow="About" title="Computer Science student and product builder." />
+        <SectionHeading eyebrow="About" title="Computer and Information Sciences junior and product builder." />
 
         <div className="mt-14 grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
           <Reveal>
@@ -19,10 +23,10 @@ export function About() {
               I enjoy turning a rough idea into a workflow someone can actually use.
             </p>
             <p className="mt-6 max-w-xl leading-relaxed text-muted-foreground">
-              My projects span airport operations, student collaboration, wildlife identification and document extraction. Across them, I focus on clear interfaces, practical AI features and the unglamorous states that make a product dependable.
+              My projects span airport operations, financial documents, medical cold chains, student collaboration and audio recognition. Across them, I focus on clear interfaces, practical AI features and the unglamorous states that make a product dependable.
             </p>
             <p className="mt-4 max-w-xl leading-relaxed text-muted-foreground">
-              I also have experience contributing to a shared codebase, integrating features with teammates and testing work before it ships.
+              I also bring 3+ years of campus operations experience, plus team software work: integrating features, functional testing and GitHub-based delivery.
             </p>
           </Reveal>
 

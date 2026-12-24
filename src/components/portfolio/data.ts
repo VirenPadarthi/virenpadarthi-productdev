@@ -2,9 +2,11 @@ import whosdat from "@/assets/project-whosdat.jpg";
 import schooler from "@/assets/project-schooler.jpg";
 import flyback from "@/assets/project-flyback.jpg";
 import taxxy from "@/assets/project-taxxy.jpg";
+import dalynox from "@/assets/project-dalynox.svg";
 import arcadeHub from "@/assets/project-arcade-hub.svg";
 import { ARCADE_HUB } from "@/lib/arcade-hub";
 import { inFeaturedOrder } from "@/lib/case-studies";
+import { DALYNOX } from "@/lib/dalynox";
 import { RESUME_URL } from "@/lib/site";
 import { TAXXY } from "@/lib/taxxy";
 
@@ -24,7 +26,7 @@ export const NAV_LINKS = [
 
 export type Project = {
   name: string;
-  status: "LIVE" | "MVP" | "Concept / Prototype" | "Team Project";
+  status: "LIVE" | "MVP" | "Prototype" | "Team Project";
   category: string;
   problem: string;
   solution: string;
@@ -40,24 +42,19 @@ export type Project = {
 
 export const PROJECTS: Project[] = inFeaturedOrder<Project>([
   { ...ARCADE_HUB, image: arcadeHub },
+  { ...DALYNOX, image: dalynox },
   {
     name: "Who's Dat!",
-    status: "LIVE",
-    category: "AI Mobile App · Thunkable",
+    status: "Prototype",
+    category: "Audio Recognition",
     problem:
-      "Identifying wildlife by sound requires expertise, and existing solutions often provide poor mobile experiences.",
+      "Identifying an animal by its call takes expertise most people don't have.",
     solution:
-      "Built a mobile app that records wildlife sounds and returns species identifications, with saved history and maps.",
-    features: [
-      "Audio Recording",
-      "Species Information",
-      "History",
-      "Interactive Maps",
-      "Modern Mobile UI",
-    ],
-    tech: ["Thunkable", "Supabase", "AI APIs", "Product Design", "UI/UX"],
+      "Prototyped an audio-upload and identification workflow for animal vocalizations using React, TypeScript, Supabase and AI APIs.",
+    features: ["Audio Upload", "AI Identification", "Species Information", "Detection History"],
+    tech: ["React", "TypeScript", "Supabase", "AI APIs"],
     learning:
-      "Built and published a complete mobile MVP while learning product iteration and backend integration.",
+      "Learned to design around uncertain AI results, from low-confidence matches to unusable recordings.",
     image: whosdat,
     github: "https://github.com/VirenPadarthi/Who-sDat-",
   },
@@ -88,15 +85,16 @@ export const PROJECTS: Project[] = inFeaturedOrder<Project>([
   {
     name: "FlyBack",
     status: "MVP",
-    category: "B2B SaaS",
+    category: "Aviation Logistics",
     problem:
       "Airports discard thousands of legally owned passenger belongings that could instead be securely recovered.",
     solution:
-      "Designed a workflow platform allowing airports and airlines to catalog, secure and return eligible passenger items through an enterprise dashboard.",
+      "Designed asset-recovery workflows across three user roles, covering custody tracking, passenger notifications and fulfillment. Prototyped role-based dashboards for airport and airline operations.",
     features: [
       "Airport Operations Dashboard",
-      "Passenger Recovery",
-      "Chain of Custody",
+      "Passenger Notifications",
+      "Custody Tracking",
+      "Fulfillment",
       "Employee Portal",
       "Analytics",
     ],
@@ -110,28 +108,90 @@ export const PROJECTS: Project[] = inFeaturedOrder<Project>([
 ]);
 
 export const SKILL_GROUPS = [
-  { title: "Languages", items: ["Python", "C", "SQL", "JavaScript", "HTML", "CSS"] },
-  { title: "Frameworks", items: ["React", "Tailwind", "Supabase"] },
-  { title: "AI", items: ["OpenAI", "Claude", "Gemini", "Prompt Engineering"] },
-  { title: "Tools", items: ["GitHub", "Figma", "Lovable", "Vite", "VS Code"] },
   {
-    title: "Product",
+    title: "Product & Business Analysis",
     items: [
-      "Rapid Prototyping",
-      "UI/UX",
+      "Requirements analysis",
+      "Workflow mapping",
+      "Feature specification",
+      "UI/UX prototyping",
       "Wireframing",
-      "MVP Development",
-      "User Research",
+      "User flows",
+    ],
+  },
+  {
+    title: "AI & Systems",
+    items: [
+      "LLM integration",
+      "Prompt engineering",
+      "AI workflow automation",
+      "AI output review",
+      "System design",
+      "Data modeling",
+    ],
+  },
+  {
+    title: "Delivery & QA",
+    items: [
+      "Agile",
+      "SDLC",
+      "Testing & QA",
+      "Software documentation",
+      "API integration",
+      "Role-based access control",
+    ],
+  },
+  {
+    title: "Project Technologies",
+    items: [
+      "React",
+      "TypeScript",
+      "HTML/CSS",
+      "Tailwind CSS",
+      "Supabase",
+      "PostgreSQL",
+      "Python",
+      "SQL",
+      "Git/GitHub",
+      "Figma",
     ],
   },
 ];
 
-export const EXPERIENCE = [
+export type ExperienceItem = {
+  org: string;
+  role: string;
+  period: string;
+  location?: string;
+  highlights?: string[];
+};
+
+export const EXPERIENCE: ExperienceItem[] = [
   {
-    org: "University of Kansas — Memorial Union",
+    org: "University of Kansas Memorial Unions",
     role: "Crew Lead",
     period: "Aug 2023 — Present",
     location: "Lawrence, KS",
-    highlights: ["Leadership", "Operations", "Communication", "Fast-paced teamwork"],
+    highlights: [
+      "Coordinate event logistics, staff assignments and service readiness; train student employees and resolve time-sensitive operational issues.",
+      "Work with management and clients to align service requirements, event schedules and safety standards while adapting to changing needs.",
+    ],
+  },
+  {
+    org: "Association for Computing Machinery (ACM), KU",
+    role: "Member",
+    period: "Dec 2026 — Present",
+  },
+  {
+    org: "Engineering Student Council (ESC), KU",
+    role: "Member",
+    period: "Dec 2026 — Present",
   },
 ];
+
+export const PROFESSIONAL_DEVELOPMENT = [
+  { org: "Walmart Global Tech", program: "Advanced Software Engineering" },
+  { org: "Wells Fargo", program: "Software Engineering" },
+  { org: "Vista", program: "AI in Action" },
+  { org: "Forage Academy", program: "Product Management" },
+].map((item) => ({ ...item, provider: "Forage", date: "Aug 2026" }));
