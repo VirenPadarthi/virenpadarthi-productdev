@@ -8,10 +8,10 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { reportLovableError } from "../lib/lovable-error-reporting";
+import { SITE_URL } from "../lib/site";
 
 function NotFoundComponent() {
   return (
@@ -38,9 +38,6 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
-  useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -62,7 +59,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
             Try again
           </button>
           <a
-            href="/"
+            href={import.meta.env.BASE_URL}
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
             Go home
@@ -92,10 +89,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:title", content: "Viren Padarthi ; pf" },
       { property: "og:description", content: "Showcases Viren Padarthi's AI-powered product development and MVP creation skills." },
       { name: "twitter:description", content: "Showcases Viren Padarthi's AI-powered product development and MVP creation skills." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/274774d1-fb11-4be9-a506-13d2365f4342/id-preview-c42fa709--7c6cfd3c-4d85-4ab3-b0d3-b2b14acbe165.lovable.app-1785865899651.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/274774d1-fb11-4be9-a506-13d2365f4342/id-preview-c42fa709--7c6cfd3c-4d85-4ab3-b0d3-b2b14acbe165.lovable.app-1785865899651.png" },
+      { property: "og:image", content: `${SITE_URL}og.jpg` },
+      { name: "twitter:image", content: `${SITE_URL}og.jpg` },
     ],
     links: [
+      { rel: "icon", href: `${import.meta.env.BASE_URL}favicon.ico` },
       {
         rel: "stylesheet",
         href: appCss,

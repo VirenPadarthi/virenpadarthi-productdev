@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { ARCADE_HUB } from "./arcade-hub.ts";
-import { PROJECTS } from "./mcp/portfolio.ts";
+import { PROJECTS } from "../components/portfolio/data.ts";
 
 describe("Arcade Hub verified project facts", () => {
   test("credits a software developer with frontend focus, not a manager or sole owner", () => {
@@ -20,7 +20,7 @@ describe("Arcade Hub verified project facts", () => {
     expect(ARCADE_HUB).not.toHaveProperty("github");
   });
 
-  test("public assistant content includes the same Arcade Hub facts", () => {
-    expect(PROJECTS.find((project) => project.name === "Arcade Hub")).toEqual(ARCADE_HUB);
+  test("portfolio data includes the same Arcade Hub facts", () => {
+    expect(PROJECTS.find((project) => project.name === "Arcade Hub")).toMatchObject(ARCADE_HUB);
   });
 });

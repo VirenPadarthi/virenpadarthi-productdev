@@ -1,13 +1,14 @@
-import resumeAsset from "@/assets/resume.pdf.asset.json";
 import whosdat from "@/assets/project-whosdat.jpg";
-import schoolerAsset from "@/assets/schooler-landing.png.asset.json";
-import flybackAsset from "@/assets/flyback-signin.png.asset.json";
+import schooler from "@/assets/project-schooler.jpg";
+import flyback from "@/assets/project-flyback.jpg";
 import taxxy from "@/assets/project-taxxy.jpg";
 import arcadeHub from "@/assets/project-arcade-hub.svg";
 import { ARCADE_HUB } from "@/lib/arcade-hub";
 import { inFeaturedOrder } from "@/lib/case-studies";
+import { RESUME_URL } from "@/lib/site";
+import { TAXXY } from "@/lib/taxxy";
 
-export const RESUME_URL = resumeAsset.url;
+export { RESUME_URL };
 export const EMAIL = "v216p014@ku.edu";
 export const GITHUB = "https://github.com/VirenPadarthi";
 export const LINKEDIN = "https://www.linkedin.com/in/viren-padarthi-342632278/";
@@ -80,7 +81,7 @@ export const PROJECTS: Project[] = inFeaturedOrder<Project>([
     tech: ["Lovable", "React", "TypeScript", "Supabase", "Tailwind"],
     learning:
       "Designed a scalable product experience focused on solving communication fragmentation in higher education.",
-    image: schoolerAsset.url,
+    image: schooler,
     demo: "https://schoolerhubs.lovable.app",
     github: "https://github.com/VirenPadarthi",
   },
@@ -101,28 +102,11 @@ export const PROJECTS: Project[] = inFeaturedOrder<Project>([
     ],
     tech: ["Lovable", "React", "TypeScript", "Supabase"],
     learning: "Explored enterprise workflow design, logistics interfaces and B2B product thinking.",
-    image: flybackAsset.url,
+    image: flyback,
     demo: "https://flybackports.lovable.app",
     github: "https://github.com/VirenPadarthi",
   },
-  {
-    name: "TAXXY",
-    status: "Concept / Prototype",
-    category: "AI Productivity",
-    problem:
-      "Financial documents contain large amounts of unstructured data that are difficult to extract manually.",
-    solution:
-      "Designed a prototype that turns financial documents into structured data, with uncertain fields marked for review.",
-    features: [
-      "LLM Processing",
-      "Structured Extraction",
-      "Dashboard Concepts",
-      "Prompt Optimization",
-    ],
-    tech: ["OpenAI", "Claude", "Figma", "Prompt Engineering"],
-    learning: "Explored AI workflow orchestration and practical document intelligence.",
-    image: taxxy,
-  },
+  { ...TAXXY, image: taxxy },
 ]);
 
 export const SKILL_GROUPS = [
