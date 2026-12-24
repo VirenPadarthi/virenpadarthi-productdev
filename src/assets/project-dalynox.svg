@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1088" role="img" aria-labelledby="title desc">
+  <title id="title">Dalynox project illustration</title>
+  <desc id="desc">Three connected handoff steps, supplier, transporter and medical store, above an illustrative temperature line with one alert. Not an application screenshot.</desc>
+  <path fill="#0f2a33" d="M0 0h1440v1088H0z"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,Arial,sans-serif">
+    <text x="100" y="125" fill="#b9d6dc" font-size="25" letter-spacing="4">COLD-CHAIN OPERATIONS</text>
+    <text x="100" y="245" fill="#fafafa" font-size="100" font-weight="600">Dalynox</text>
+    <text x="100" y="305" fill="#b9d6dc" font-size="30">Four portals. One chain of custody.</text>
+    <text x="100" y="1010" fill="#b9d6dc" font-size="23">PROJECT ILLUSTRATION</text>
+    <g fill="#16363f" stroke="#5c8792" stroke-opacity=".7">
+      <rect x="100" y="370" width="360" height="150" rx="20"/><rect x="540" y="370" width="360" height="150" rx="20"/><rect x="980" y="370" width="360" height="150" rx="20"/>
+    </g>
+    <path d="M460 445h80M900 445h80" stroke="#8fd3df" stroke-width="4"/>
+    <g fill="#fafafa" font-size="34" font-weight="600" text-anchor="middle"><text x="280" y="457">Supplier</text><text x="720" y="457">Transporter</text><text x="1160" y="457">Medical store</text></g>
+    <rect x="100" y="580" width="1240" height="330" rx="20" fill="#0b2028" stroke="#5c8792" stroke-opacity=".7"/>
+    <path d="M140 670h1160" stroke="#ffb072" stroke-width="3" stroke-dasharray="10 12" opacity=".8"/>
+    <path d="M140 800c120-30 200 25 320 0s180-40 300-15 130-150 210-150 90 170 170 160 110-15 160-5" fill="none" stroke="#8fd3df" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="970" cy="635" r="15" fill="#ff7a30"/><text x="1000" y="630" fill="#ffb072" font-size="28" font-weight="600">Temperature alert</text>
+  </g>
+</svg>

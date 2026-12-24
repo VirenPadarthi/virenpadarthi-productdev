@@ -3,12 +3,12 @@ import { CASE_STUDIES, PROJECT_ORDER, caseStudyForProject, inFeaturedOrder } fro
 import { EXPERIENCE, PROJECTS } from "../components/portfolio/data.ts";
 
 describe("project order", () => {
-  test("FlyBack leads and Schooler is second", () => {
-    expect(PROJECTS.map((p) => p.name).slice(0, 2)).toEqual(["FlyBack", "Schooler"]);
+  test("order follows the resume", () => {
+    expect(PROJECTS.map((p) => p.name)).toEqual([...PROJECT_ORDER]);
   });
 
   test("ordering keeps every project", () => {
-    const names = ["Who's Dat!", "TAXXY", "Schooler", "FlyBack", "Arcade Hub"].map((name) => ({ name }));
+    const names = ["Who's Dat!", "TAXXY", "Schooler", "Dalynox", "FlyBack", "Arcade Hub"].map((name) => ({ name }));
     expect(inFeaturedOrder(names).map((p) => p.name)).toEqual([...PROJECT_ORDER]);
   });
 });
@@ -44,7 +44,7 @@ describe("case studies", () => {
 });
 
 describe("experience", () => {
-  test("only the KU Memorial Union Crew Lead role is listed", () => {
-    expect(EXPERIENCE.map((e) => e.role)).toEqual(["Crew Lead"]);
+  test("lists the resume roles, work first", () => {
+    expect(EXPERIENCE.map((e) => e.role)).toEqual(["Crew Lead", "Member", "Member"]);
   });
 });

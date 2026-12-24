@@ -11,7 +11,7 @@ import { SITE_URL } from "@/lib/site";
 
 const TITLE = "Viren Padarthi — Product Builder & CS Student";
 const DESCRIPTION =
-  "Computer Science student at the University of Kansas working across product design, front-end development and applied AI. Selected projects, experience and resume.";
+  "Computer and Information Sciences junior at the University of Kansas focused on business systems, product design, AI-enabled workflows and software testing. Selected projects, experience and resume.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -32,7 +32,7 @@ export const Route = createFileRoute("/")({
           "@context": "https://schema.org",
           "@type": "Person",
           name: "Viren Padarthi",
-          jobTitle: "Computer Science Student & Product Builder",
+          jobTitle: "Computer and Information Sciences Student & Product Builder",
           email: "mailto:v216p014@ku.edu",
           alumniOf: "University of Kansas",
           url: SITE_URL,

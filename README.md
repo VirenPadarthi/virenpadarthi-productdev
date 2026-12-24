@@ -592,8 +592,8 @@ The site is static and hosted on GitHub Pages. Every push to `main` runs
 `.github/workflows/pages.yml`, which tests, builds and publishes it. It needs
 **Settings → Pages → Source: GitHub Actions** (one-time).
 
-**Resume**: put the PDF at `public/viren-padarthi-resume.pdf`. Until that file
-exists, resume links point to the copy on the old Lovable site.
+**Resume**: the PDF is at `public/viren-padarthi-resume.pdf`. To
+update it, replace that file and keep the name.
 
 ## Development
 

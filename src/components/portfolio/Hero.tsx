@@ -10,7 +10,7 @@ export function Hero() {
       <div className="mx-auto w-full max-w-6xl">
         <div className="max-w-4xl">
           <p className="text-sm font-medium text-muted-foreground">
-            Viren Padarthi <span className="mx-2 text-highlight">·</span> Computer Science at the University of Kansas
+            Viren Padarthi <span className="mx-2 text-highlight">·</span> Computer and Information Sciences at the University of Kansas
           </p>
 
           <h1 className="mt-8 text-[2.75rem] font-semibold leading-[1.02] text-foreground sm:text-6xl md:text-7xl lg:text-[5.25rem]">
@@ -18,12 +18,12 @@ export function Hero() {
           </h1>
 
           <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
-            I work across product design, front-end development and applied AI, taking ideas from an early sketch to a working product.
+            I focus on business systems, product design, AI-enabled workflows and software testing, taking ideas from an early sketch to a working prototype.
           </p>
 
-          <p className="mt-5 flex items-center gap-2 text-sm font-medium text-foreground">
-            <span className="inline-block h-1.5 w-1.5 rounded-full bg-success" />
-            Open to software, product and AI engineering internships
+          <p className="mt-5 flex items-start gap-2 text-sm font-medium text-foreground">
+            <span className="mt-[0.45rem] inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-success" />
+            Seeking a Summer 2027 internship in product, business systems or technical project management
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-3">

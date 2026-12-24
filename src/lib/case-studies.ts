@@ -44,8 +44,15 @@ export type CaseStudy = {
   decision: Decision;
 };
 
-/** Order projects appear in everywhere: strongest B2B workflow first, then the multi-surface product. */
-export const PROJECT_ORDER = ["FlyBack", "Schooler", "Arcade Hub", "TAXXY", "Who's Dat!"] as const;
+/** Order projects appear in everywhere: same order as the resume, then projects not on it. */
+export const PROJECT_ORDER = [
+  "FlyBack",
+  "TAXXY",
+  "Dalynox",
+  "Arcade Hub",
+  "Who's Dat!",
+  "Schooler",
+] as const;
 
 export function inFeaturedOrder<T extends { name: string }>(projects: T[]): T[] {
   const rank = (name: string) => {
@@ -176,6 +183,323 @@ export const CASE_STUDIES: CaseStudy[] = [
     },
   },
   {
+    slug: "taxxy",
+    project: "TAXXY",
+    summary:
+      "It began as an AI-enabled extraction and review workflow. The live version reads documents entirely in the browser tab. The design question was how to earn trust with private documents: keep them on the device, show where every figure came from, and delete everything at the end.",
+    flowTitle: "From private file to checked figures",
+    flow: [
+      { actor: "User", title: "Start a session", detail: "No account or API key. A timer shows how long the session has left." },
+      { actor: "User", title: "Add a document", detail: "A PDF, photo, Excel, CSV or text file up to 10 MB, or one of the example files." },
+      { actor: "Browser", title: "Read it locally", detail: "Text is parsed in the tab. Scanned pages and photos go through OCR on the device." },
+      { actor: "User", title: "Check the figures", detail: "Each date and amount links back to its page, sheet or row in the file." },
+      { actor: "User", title: "Export and end", detail: "Download a report, then end the session and everything is deleted." },
+    ],
+    matrix: {
+      title: "Where the data goes",
+      caption: "Documents stay on the device. Only the topic of a news question goes out.",
+      columns: ["Stays in the tab", "Leaves the device"],
+      rows: [
+        { label: "Uploaded documents", cells: ["Read and held in memory", "Never"] },
+        { label: "Text recognition (OCR)", cells: ["Runs in the browser", "Never"] },
+        { label: "Questions about a document", cells: ["Answered by searching it", "Never"] },
+        { label: "News questions", cells: ["Checked for private details", "Topic only, to public sources"] },
+        { label: "Exported reports", cells: ["Created in the browser", "Saved by the user"] },
+      ],
+    },
+    screens: [
+      {
+        state: "Empty state",
+        title: "Workspace — add a document",
+        kind: "empty",
+        headline: "Add a document",
+        body: "PDF (text or scanned), photo, Excel, CSV or text, up to 10 MB.",
+        actions: ["Choose a file", "Try an example file"],
+        notes: [
+          "Supported formats and the size limit are shown before anyone picks a file.",
+          "Invented example files let a visitor try it without risking a real document.",
+        ],
+      },
+      {
+        state: "Error state",
+        title: "Reading a photo",
+        kind: "error",
+        headline: "Couldn't read any text in this image",
+        body: "Try a sharper, well-lit photo taken straight on.",
+        actions: ["Try again"],
+        notes: [
+          "An unreadable file gets a plain explanation and a fix, never an invented figure.",
+          "Text that OCR reads with low confidence is marked instead of hidden.",
+        ],
+      },
+      {
+        state: "Review screen",
+        title: "Breakdown",
+        kind: "review",
+        headline: "text-invoice.pdf",
+        rows: [
+          { label: "Payment due · 2026-12-02", value: "Source A2", tone: "ok" },
+          { label: "Subtotal · $1,234.56", value: "Source A1", tone: "ok" },
+          { label: "Sales tax · $98.76", value: "Source A2", tone: "ok" },
+          { label: "Invoice total · $1,333.32", value: "Source A2", tone: "ok" },
+        ],
+        actions: ["Breakdown", "Ask", "Export"],
+        notes: [
+          "Every figure carries a source tag that opens the exact passage it was copied from.",
+          "Values are copied as written; nothing is estimated or added up.",
+        ],
+      },
+      {
+        state: "End state",
+        title: "Session ended",
+        kind: "review",
+        headline: "Everything was deleted",
+        rows: [
+          { label: "Documents", value: "Gone", tone: "ok" },
+          { label: "Answers and questions", value: "Gone", tone: "ok" },
+        ],
+        actions: ["Start a private session"],
+        notes: [
+          "Closing or reloading the tab, 15 idle minutes or 60 minutes in total also ends the session.",
+          "Deletion is confirmed on screen, so the privacy promise is visible rather than assumed.",
+        ],
+      },
+    ],
+    decision: {
+      kind: "Trade-off",
+      title: "Read on the device, not with a cloud AI",
+      chosen: "The public version reads documents with parsers and OCR in the browser, and copies figures exactly as written.",
+      rejected: "Sending each document to an AI model through a server or a visitor's own API key.",
+      why: "People hesitate to upload financial documents. Keeping files on the device removes that worry, along with accounts, keys and server costs.",
+      cost: "It can't interpret a document the way a large model can, and OCR on long scans takes longer.",
+    },
+  },
+  {
+    slug: "dalynox",
+    project: "Dalynox",
+    summary:
+      "Four kinds of users share responsibility for the same cold shipment. The design work was deciding who acts at each handoff, who gets alerted, and what each organization is allowed to see.",
+    flowTitle: "From supplier to medical store",
+    flow: [
+      { actor: "Supplier", title: "Prepare the shipment", detail: "The supplier records the shipment and its required temperature range." },
+      { actor: "Transporter", title: "Accept custody", detail: "The transporter confirms pickup, and responsibility moves with the goods." },
+      { actor: "System", title: "Watch the temperature", detail: "A reading outside the range raises an alert for the people responsible." },
+      { actor: "Medical store", title: "Receive and check", detail: "The store confirms the handoff and reviews any alerts from the trip." },
+      { actor: "Administrator", title: "Oversee", detail: "Administrators manage organizations, roles and access." },
+    ],
+    matrix: {
+      title: "Portal permissions",
+      caption: "Each organization works with its own shipments, not everyone's.",
+      columns: ["Supplier", "Transporter", "Medical store", "Administrator"],
+      rows: [
+        { label: "Create a shipment", cells: ["Create", "—", "—", "View"] },
+        { label: "Custody handoff", cells: ["Hand over", "Accept, hand over", "Accept", "View"] },
+        { label: "Temperature alerts", cells: ["Own shipments", "In custody", "Incoming", "All"] },
+        { label: "Organizations and roles", cells: ["—", "—", "—", "Manage"] },
+      ],
+    },
+    screens: [
+      {
+        state: "Empty state",
+        title: "Transporter — pickups",
+        kind: "empty",
+        headline: "No pickups assigned",
+        body: "Shipments ready for you to collect appear here.",
+        actions: ["View past deliveries"],
+        notes: [
+          "Each portal opens on the one task its role is there to do.",
+          "An empty list explains what will show up instead of looking broken.",
+        ],
+      },
+      {
+        state: "Alert state",
+        title: "Shipment — temperature alert",
+        kind: "error",
+        headline: "Temperature out of range",
+        body: "Check the shipment before the next handoff.",
+        rows: [
+          { label: "Custody", value: "Transporter", tone: "warn" },
+          { label: "Temperature", value: "Out of range", tone: "bad" },
+        ],
+        actions: ["Record action taken", "Contact supplier"],
+        notes: [
+          "The alert names who holds the shipment, so it is clear who should act.",
+          "The problem stays attached to the shipment for the next person to see.",
+        ],
+      },
+      {
+        state: "Review screen",
+        title: "Medical store — confirm handoff",
+        kind: "review",
+        headline: "Confirm delivery",
+        rows: [
+          { label: "Shipment", value: "Matches", tone: "ok" },
+          { label: "Custody record", value: "Complete", tone: "ok" },
+          { label: "Temperature alerts", value: "1 to review", tone: "warn" },
+        ],
+        actions: ["Accept handoff", "Report a problem"],
+        notes: [
+          "Alerts from the trip are shown before the store accepts, not after.",
+          "Both sides of a handoff are recorded, so custody is never unclear.",
+        ],
+      },
+    ],
+    decision: {
+      kind: "Trade-off",
+      title: "Four portals instead of one shared dashboard",
+      chosen: "Each role gets its own portal, and data access is limited to the user's organization.",
+      rejected: "One dashboard for everyone with extra controls hidden by role.",
+      why: "Suppliers, transporters and stores do different jobs and belong to different organizations. Separate portals keep each task short and keep one organization's data away from another.",
+      cost: "There are more screens to design and keep consistent.",
+    },
+  },
+  {
+    slug: "arcade-hub",
+    project: "Arcade Hub",
+    summary:
+      "A team project for EECS 581. My part was the frontend: game interfaces, navigation, the contextual chatbot and a Breakout game.",
+    flowTitle: "A player's path through the hub",
+    flow: [
+      { actor: "Hub", title: "Pick a game", detail: "The home screen lists every game in one place." },
+      { actor: "Game", title: "Play", detail: "Each game opens with the same controls for pause and exit." },
+      { actor: "Chatbot", title: "Ask for help", detail: "The chatbot answers in the context of the game being played." },
+      { actor: "Hub", title: "Return", detail: "One consistent way back to the hub from anywhere." },
+    ],
+    matrix: {
+      title: "Contribution map",
+      caption: "What I built, and what was shared across the team.",
+      columns: ["My part", "With the team"],
+      rows: [
+        { label: "Game interfaces and navigation", cells: ["Built, incl. my own frontend draft", "Feature integration"] },
+        { label: "Contextual chatbot", cells: ["Integrated", "—"] },
+        { label: "Breakout game", cells: ["Built in Python / Pygame", "—"] },
+        { label: "Software architecture", cells: ["—", "Collaborated"] },
+        { label: "Testing", cells: ["—", "Functional testing via GitHub branches"] },
+      ],
+    },
+    screens: [
+      {
+        state: "Start state",
+        title: "Breakout — before the first serve",
+        kind: "empty",
+        headline: "Press space to launch",
+        body: "Move the paddle with the arrow keys.",
+        actions: ["Start"],
+        notes: [
+          "Controls are shown before play begins, so nobody loses a life learning them.",
+          "The game waits for the player instead of starting on a timer.",
+        ],
+      },
+      {
+        state: "Error state",
+        title: "Chatbot — no answer",
+        kind: "error",
+        headline: "I can't help with that here",
+        body: "Try asking about the game you're playing.",
+        actions: ["Show game controls", "Back to hub"],
+        notes: [
+          "A question outside the current game gets a clear redirect, not a guess.",
+          "Suggested actions keep the player moving.",
+        ],
+      },
+      {
+        state: "End state",
+        title: "Breakout — game over",
+        kind: "review",
+        headline: "Game over",
+        rows: [
+          { label: "Score", value: "Shown" },
+          { label: "Lives", value: "0", tone: "bad" },
+        ],
+        actions: ["Play again", "Back to hub"],
+        notes: [
+          "Replay is the primary action; leaving is always one step away.",
+          "The same two exits appear at the end of every game.",
+        ],
+      },
+    ],
+    decision: {
+      kind: "Trade-off",
+      title: "A chatbot that knows which game you're in",
+      chosen: "The chatbot answers in the context of the current game.",
+      rejected: "One general-purpose chatbot for the whole hub.",
+      why: "A player mid-game wants help with that game. Context keeps answers short and relevant.",
+      cost: "The chatbot is less useful for broad questions about the platform.",
+    },
+  },
+  {
+    slug: "whos-dat",
+    project: "Who's Dat!",
+    summary:
+      "A prototype that identifies animals from uploaded audio. Most of the design work went into the moments when the recording or the AI doesn't cooperate.",
+    flowTitle: "From a sound to a species",
+    flow: [
+      { actor: "User", title: "Upload audio", detail: "The user adds a recording of an animal call." },
+      { actor: "AI", title: "Identify", detail: "The recording is analysed for a species match." },
+      { actor: "App", title: "Show the result", detail: "The match is shown with a confidence level and species information." },
+      { actor: "App", title: "Save to history", detail: "Each identification is kept for later." },
+    ],
+    screens: [
+      {
+        state: "Empty state",
+        title: "History",
+        kind: "empty",
+        headline: "No identifications yet",
+        body: "Sounds you identify are saved here.",
+        actions: ["Upload a sound"],
+        notes: [
+          "The empty history points straight to the app's core action.",
+          "Short copy that reads at a glance outdoors.",
+        ],
+      },
+      {
+        state: "Error state",
+        title: "Upload",
+        kind: "error",
+        headline: "That recording is too short",
+        body: "Add a longer clip so the sound can be identified.",
+        actions: ["Choose another file"],
+        notes: [
+          "The message says what to do differently, not just what went wrong.",
+          "The fix is one tap away on the same screen.",
+        ],
+      },
+      {
+        state: "Result screen",
+        title: "Identification",
+        kind: "review",
+        headline: "Species match",
+        rows: [
+          { label: "Match", value: "Found", tone: "ok" },
+          { label: "Species info", value: "Available", tone: "ok" },
+          { label: "Saved to history", value: "Yes", tone: "ok" },
+        ],
+        actions: ["View history", "Identify another"],
+        notes: [
+          "The result leads with the answer, then the detail.",
+          "Saving happens automatically — there is no save button to forget.",
+        ],
+      },
+      {
+        state: "Uncertain state",
+        title: "Identification — no clear match",
+        kind: "error",
+        headline: "We're not sure what that was",
+        body: "Background noise can make sounds hard to identify.",
+        actions: ["Try another clip", "Save anyway"],
+        notes: ["An honest “not sure” replaces a confident wrong answer."],
+      },
+    ],
+    decision: {
+      kind: "AI guardrail",
+      title: "Say “not sure” instead of guessing",
+      chosen: "When the AI has no clear match, the app says so and offers to try another clip.",
+      rejected: "Always showing the closest species, however weak the match.",
+      why: "A wrong identification teaches the user something false, and one bad answer is enough to stop trusting the app.",
+      cost: "Some uploads end without an answer.",
+    },
+  },
+  {
     slug: "schooler",
     project: "Schooler",
     summary:
@@ -286,245 +610,6 @@ export const CASE_STUDIES: CaseStudy[] = [
       rejected: "A general chatbot that writes finished answers to assignment prompts.",
       why: "The product is for learning. An assistant that completes assignments would undermine trust with the instructors the platform depends on.",
       cost: "It feels less magical in a first demo than a write-it-for-me button.",
-    },
-  },
-  {
-    slug: "arcade-hub",
-    project: "Arcade Hub",
-    summary:
-      "A team project for EECS 581. My part was the frontend: game interfaces, navigation, the contextual chatbot and a Breakout game.",
-    flowTitle: "A player's path through the hub",
-    flow: [
-      { actor: "Hub", title: "Pick a game", detail: "The home screen lists every game in one place." },
-      { actor: "Game", title: "Play", detail: "Each game opens with the same controls for pause and exit." },
-      { actor: "Chatbot", title: "Ask for help", detail: "The chatbot answers in the context of the game being played." },
-      { actor: "Hub", title: "Return", detail: "One consistent way back to the hub from anywhere." },
-    ],
-    matrix: {
-      title: "Contribution map",
-      caption: "What I built, and what was shared across the team.",
-      columns: ["My part", "With the team"],
-      rows: [
-        { label: "Game interfaces and navigation", cells: ["Built, incl. my own frontend draft", "Feature integration"] },
-        { label: "Contextual chatbot", cells: ["Integrated", "—"] },
-        { label: "Breakout game", cells: ["Built in Python / Pygame", "—"] },
-        { label: "Software architecture", cells: ["—", "Collaborated"] },
-        { label: "Testing", cells: ["—", "Functional testing via GitHub branches"] },
-      ],
-    },
-    screens: [
-      {
-        state: "Start state",
-        title: "Breakout — before the first serve",
-        kind: "empty",
-        headline: "Press space to launch",
-        body: "Move the paddle with the arrow keys.",
-        actions: ["Start"],
-        notes: [
-          "Controls are shown before play begins, so nobody loses a life learning them.",
-          "The game waits for the player instead of starting on a timer.",
-        ],
-      },
-      {
-        state: "Error state",
-        title: "Chatbot — no answer",
-        kind: "error",
-        headline: "I can't help with that here",
-        body: "Try asking about the game you're playing.",
-        actions: ["Show game controls", "Back to hub"],
-        notes: [
-          "A question outside the current game gets a clear redirect, not a guess.",
-          "Suggested actions keep the player moving.",
-        ],
-      },
-      {
-        state: "End state",
-        title: "Breakout — game over",
-        kind: "review",
-        headline: "Game over",
-        rows: [
-          { label: "Score", value: "Shown" },
-          { label: "Lives", value: "0", tone: "bad" },
-        ],
-        actions: ["Play again", "Back to hub"],
-        notes: [
-          "Replay is the primary action; leaving is always one step away.",
-          "The same two exits appear at the end of every game.",
-        ],
-      },
-    ],
-    decision: {
-      kind: "Trade-off",
-      title: "A chatbot that knows which game you're in",
-      chosen: "The chatbot answers in the context of the current game.",
-      rejected: "One general-purpose chatbot for the whole hub.",
-      why: "A player mid-game wants help with that game. Context keeps answers short and relevant.",
-      cost: "The chatbot is less useful for broad questions about the platform.",
-    },
-  },
-  {
-    slug: "taxxy",
-    project: "TAXXY",
-    summary:
-      "A financial document reader that runs entirely in the browser tab. The design question was how to earn trust with private documents: keep them on the device, show where every figure came from, and delete everything at the end.",
-    flowTitle: "From private file to checked figures",
-    flow: [
-      { actor: "User", title: "Start a session", detail: "No account or API key. A timer shows how long the session has left." },
-      { actor: "User", title: "Add a document", detail: "A PDF, photo, Excel, CSV or text file up to 10 MB, or one of the example files." },
-      { actor: "Browser", title: "Read it locally", detail: "Text is parsed in the tab. Scanned pages and photos go through OCR on the device." },
-      { actor: "User", title: "Check the figures", detail: "Each date and amount links back to its page, sheet or row in the file." },
-      { actor: "User", title: "Export and end", detail: "Download a report, then end the session and everything is deleted." },
-    ],
-    matrix: {
-      title: "Where the data goes",
-      caption: "Documents stay on the device. Only the topic of a news question goes out.",
-      columns: ["Stays in the tab", "Leaves the device"],
-      rows: [
-        { label: "Uploaded documents", cells: ["Read and held in memory", "Never"] },
-        { label: "Text recognition (OCR)", cells: ["Runs in the browser", "Never"] },
-        { label: "Questions about a document", cells: ["Answered by searching it", "Never"] },
-        { label: "News questions", cells: ["Checked for private details", "Topic only, to public sources"] },
-        { label: "Exported reports", cells: ["Created in the browser", "Saved by the user"] },
-      ],
-    },
-    screens: [
-      {
-        state: "Empty state",
-        title: "Workspace — add a document",
-        kind: "empty",
-        headline: "Add a document",
-        body: "PDF (text or scanned), photo, Excel, CSV or text, up to 10 MB.",
-        actions: ["Choose a file", "Try an example file"],
-        notes: [
-          "Supported formats and the size limit are shown before anyone picks a file.",
-          "Invented example files let a visitor try it without risking a real document.",
-        ],
-      },
-      {
-        state: "Error state",
-        title: "Reading a photo",
-        kind: "error",
-        headline: "Couldn't read any text in this image",
-        body: "Try a sharper, well-lit photo taken straight on.",
-        actions: ["Try again"],
-        notes: [
-          "An unreadable file gets a plain explanation and a fix, never an invented figure.",
-          "Text that OCR reads with low confidence is marked instead of hidden.",
-        ],
-      },
-      {
-        state: "Review screen",
-        title: "Breakdown",
-        kind: "review",
-        headline: "text-invoice.pdf",
-        rows: [
-          { label: "Payment due · 2026-12-02", value: "Source A2", tone: "ok" },
-          { label: "Subtotal · $1,234.56", value: "Source A1", tone: "ok" },
-          { label: "Sales tax · $98.76", value: "Source A2", tone: "ok" },
-          { label: "Invoice total · $1,333.32", value: "Source A2", tone: "ok" },
-        ],
-        actions: ["Breakdown", "Ask", "Export"],
-        notes: [
-          "Every figure carries a source tag that opens the exact passage it was copied from.",
-          "Values are copied as written; nothing is estimated or added up.",
-        ],
-      },
-      {
-        state: "End state",
-        title: "Session ended",
-        kind: "review",
-        headline: "Everything was deleted",
-        rows: [
-          { label: "Documents", value: "Gone", tone: "ok" },
-          { label: "Answers and questions", value: "Gone", tone: "ok" },
-        ],
-        actions: ["Start a private session"],
-        notes: [
-          "Closing or reloading the tab, 15 idle minutes or 60 minutes in total also ends the session.",
-          "Deletion is confirmed on screen, so the privacy promise is visible rather than assumed.",
-        ],
-      },
-    ],
-    decision: {
-      kind: "Trade-off",
-      title: "Read on the device, not with a cloud AI",
-      chosen: "The public version reads documents with parsers and OCR in the browser, and copies figures exactly as written.",
-      rejected: "Sending each document to an AI model through a server or a visitor's own API key.",
-      why: "People hesitate to upload financial documents. Keeping files on the device removes that worry, along with accounts, keys and server costs.",
-      cost: "It can't interpret a document the way a large model can, and OCR on long scans takes longer.",
-    },
-  },
-  {
-    slug: "whos-dat",
-    project: "Who's Dat!",
-    summary:
-      "A mobile app that identifies wildlife by sound. Most of the design work went into the moments when the recording or the AI doesn't cooperate.",
-    flowTitle: "From a sound to a species",
-    flow: [
-      { actor: "User", title: "Record", detail: "One tap starts recording the sound." },
-      { actor: "AI", title: "Identify", detail: "The recording is analysed for a species match." },
-      { actor: "App", title: "Show the result", detail: "The match is shown with species information." },
-      { actor: "App", title: "Save to history", detail: "Each identification is kept for later." },
-      { actor: "User", title: "Explore the map", detail: "Past sightings appear on an interactive map." },
-    ],
-    screens: [
-      {
-        state: "Empty state",
-        title: "History",
-        kind: "empty",
-        headline: "No recordings yet",
-        body: "Sounds you identify are saved here.",
-        actions: ["Record a sound"],
-        notes: [
-          "The empty history points straight to the app's core action.",
-          "Short copy that reads at a glance outdoors.",
-        ],
-      },
-      {
-        state: "Error state",
-        title: "Recording",
-        kind: "error",
-        headline: "That recording was too short",
-        body: "Hold for a few seconds so the sound can be identified.",
-        actions: ["Record again"],
-        notes: [
-          "The message says what to do differently, not just what went wrong.",
-          "Retry is one tap, with the phone already in hand.",
-        ],
-      },
-      {
-        state: "Result screen",
-        title: "Identification",
-        kind: "review",
-        headline: "Species match",
-        rows: [
-          { label: "Match", value: "Found", tone: "ok" },
-          { label: "Species info", value: "Available", tone: "ok" },
-          { label: "Saved to history", value: "Yes", tone: "ok" },
-        ],
-        actions: ["View on map", "Record another"],
-        notes: [
-          "The result leads with the answer, then the detail.",
-          "Saving happens automatically — there is no save button to forget.",
-        ],
-      },
-      {
-        state: "Uncertain state",
-        title: "Identification — no clear match",
-        kind: "error",
-        headline: "We're not sure what that was",
-        body: "Background noise can make sounds hard to identify.",
-        actions: ["Try again closer", "Save recording anyway"],
-        notes: ["An honest “not sure” replaces a confident wrong answer."],
-      },
-    ],
-    decision: {
-      kind: "AI guardrail",
-      title: "Say “not sure” instead of guessing",
-      chosen: "When the AI has no clear match, the app says so and offers to record again.",
-      rejected: "Always showing the closest species, however weak the match.",
-      why: "A wrong identification teaches the user something false, and one bad answer is enough to stop trusting the app.",
-      cost: "Some recordings end without an answer.",
     },
   },
 ];

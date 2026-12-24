@@ -20,7 +20,7 @@ export function Contact() {
             Get in touch.
           </h2>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-primary-foreground/70">
-            I’m open to software, product and AI engineering internships. If you’re working on an interesting product, I’d like to hear about it.
+            I’m looking for a Summer 2027 internship in product, business systems or technical project management. If you’re working on an interesting product, I’d like to hear about it.
           </p>
         </Reveal>
 
